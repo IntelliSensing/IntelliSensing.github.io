@@ -1,0 +1,299 @@
+@font-face {
+  font-family: Inter;
+  src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --ink: #15282d;
+  --muted: #465b5d;
+  --paper: #fafaf7;
+  --soft: #eef2ee;
+  --line: #d6e0da;
+  --dark: #12252c;
+  --white: #f7fbf8;
+  --mint: #bdf2d7;
+  --dark-muted: #b8cfca;
+  --accent: #186149;
+  --sans: "Inter", system-ui, sans-serif;
+  --display: var(--sans);
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html body {
+  margin: 0;
+}
+.structgeo-page {
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.65 var(--sans);
+}
+img { display: block; max-width: 100%; height: auto; }
+.structgeo-page a { color: inherit; }
+a, button, summary { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+h1, h2, h3, p, figure, ol { margin: 0; }
+h1, h2, h3 { font-family: var(--display); }
+h2 { font-size: clamp(2.05rem, 4vw, 3.35rem); line-height: 1.05; letter-spacing: -.052em; font-weight: 650; }
+.structgeo-wrap { width: min(100% - 5rem, 1192px); margin-inline: auto; }
+.structgeo-skip-link {
+  position: absolute;
+  inset: .7rem auto auto 1rem;
+  z-index: 5;
+  transform: translateY(-160%);
+  padding: .45rem .85rem;
+  color: var(--ink);
+  background: var(--mint);
+}
+.structgeo-skip-link:focus { transform: translateY(0); }
+.structgeo-masthead, .structgeo-hero, .structgeo-results, .structgeo-footer { background: var(--dark); color: var(--white); }
+.structgeo-masthead { border-bottom: 1px solid #33484e; }
+.structgeo-masthead-inner, .structgeo-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.structgeo-masthead-inner { min-height: 4.1rem; }
+.structgeo-brand, .structgeo-masthead nav a, .structgeo-footer a {
+  text-decoration: none;
+  white-space: nowrap;
+}
+.structgeo-brand { font-size: 1rem; font-weight: 700; }
+.structgeo-masthead nav { display: flex; align-items: center; gap: clamp(.9rem, 2.5vw, 2rem); }
+.structgeo-masthead nav a { color: var(--dark-muted); font-size: .88rem; font-weight: 550; }
+.structgeo-masthead nav a:hover, .structgeo-footer a:hover { color: var(--white); text-decoration: underline; text-underline-offset: .25em; }
+.structgeo-hero { background: radial-gradient(ellipse at 82% 75%, #1d3b3d, var(--dark) 67%); }
+.structgeo-hero-inner {
+  padding-block: clamp(3.2rem, 8vw, 7.25rem) clamp(3.7rem, 7vw, 6rem);
+}
+.structgeo-venue, .structgeo-result-dataset {
+  font: 600 .77rem/1.45 var(--mono);
+  letter-spacing: .095em;
+  text-transform: uppercase;
+}
+.structgeo-venue {
+  display: inline-block;
+  padding: .4rem .7rem;
+  border: 1px solid #6b978b;
+  border-radius: .3rem;
+  color: var(--mint);
+}
+.structgeo-hero h1 { margin-top: .85rem; font-weight: 650; }
+.structgeo-project-name {
+  display: block;
+  font-size: clamp(3.7rem, 7.5vw, 7.1rem);
+  line-height: .96;
+  letter-spacing: -.075em;
+}
+.structgeo-title-colon { font-size: .55em; color: var(--mint); vertical-align: .10em; }
+.structgeo-paper-title {
+  display: block;
+  margin-top: 1rem;
+  max-width: 39ch;
+  color: #e4f0eb;
+  font-size: clamp(1.3rem, 2.75vw, 2.4rem);
+  line-height: 1.23;
+  letter-spacing: -.025em;
+  text-wrap: pretty;
+}
+.structgeo-byline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem .95rem;
+  margin-top: 1.45rem;
+  font-size: .92rem;
+  color: #d0e2dd;
+}
+.structgeo-byline span { white-space: nowrap; }
+.structgeo-byline sup { margin-left: .12rem; }
+.structgeo-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.45rem; }
+.structgeo-button, #copy-bibtex, .structgeo-figure-dialog button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  padding: .58rem 1rem;
+  border: 1px solid transparent;
+  border-radius: .4rem;
+  font: 650 .9rem/1.5 var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+}
+.structgeo-button.structgeo-primary { background: var(--mint); color: var(--dark); }
+.structgeo-button.structgeo-primary:hover { background: #defbea; }
+.structgeo-button.structgeo-primary:focus-visible { outline-color: var(--mint); }
+.structgeo-button.structgeo-secondary { border-color: #799590; }
+.structgeo-button.structgeo-secondary:hover { background: #30484c; }
+.structgeo-affiliations { max-width: 73ch; margin-top: 1rem; color: var(--dark-muted); font-size: .81rem; }
+.structgeo-affiliations summary { cursor: pointer; width: fit-content; }
+.structgeo-affiliations ol { margin-block: .55rem; padding-inline-start: 1.35rem; }
+.structgeo-affiliations li + li { margin-top: .22rem; }
+.structgeo-section { padding-block: clamp(3.25rem, 7.5vw, 6rem); }
+.structgeo-section-alt:not(.structgeo-results) { background: var(--soft); }
+.structgeo-prose {
+  max-width: 78ch;
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.45vw, 1.12rem);
+}
+.structgeo-prose p + p { margin-top: .85rem; }
+.structgeo-results .structgeo-prose { color: var(--dark-muted); }
+.structgeo-paper-figure { margin-top: 2rem; }
+.structgeo-paper-figure a {
+  display: block;
+  overflow: hidden;
+  padding: clamp(.45rem, 1.3vw, .95rem);
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: #fff;
+  cursor: zoom-in;
+}
+.structgeo-paper-figure a:hover { border-color: var(--accent); }
+.structgeo-paper-figure img { width: 100%; }
+.structgeo-paper-figure figcaption { margin-top: .65rem; color: var(--muted); font-size: .87rem; }
+.structgeo-paper-figure strong { color: var(--ink); }
+.structgeo-method-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.3rem; margin-top: 2rem; }
+.structgeo-method-item { padding-top: 1rem; border-top: 2px solid #7eb49a; }
+.structgeo-method-item h3 { font-size: 1.55rem; line-height: 1.2; letter-spacing: -.04em; }
+.structgeo-method-item p { margin-top: .4rem; color: var(--muted); font-size: .92rem; }
+.structgeo-method-item .structgeo-method-name { color: var(--ink); font-weight: 650; }
+.structgeo-result-feature {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  margin-top: 1.75rem;
+  padding: clamp(1.1rem, 3.3vw, 2.5rem);
+  border: 1px solid #45645e;
+  border-radius: .65rem;
+  background: #1b3539;
+}
+.structgeo-result-dataset { color: var(--mint); }
+.structgeo-result-number {
+  margin-block: .5rem;
+  color: var(--mint);
+  font: 650 clamp(3.2rem, 8.6vw, 7.2rem)/.95 var(--display);
+  letter-spacing: -.07em;
+}
+.structgeo-result-number span { margin-left: .18em; font-size: .57em; }
+.structgeo-result-description { max-width: 37ch; color: #d5e6e0; }
+.structgeo-result-chart { font-size: .89rem; }
+.structgeo-result-chart > p, .structgeo-bar-row, .structgeo-bar-axis { display: flex; justify-content: space-between; gap: .35rem .75rem; }
+.structgeo-result-chart > p { font-weight: 700; }
+.structgeo-result-chart > p span, .structgeo-bar-axis { color: var(--dark-muted); font-size: .76rem; font-weight: 500; }
+.structgeo-bar-row { flex-wrap: wrap; margin-top: .85rem; }
+.structgeo-bar-row strong, .structgeo-bar-axis, table { font-variant-numeric: tabular-nums; }
+.structgeo-bar-track {
+  flex: 0 0 100%;
+  height: .68rem;
+  border-radius: 2px;
+  background: #355053;
+}
+.structgeo-bar { width: var(--value); height: 100%; border-radius: inherit; }
+.structgeo-baseline-bar { background: #a0b9bb; }
+.structgeo-model-bar { background: var(--mint); }
+.structgeo-bar-axis { margin-top: .3rem; }
+.structgeo-table-shell {
+  overflow-x: auto;
+  margin-top: 1.35rem;
+  border: 1px solid #45645e;
+  border-radius: .55rem;
+  padding-inline: clamp(.45rem, 2vw, 1.3rem);
+}
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+caption { text-align: left; padding: .85rem .5rem .3rem; font-weight: 650; }
+th, td { padding: .65rem .5rem; border-bottom: 1px solid #395358; text-align: right; }
+:is(th, td):is(:first-child, :nth-child(2)) { text-align: left; }
+thead th { font-size: .78rem; color: var(--dark-muted); }
+tbody th { font-weight: 650; }
+tbody tr:last-child > * { border-bottom: 0; }
+tbody tr:nth-child(3) { color: var(--mint); background: #213e42; }
+.structgeo-table-note { margin-top: .75rem; font-size: .83rem; color: var(--dark-muted); }
+.structgeo-table-note a { color: var(--mint); text-underline-offset: .2em; }
+.structgeo-visualization-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.structgeo-visualization-grid .structgeo-paper-figure img { aspect-ratio: 1.92; object-fit: contain; }
+.structgeo-resource-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .85rem;
+  margin: 1.3rem 0 1.8rem;
+  padding: 0;
+  list-style: none;
+}
+.structgeo-resource-list a {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .25rem .7rem;
+  padding: .8rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  background: var(--paper);
+  font-weight: 650;
+  text-decoration: none;
+}
+.structgeo-resource-list a:hover { border-color: var(--accent); }
+.structgeo-resource-list span { color: var(--accent); font-size: .88rem; }
+.structgeo-citation-heading h3 { font-size: 1.35rem; }
+.structgeo-citation-heading, .structgeo-citation-actions { display: flex; align-items: center; gap: .6rem; }
+.structgeo-citation-heading { justify-content: space-between; flex-wrap: wrap; }
+.structgeo-citation-actions { flex-wrap: wrap; }
+#copy-bibtex { background: #fff; color: var(--accent); border-color: #b4c9bf; }
+#copy-bibtex:hover { background: var(--mint); }
+#copy-bibtex[hidden] { display: none; }
+#copy-status { color: var(--muted); font-size: .81rem; }
+pre {
+  margin: 1rem 0 0;
+  padding: clamp(.8rem, 2.5vw, 1.5rem);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  border: 1px solid var(--line);
+  border-radius: .52rem;
+  background: var(--paper);
+  font: .84rem/1.6 var(--mono);
+}
+code { font: inherit; }
+.structgeo-footer-inner { padding-block: 1.3rem; font-size: .88rem; color: var(--dark-muted); }
+.structgeo-figure-dialog {
+  max-width: min(95vw, 1300px);
+  max-height: 94vh;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: #fff;
+  color: var(--ink);
+}
+.structgeo-figure-dialog::backdrop { background: #0c171cec; }
+.structgeo-figure-dialog form { margin-bottom: .7rem; text-align: right; }
+.structgeo-figure-dialog button { background: var(--soft); color: var(--ink); }
+.structgeo-figure-dialog button:hover { background: var(--mint); }
+.structgeo-figure-dialog img { max-height: 76vh; width: auto; margin-inline: auto; object-fit: contain; }
+.structgeo-figure-dialog figcaption { margin-top: .65rem; font-size: .85rem; }
+
+@media (max-width: 860px) {
+  .structgeo-wrap { width: min(100% - 3rem, 1192px); }
+}
+@media (max-width: 680px) {
+  body:has(> .structgeo-page) > .paper-site-back { display: none; }
+  .structgeo-wrap { width: calc(100% - 2.25rem); }
+  .structgeo-masthead-inner { flex-wrap: wrap; align-content: center; padding-block: .75rem; gap: .35rem 1rem; }
+  .structgeo-masthead nav { flex-wrap: wrap; }
+  .structgeo-masthead nav a { padding-block: .25rem; }
+  .structgeo-method-grid, .structgeo-result-feature, .structgeo-visualization-grid, .structgeo-resource-list { grid-template-columns: minmax(0, 1fr); }
+  .structgeo-hero-inner { padding-block: 2.35rem 2.55rem; }
+  .structgeo-result-feature { margin-top: 1.35rem; }
+  .structgeo-method-grid { gap: .95rem; }
+  .structgeo-method-item { padding-top: .7rem; }
+  .structgeo-visualization-grid { gap: 0; }
+  th, td { padding: .55rem .28rem; }
+  table { font-size: .77rem; }
+  thead th { font-size: .72rem; }
+}
+@media (max-width: 380px) {
+  .structgeo-wrap { width: calc(100% - 1.6rem); }
+  th, td { padding-inline: .16rem; }
+  table { font-size: .70rem; }
+}

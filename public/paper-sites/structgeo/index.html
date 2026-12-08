@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="StructGeo learns how buildings, roads, and other scene elements are arranged to match UAV and satellite images across viewpoints.">
+  <meta name="theme-color" content="#12252c">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="StructGeo · UAV–Satellite Geo-Localization">
+  <meta property="og:description" content="Matching UAV and satellite imagery through scene structure. Accepted at AAAI 2027.">
+  <title>StructGeo · UAV–Satellite Geo-Localization</title>
+  <link rel="stylesheet" href="static/css/site.css">
+  <script src="static/js/site.js" defer></script>
+</head>
+<body>
+  <div class="structgeo-page">
+    <a class="structgeo-skip-link" href="#main">Skip to content</a>
+    <header class="structgeo-masthead" id="top">
+      <div class="structgeo-wrap structgeo-masthead-inner">
+        <a class="structgeo-brand" href="#top">StructGeo</a>
+        <nav aria-label="Project sections">
+          <a href="#abstract">Abstract</a>
+          <a href="#task">Task</a>
+          <a href="#method">Method</a>
+          <a href="#results">Results</a>
+          <a href="#resources">Resources</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="structgeo-hero" aria-labelledby="paper-title">
+        <div class="structgeo-wrap structgeo-hero-inner">
+          <p class="structgeo-venue">AAAI 2027</p>
+          <h1 id="paper-title">
+            <span class="structgeo-project-name">StructGeo<span class="structgeo-title-colon">:</span></span>
+            <span class="structgeo-paper-title">Beyond Element Similarity via Scene Structure Consistency for UAV-Satellite Geo-Localization</span>
+          </h1>
+          <p class="structgeo-byline">
+            <span>Xuhao Chen<sup>1,2</sup></span><span>Zhiwei Wei<sup>3</sup></span><span>Yuanben Zhang<sup>4</sup></span>
+            <span>Mugen Peng<sup>1,2</sup></span><span>Wenjia Xu<sup>1,2 *</sup></span>
+          </p>
+          <details class="structgeo-affiliations">
+            <summary>Author affiliations</summary>
+            <ol>
+              <li>State Key Laboratory of Networking and Switching Technology, Beijing University of Posts and Telecommunications</li>
+              <li>Beijing Key Laboratory of Convergent Communications and Networking Technologies in LEO Satellite Systems</li>
+              <li>School of Geographic Sciences, Hunan Normal University</li>
+              <li>Aerospace Information Research Institute, Chinese Academy of Sciences</li>
+            </ol>
+            <p>* Corresponding author</p>
+          </details>
+          <div class="structgeo-actions">
+            <a class="structgeo-button structgeo-primary" href="https://arxiv.org/abs/2612.11223">Paper on arXiv <span aria-hidden="true">↗</span></a>
+            <a class="structgeo-button structgeo-secondary" href="https://github.com/IntelliSensing/StructGeo">Code on GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="structgeo-section structgeo-wrap" id="abstract" aria-labelledby="abstract-title">
+        <h2 id="abstract-title">Abstract</h2>
+        <div class="structgeo-prose">
+          <p>UAV–satellite geo-localization estimates where a UAV image was taken by retrieving its matching satellite image. The two views can differ substantially in scale and coverage. Similar buildings, roads, and textures also recur across locations, making individual elements ambiguous.</p>
+          <p>StructGeo learns the semantic and spatial relationships between local elements, aggregates them into structural components using shared prototypes, and encourages component consistency across matched images. It learns from paired images without explicit patch-level correspondences. On the XIAN-VisLoc cross-area split, StructGeo reduces top-1 localization error by <strong>54.8%</strong> compared with UCVL.</p>
+        </div>
+      </section>
+
+      <section class="structgeo-section structgeo-section-alt" id="task" aria-labelledby="task-title">
+        <div class="structgeo-wrap">
+          <h2 id="task-title">UAV–Satellite Geo-Localization</h2>
+          <p class="structgeo-prose">A UAV image can cover only part of a satellite tile. StructGeo compares how visible elements are arranged, so relationships among buildings and nearby roads can help identify a place even when the two images show it differently.</p>
+          <figure class="structgeo-paper-figure">
+            <a href="figs/motivation.webp" data-enlarge aria-label="Enlarge the motivation figure">
+              <img src="figs/motivation.webp" alt="Figure 1 compares global descriptor similarity, local element matching, and the matching of structural components across UAV and satellite viewpoints." width="2312" height="766" loading="lazy">
+            </a>
+            <figcaption><strong>Figure 1.</strong> Global and local appearance cues can favor incorrect matches. The relative arrangement of buildings and roads provides a scene structure cue.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="structgeo-section" id="method" aria-labelledby="method-title">
+        <div class="structgeo-wrap">
+          <h2 id="method-title">Method</h2>
+          <figure class="structgeo-paper-figure">
+            <a href="figs/framework.webp" data-enlarge aria-label="Enlarge the method framework">
+              <img src="figs/framework.webp" alt="Figure 2 shows the shared encoder, graph reasoning, component aggregation and consistency loss, and final feature fusion." width="2341" height="1135" loading="lazy">
+            </a>
+            <figcaption><strong>Figure 2.</strong> Fusion combines global features, relation-enhanced local features, and structural components into a 512-dimensional retrieval descriptor.</figcaption>
+          </figure>
+          <div class="structgeo-method-grid">
+            <div class="structgeo-method-item">
+              <h3>S<sup>2</sup>Graph</h3>
+              <p class="structgeo-method-name">Semantic-Spatial Graph Reasoning</p>
+              <p>Models semantic interactions and relative spatial positions between image patches to build relation-enhanced features.</p>
+            </div>
+            <div class="structgeo-method-item">
+              <h3>LSCA</h3>
+              <p class="structgeo-method-name">Latent Structural Component Aggregation</p>
+              <p>Aggregates relation-enhanced patches with 16 shared prototypes. Each component summarizes a pattern of local semantic and spatial relationships.</p>
+            </div>
+            <div class="structgeo-method-item">
+              <h3>SCCL</h3>
+              <p class="structgeo-method-name">Structural Component Consistency Learning</p>
+              <p>Aligns components associated with the same prototype in matching UAV–satellite pairs during training.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="structgeo-section structgeo-section-alt structgeo-results" id="results" aria-labelledby="results-title">
+        <div class="structgeo-wrap">
+          <h2 id="results-title">Results</h2>
+          <p class="structgeo-prose">We evaluate retrieval in new areas and within the training regions on GTA-UAV and XIAN-VisLoc. University-1652 evaluates retrieval in both UAV-to-satellite and satellite-to-UAV directions.</p>
+          <div class="structgeo-result-feature">
+            <div>
+              <p class="structgeo-result-dataset">XIAN-VisLoc · Cross-area</p>
+              <p class="structgeo-result-number">54.8%<span aria-hidden="true">↓</span></p>
+              <p class="structgeo-result-description">Reduction in top-1 localization error compared with UCVL on the XIAN-VisLoc cross-area split.</p>
+            </div>
+            <div class="structgeo-result-chart" role="group" aria-label="XIAN-VisLoc cross-area top-1 localization error comparison">
+              <p>Dis@1 <span>Lower is better</span></p>
+              <div class="structgeo-bar-row">
+                <span>UCVL</span><strong>632.05 m</strong>
+                <div class="structgeo-bar-track" aria-hidden="true"><div class="structgeo-bar structgeo-baseline-bar" style="--value:90.29%"></div></div>
+              </div>
+              <div class="structgeo-bar-row">
+                <span>StructGeo</span><strong>285.42 m</strong>
+                <div class="structgeo-bar-track" aria-hidden="true"><div class="structgeo-bar structgeo-model-bar" style="--value:40.77%"></div></div>
+              </div>
+              <div class="structgeo-bar-axis" aria-hidden="true"><span>0 m</span><span>350 m</span><span>700 m</span></div>
+            </div>
+          </div>
+          <div class="structgeo-table-shell">
+            <table>
+              <caption>StructGeo results across three benchmarks</caption>
+              <thead>
+                <tr><th scope="col">Dataset</th><th scope="col">Protocol</th><th scope="col">R@1 ↑</th><th scope="col">AP ↑</th><th scope="col">Dis@1 ↓</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">GTA-UAV</th><td>Cross-area</td><td>65.80%</td><td>75.87%</td><td>253.03 m</td></tr>
+                <tr><th scope="row">GTA-UAV</th><td>Same-area</td><td>89.75%</td><td>93.83%</td><td>116.58 m</td></tr>
+                <tr><th scope="row">XIAN-VisLoc</th><td>Cross-area</td><td>81.76%</td><td>66.35%</td><td>285.42 m</td></tr>
+                <tr><th scope="row">XIAN-VisLoc</th><td>Same-area</td><td>76.23%</td><td>77.98%</td><td>175.66 m</td></tr>
+                <tr><th scope="row">University-1652</th><td>UAV → Satellite</td><td>94.75%</td><td>95.62%</td><td aria-label="Not reported">—</td></tr>
+                <tr><th scope="row">University-1652</th><td>Satellite → UAV</td><td>96.29%</td><td>94.06%</td><td aria-label="Not reported">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="structgeo-table-note">R@1 is recall at rank 1, AP is average precision, and Dis@1 is the distance error of the top-ranked result. See Tables 1–3 in the <a href="https://arxiv.org/abs/2612.11223">paper</a> for baseline comparisons.</p>
+        </div>
+      </section>
+
+      <section class="structgeo-section structgeo-wrap" id="visualizations" aria-labelledby="visualizations-title">
+        <h2 id="visualizations-title">Qualitative Results</h2>
+        <div class="structgeo-visualization-grid">
+          <figure class="structgeo-paper-figure">
+            <a href="figs/components.webp" data-enlarge aria-label="Enlarge the shared component visualization">
+              <img src="figs/components.webp" alt="Two UAV and satellite pairs with color-coded prototype assignments and corresponding regions highlighted in yellow." width="1529" height="854" loading="lazy">
+            </a>
+            <figcaption><strong>Shared structural components.</strong> Colors denote shared prototypes. Yellow ellipses mark corresponding regions that receive the same component index across views.</figcaption>
+          </figure>
+          <figure class="structgeo-paper-figure">
+            <a href="figs/retrieval.webp" data-enlarge aria-label="Enlarge the top-three retrieval examples">
+              <img src="figs/retrieval.webp" alt="Top-three satellite retrieval examples for StructGeo and InfoGeo on GTA-UAV, with correct matches marked in green." width="2154" height="1102" loading="lazy">
+            </a>
+            <figcaption><strong>Top-3 retrieval on GTA-UAV.</strong> StructGeo retrieves a correct top-ranked satellite tile in all three cross-area examples.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="structgeo-section structgeo-section-alt" id="resources" aria-labelledby="resources-title">
+        <div class="structgeo-wrap">
+          <h2 id="resources-title">Resources</h2>
+          <ul class="structgeo-resource-list">
+            <li><a href="https://arxiv.org/abs/2612.11223">Paper <span>arXiv:2612.11223 ↗</span></a></li>
+            <li><a href="https://github.com/IntelliSensing/StructGeo">Code <span>IntelliSensing/StructGeo ↗</span></a></li>
+          </ul>
+          <div class="structgeo-citation-heading" id="citation">
+            <h3>BibTeX</h3>
+            <div class="structgeo-citation-actions">
+              <button type="button" id="copy-bibtex" hidden>Copy BibTeX</button>
+              <span id="copy-status" role="status"></span>
+            </div>
+          </div>
+          <pre id="bibtex"><code>@inproceedings{chen2027structgeo,
+    title     = {{StructGeo}: Beyond Element Similarity via Scene
+                 Structure Consistency for {UAV-Satellite} Geo-Localization},
+    author    = {Chen, Xuhao and Wei, Zhiwei and Zhang, Yuanben and
+                 Peng, Mugen and Xu, Wenjia},
+    booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+    year      = {2027}
+  }</code></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="structgeo-footer">
+      <div class="structgeo-wrap structgeo-footer-inner">
+        <a href="https://intellisensing.github.io/">IntelliSense Lab</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+
+    <dialog class="structgeo-figure-dialog" aria-label="Enlarged figure">
+      <form method="dialog"><button type="submit" aria-label="Close figure">Close <span aria-hidden="true">×</span></button></form>
+      <figure>
+        <img src="figs/motivation.webp" alt="" loading="lazy">
+        <figcaption></figcaption>
+      </figure>
+    </dialog>
+  </div>
+</body>
+</html>
