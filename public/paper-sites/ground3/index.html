@@ -1,0 +1,2168 @@
+<!doctype html>
+<html lang="en" class="light" data-skin="sky">
+    <head>
+        <title>Ground3: Large Multimodal Model for Grounded Detection across Optical, SAR, and Text Modalities</title>
+        <link rel="icon" type="image/svg+xml" href="./static/img/owl.svg?v=4603bea7">
+
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="Ground3 is the first MLLM for Multimodal Reference-Guided Grounding in remote sensing: given an optical or SAR example object or a category name, it localizes all matching instances in optical and SAR images.">
+        <meta name="keywords" content="Ground3, remote sensing, SAR, optical, multimodal large language model, visual grounding, reference-guided grounding, AAAI 2027">
+
+        <meta property="og:url" content="https://intellisensing.github.io/publications/ground3/" />
+        <meta property="og:image" content="https://intellisensing.github.io/paper-sites/ground3/static/img/og-cover.jpg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Ground3: Large Multimodal Model for Grounded Detection across Optical, SAR, and Text Modalities" />
+        <meta property="og:title" content="Ground3: Large Multimodal Model for Grounded Detection across Optical, SAR, and Text Modalities" />
+        <meta property="og:description" content="Ground3 is the first MLLM for Multimodal Reference-Guided Grounding in remote sensing: given an optical or SAR example object or a category name, it localizes all matching instances in optical and SAR images." />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content="https://intellisensing.github.io/paper-sites/ground3/static/img/og-cover.jpg" />
+        <meta name="twitter:title" content="Ground3: Large Multimodal Model for Grounded Detection across Optical, SAR, and Text Modalities" />
+        <meta name="twitter:description" content="Ground3 is the first MLLM for Multimodal Reference-Guided Grounding in remote sensing: given an optical or SAR example object or a category name, it localizes all matching instances in optical and SAR images." />
+
+        <script src="./static/js/distill_template.v2.js"></script>
+        <script id="MathJax-script" async src="./static/mathjax/tex-mml-chtml.js"></script>
+
+        <link rel="stylesheet" href="./static/css/style.css">
+        <link rel="stylesheet" href="./static/fa6/css/all.min.css">
+
+        <script src="./static/js/jquery.min.js"></script>
+        <script defer src="./static/js/medium-zoom.min.js"></script>
+        <script defer src="./static/js/zoom.js"></script>
+        <script>
+            (function blockAlphaXivInjection() {
+                var alphaXivSelector = [
+                    'a[href*="alphaxiv" i]',
+                    '[id*="alphaxiv" i]',
+                    '[class*="alphaxiv" i]',
+                    '[data-alphaxiv]',
+                    'alphaxiv-button',
+                    'alpha-xiv-button'
+                ].join(',');
+
+                function removeAlphaXiv(root) {
+                    if (!root || root.nodeType !== Node.ELEMENT_NODE && root.nodeType !== Node.DOCUMENT_NODE) return;
+
+                    var matches = [];
+                    if (root.matches && root.matches(alphaXivSelector)) matches.push(root);
+                    if (root.querySelectorAll) matches.push.apply(matches, root.querySelectorAll(alphaXivSelector));
+                    matches.forEach(function(element) { element.remove(); });
+
+                    if (!root.querySelectorAll) return;
+                    root.querySelectorAll('a, button, [role="button"]').forEach(function(element) {
+                        if (/alpha\s*xiv/i.test(element.textContent || '')) element.remove();
+                    });
+                }
+
+                function startAlphaXivBlocker() {
+                    removeAlphaXiv(document);
+                    new MutationObserver(function(mutations) {
+                        mutations.forEach(function(mutation) {
+                            mutation.addedNodes.forEach(removeAlphaXiv);
+                        });
+                    }).observe(document.documentElement, { childList: true, subtree: true });
+                }
+
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', startAlphaXivBlocker, { once: true });
+                } else {
+                    startAlphaXivBlocker();
+                }
+            })();
+
+            function toggleAnswer(answerId, element) {
+                var answerDiv = document.getElementById(answerId);
+                if (answerDiv.style.display === "none" || answerDiv.style.display === "") {
+                    answerDiv.style.display = "block";
+                    element.textContent = "Click to hide answer";
+                } else {
+                    answerDiv.style.display = "none";
+                    element.textContent = "Click to view Ground Truth";
+                }
+            }
+            
+            // Set default playback speed to 1.25x for video_46
+            document.addEventListener('DOMContentLoaded', function() {
+                var video46 = document.getElementById('video_46');
+                if (video46) {
+                    video46.addEventListener('loadedmetadata', function() {
+                        this.playbackRate = 1.25;
+                    });
+                    // Also set it immediately if video is already loaded
+                    if (video46.readyState >= 1) {
+                        video46.playbackRate = 1.25;
+                    }
+                }
+            });
+        </script>
+        <style>
+            a[href*="alphaxiv" i],
+            [id*="alphaxiv" i],
+            [class*="alphaxiv" i],
+            [data-alphaxiv],
+            alphaxiv-button,
+            alpha-xiv-button {
+                display: none !important;
+            }
+
+            .authors a,
+            .authors a * {
+                text-decoration: none !important;
+                border-bottom: none !important;
+                text-decoration-line: none !important;
+                text-decoration-style: none !important;
+                text-decoration-color: transparent !important;
+            }
+            .authors a:visited,
+            .authors a:focus,
+            .authors a:active,
+            .authors a:visited *,
+            .authors a:focus *,
+            .authors a:active * {
+                text-decoration: none !important;
+                border-bottom: none !important;
+                text-decoration-line: none !important;
+                text-decoration-style: none !important;
+                text-decoration-color: transparent !important;
+            }
+            .authors a:hover,
+            .authors a:hover * {
+                color: #007bff !important;
+                text-decoration: underline !important;
+                text-decoration-line: underline !important;
+                text-decoration-style: solid !important;
+                text-decoration-color: #007bff !important;
+            }
+            /* ==== SIS-Bench video demos ==== */
+            .sis-demo-player {
+                width: min(880px, calc(100vw - 48px));
+                margin: 1.5rem 0 0 50%;
+                transform: translateX(-50%);
+            }
+
+            .sis-demo-toolbar {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 0.8rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .sis-demo-scenes {
+                display: flex;
+                flex: 1 1 auto;
+                flex-wrap: nowrap;
+                gap: 0.5rem;
+                justify-content: center;
+                min-width: 0;
+            }
+
+            .sis-demo-scene {
+                min-height: 32px;
+                padding: 0.35rem 0.75rem;
+                border: 1px solid rgba(49, 90, 180, 0.18);
+                border-radius: 999px;
+                background: rgba(255, 255, 255, 0.72);
+                color: #526984;
+                font: inherit;
+                font-size: 0.8rem;
+                font-weight: 700;
+                white-space: nowrap;
+                cursor: pointer;
+                transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
+            }
+
+            .sis-demo-scene:hover {
+                border-color: rgba(49, 90, 180, 0.42);
+                color: #315a8c;
+            }
+
+            .sis-demo-scene.is-active {
+                border-color: #315a8c;
+                background: #315a8c;
+                color: #fff;
+            }
+
+            .sis-demo-speed {
+                flex: 0 0 auto;
+                height: 30px;
+                padding: 0 1.7rem 0 0.62rem;
+                border: 1px solid rgba(49, 90, 180, 0.22);
+                border-radius: 6px;
+                background-color: rgba(255, 255, 255, 0.9);
+                color: #315a8c;
+                font: inherit;
+                font-size: 0.78rem;
+                font-weight: 700;
+                cursor: pointer;
+            }
+
+            .sis-demo-video {
+                display: block;
+                width: 100%;
+                aspect-ratio: 16 / 9;
+                overflow: hidden;
+                border: 1px solid rgba(49, 90, 180, 0.14);
+                border-radius: 8px;
+                background: #0b111a;
+                box-shadow: 0 16px 38px rgba(28, 55, 91, 0.14);
+                object-fit: cover;
+            }
+
+            .sis-demo-note {
+                margin-top: 0.8rem !important;
+                color: #65748a;
+                font-size: 0.82rem;
+            }
+
+            .dark .sis-demo-scene {
+                border-color: rgba(255, 255, 255, 0.14);
+                background: rgba(24, 33, 45, 0.78);
+                color: rgba(255, 255, 255, 0.68);
+            }
+
+            .dark .sis-demo-scene:hover {
+                border-color: rgba(255, 255, 255, 0.28);
+                color: rgba(255, 255, 255, 0.9);
+            }
+
+            .dark .sis-demo-scene.is-active {
+                border-color: #6d96dc;
+                background: #4169a7;
+                color: #fff;
+            }
+
+            .dark .sis-demo-speed {
+                border-color: rgba(255, 255, 255, 0.16);
+                background-color: rgba(24, 33, 45, 0.96);
+                color: rgba(255, 255, 255, 0.86);
+            }
+
+            .dark .sis-demo-note {
+                color: rgba(255, 255, 255, 0.58);
+            }
+
+            @media (max-width: 720px) {
+                .sis-demo-player {
+                    width: calc(100vw - 24px);
+                }
+
+                .sis-demo-toolbar {
+                    align-items: flex-end;
+                    flex-direction: column;
+                }
+
+                .sis-demo-scenes {
+                    width: 100%;
+                    justify-content: flex-start;
+                    overflow-x: auto;
+                    padding-bottom: 0.25rem;
+                    scrollbar-width: thin;
+                }
+            }
+            #teaser-video {
+            padding: 40px 0;
+            }
+            #teaser-video .container {
+            display: flex;
+            justify-content: center;   
+            }
+            #teaser-video .video-wrapper {
+            width: 100%;
+            max-width: 960px;          
+            }
+            #teaser-video .video-wrapper video {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 12px;
+            }
+
+            /* 导航栏容器布局优化 */
+            .navbar .nav-container {
+                max-width: 1400px;
+                padding: 0 1.5rem !important;
+                justify-content: space-between;
+                position: relative;
+            }
+
+            /* Logo 更靠左 */
+            .navbar .logo {
+                margin-right: auto;
+                padding-left: 0;
+                flex-shrink: 0;
+            }
+
+            /* 导航链接居中 */
+            .navbar .nav-links {
+                position: absolute;
+                left: 50%;
+                transform: translateX(-50%);
+                gap: 2.6rem;
+            }
+
+            .navbar .nav-links li {
+                margin-left: 0;
+            }
+
+            /* 导航栏右侧操作区 */
+            .navbar .nav-actions {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                margin-left: auto;
+                flex-shrink: 0;
+            }
+
+            /* 语言切换滑块选择器 */
+            .lang-switch {
+                display: flex;
+                align-items: center;
+                position: relative;
+                background-color: rgba(0, 0, 0, 0.08);
+                border-radius: 20px;
+                padding: 4px;
+                cursor: pointer;
+                user-select: none;
+            }
+
+            .lang-option {
+                padding: 6px 14px;
+                font-size: 0.85rem;
+                font-weight: 500;
+                color: #666;
+                z-index: 1;
+                position: relative;
+                transition: color 0.3s ease;
+            }
+
+            .lang-option.active {
+                color: #333;
+            }
+
+            .lang-slider {
+                position: absolute;
+                top: 4px;
+                left: 4px;
+                width: calc(50% - 4px);
+                height: calc(100% - 8px);
+                background-color: rgba(255, 255, 255, 0.9);
+                border-radius: 16px;
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+                transition: transform 0.3s ease;
+            }
+
+            .lang-switch[data-active="zh"] .lang-slider {
+                transform: translateX(100%);
+            }
+
+            /* 深色模式 */
+            .dark .lang-switch {
+                background-color: rgba(255, 255, 255, 0.1);
+            }
+
+            .dark .lang-option {
+                color: #aaa;
+            }
+
+            .dark .lang-option.active {
+                color: #fff;
+            }
+
+            .dark .lang-slider {
+                background-color: rgba(255, 255, 255, 0.2);
+            }
+
+            /* 移动端响应式 */
+            @media (max-width: 768px) {
+                .nav-actions {
+                    gap: 0.5rem;
+                }
+                .lang-option {
+                    padding: 4px 10px;
+                    font-size: 0.75rem;
+                }
+                .navbar .nav-links {
+                    position: static;
+                    transform: none;
+                    gap: 0.75rem;
+                }
+            }
+
+            @font-face {
+                font-family: "Faire Octave";
+                src: url('/assets/fonts/faire-octave.ttf') format('truetype');
+                font-display: swap;
+            }
+
+            /* header-wrapper 刚好一屏高度 */
+            .header-wrapper {
+                min-height: max(100vh, 860px);
+                position: relative;
+                display: flex;
+                align-items: flex-start;
+                justify-content: flex-start;
+                background-size: cover;
+                background-position: top center;
+                background-repeat: no-repeat;
+            }
+
+            .header-wrapper .header-container {
+                width: 100%;
+                max-width: 1480px;
+                position: static !important;
+                display: block !important;
+                padding: clamp(34px, 4.5vh, 52px) 32px 112px !important;
+                margin: 0 auto;
+            }
+
+            .header-wrapper .header-content {
+                max-width: 1200px !important;
+                margin-left: 0;
+                text-align: left;
+                color: #15284d;
+            }
+
+            .header-wrapper .cover-kicker {
+                display: inline-block;
+                margin-bottom: 1.15rem;
+                padding: 0.42rem 0.92rem;
+                border: 1px solid rgba(49, 90, 180, 0.18);
+                border-radius: 999px;
+                background: rgba(255, 255, 255, 0.78);
+                color: #315ab4;
+                font-size: 0.84rem;
+                font-weight: 700;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+            }
+
+            .header-wrapper .header-content h1 {
+                max-width: 100%;
+                font-size: clamp(2.1rem, 2.8vw, 2.8rem) !important;
+                line-height: 1.1;
+                margin: 0 !important;
+                font-family: "Faire Octave", Georgia, serif;
+                font-weight: 400;
+                letter-spacing: 0;
+                color: #17326e;
+            }
+
+            .header-wrapper .cover-title-break {
+                display: inline;
+            }
+
+            .header-wrapper .paper-title-lead {
+                display: inline-block;
+                font-family: Charter, Georgia, "Times New Roman", serif;
+                font-weight: 700;
+                letter-spacing: 0;
+                color: #17326e;
+            }
+
+            .header-wrapper .cover-highlights {
+                width: min(780px, 58vw);
+                margin: 1.55rem 0 0;
+                padding: 0;
+                list-style: none;
+                display: grid;
+                grid-template-columns: minmax(0, 1fr);
+                gap: 0.88rem;
+            }
+
+            .header-wrapper .cover-highlights li {
+                position: relative;
+                box-sizing: border-box;
+                display: grid;
+                grid-template-columns: auto minmax(0, 1fr);
+                align-items: start;
+                gap: 0.82rem;
+                min-height: 0;
+                padding: 0.78rem 1rem;
+                border: 1px solid rgba(49, 90, 180, 0.14);
+                border-radius: 18px;
+                background: rgba(255, 255, 255, 0.54);
+                font-size: 0.94rem;
+                line-height: 1.5;
+                text-align: left;
+                color: #203552;
+                box-shadow: 0 14px 34px rgba(45, 67, 116, 0.1);
+                backdrop-filter: blur(2px);
+                -webkit-backdrop-filter: blur(2px);
+                overflow: hidden;
+                transition: transform 220ms ease, background 220ms ease, box-shadow 220ms ease;
+            }
+
+            .header-wrapper .cover-highlights li:nth-child(1) {
+                width: 96%;
+            }
+
+            .header-wrapper .cover-highlights li:nth-child(2) {
+                width: 94%;
+                margin-left: 4%;
+            }
+
+            .header-wrapper .cover-highlights li:nth-child(3) {
+                width: 99%;
+                margin-left: 1%;
+            }
+
+            .header-wrapper .cover-highlights li:nth-child(4) {
+                width: 95%;
+                margin-left: 3%;
+            }
+
+            .header-wrapper .cover-highlights li::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 1.05rem;
+                width: 3.25rem;
+                height: 3px;
+                border-radius: 0 0 3px 3px;
+                background: #5b84cf;
+                opacity: 0.72;
+            }
+
+            .header-wrapper .cover-highlights li:hover {
+                background: rgba(255, 255, 255, 0.66);
+                box-shadow: 0 18px 38px rgba(45, 67, 116, 0.16);
+                transform: translateY(-3px);
+            }
+
+            .header-wrapper .highlight-number {
+                display: block;
+                min-width: 1.7em;
+                color: rgba(49, 90, 180, 0.42);
+                font-family: Georgia, "Times New Roman", serif;
+                font-size: 1.7rem;
+                font-weight: 700;
+                line-height: 1;
+            }
+
+            .header-wrapper .highlight-copy {
+                display: block;
+            }
+
+            .header-wrapper .cover-highlights strong {
+                color: #17326e;
+            }
+
+            .evaluation-table-wrap {
+                width: 150%;
+                margin: 1.5rem 0 2rem -20%;
+                overflow-x: auto;
+                border-top: 2px solid rgba(49, 90, 180, 0.42);
+                border-bottom: 1px solid rgba(49, 90, 180, 0.2);
+            }
+
+            .evaluation-table {
+                width: 100%;
+                min-width: 580px;
+                border-collapse: collapse;
+                font-size: 0.92rem;
+                line-height: 1.35;
+            }
+
+            .evaluation-table caption {
+                padding: 0.9rem 0 0.75rem;
+                color: #31415f;
+                font-size: 0.9rem;
+                text-align: left;
+            }
+
+            .evaluation-table th,
+            .evaluation-table td {
+                padding: 0.58rem 0.75rem;
+                border-bottom: 1px solid rgba(49, 90, 180, 0.1);
+                text-align: right;
+                white-space: nowrap;
+            }
+
+            .evaluation-table.full-results {
+                min-width: 1680px;
+                font-size: 0.76rem;
+            }
+
+            .evaluation-table.full-results th,
+            .evaluation-table.full-results td {
+                padding: 0.48rem 0.58rem;
+            }
+
+            .evaluation-table.full-results th:first-child,
+            .evaluation-table.full-results td:first-child {
+                position: sticky;
+                left: 0;
+                z-index: 1;
+                background: #fff;
+                box-shadow: 1px 0 rgba(49, 90, 180, 0.14);
+            }
+
+            .evaluation-table.full-results thead th:first-child,
+            .evaluation-table.full-results .table-group th:first-child {
+                z-index: 2;
+                background: #eaf1fb;
+            }
+
+            .evaluation-table th:first-child,
+            .evaluation-table td:first-child {
+                text-align: left;
+            }
+
+            .evaluation-table thead th {
+                color: #17326e;
+                background: rgba(225, 235, 250, 0.64);
+                font-weight: 700;
+            }
+
+            .evaluation-table .table-group th {
+                padding-top: 0.72rem;
+                padding-bottom: 0.38rem;
+                color: #49658e;
+                background: rgba(239, 244, 251, 0.56);
+                font-size: 0.8rem;
+                text-align: left;
+                text-transform: uppercase;
+            }
+
+            .evaluation-table .human-row td {
+                color: #17326e;
+                font-weight: 700;
+            }
+
+            .evaluation-table .best-model td {
+                background: rgba(229, 240, 226, 0.5);
+                font-weight: 700;
+            }
+
+            .evaluation-table .motion-result-row td {
+                background: rgba(229, 240, 226, 0.5);
+            }
+
+            .evaluation-table td.rank-first,
+            .evaluation-table td.rank-first strong {
+                color: #d43f3f;
+                font-weight: 700;
+            }
+
+            .evaluation-table td.rank-second,
+            .evaluation-table td.rank-second strong {
+                color: #16834b;
+                font-weight: 700;
+            }
+
+            .evaluation-table td.rank-third,
+            .evaluation-table td.rank-third strong {
+                color: #2e65c5;
+                font-weight: 700;
+            }
+
+            .dark .evaluation-table td.rank-first,
+            .dark .evaluation-table td.rank-first strong {
+                color: #ff7777;
+            }
+
+            .dark .evaluation-table td.rank-second,
+            .dark .evaluation-table td.rank-second strong {
+                color: #5fd493;
+            }
+
+            .dark .evaluation-table td.rank-third,
+            .dark .evaluation-table td.rank-third strong {
+                color: #7fa8ff;
+            }
+
+            .dark .evaluation-table caption,
+            .dark .evaluation-table th,
+            .dark .evaluation-table td {
+                color: rgba(255, 255, 255, 0.9);
+            }
+
+            .dark .evaluation-table thead th,
+            .dark .evaluation-table .table-group th,
+            .dark .evaluation-table .best-model td,
+            .dark .evaluation-table .motion-result-row td {
+                background: rgba(255, 255, 255, 0.06);
+            }
+
+            .dark .evaluation-table.full-results th:first-child,
+            .dark .evaluation-table.full-results td:first-child {
+                background: #111;
+            }
+
+            .faq-list {
+                width: 150%;
+                margin: 1.25rem 0 2rem -20%;
+                border-top: 1px solid rgba(49, 90, 180, 0.24);
+            }
+
+            .faq-item {
+                border-bottom: 1px solid rgba(49, 90, 180, 0.18);
+            }
+
+            .faq-item summary {
+                position: relative;
+                padding: 1rem 2.5rem 1rem 0;
+                color: #17326e;
+                font-size: 1.02rem;
+                font-weight: 700;
+                line-height: 1.45;
+                cursor: pointer;
+                list-style: none;
+            }
+
+            .faq-item summary::-webkit-details-marker {
+                display: none;
+            }
+
+            .faq-item summary::after {
+                content: "+";
+                position: absolute;
+                top: 50%;
+                right: 0.25rem;
+                width: 1.55rem;
+                height: 1.55rem;
+                border: 1px solid rgba(49, 90, 180, 0.28);
+                border-radius: 50%;
+                color: #315ab4;
+                font-size: 1.1rem;
+                font-weight: 500;
+                line-height: 1.42rem;
+                text-align: center;
+                transform: translateY(-50%);
+            }
+
+            .faq-item[open] summary::after {
+                content: "−";
+            }
+
+            .faq-answer {
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 2.5rem 1.1rem 0;
+                color: #31415f;
+            }
+
+            .dark .faq-item summary,
+            .dark .faq-answer {
+                color: rgba(255, 255, 255, 0.9);
+            }
+
+            .visitor-map-toggle {
+                position: fixed;
+                right: 2rem;
+                bottom: 5.5rem;
+                z-index: 1000;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 3rem;
+                height: 3rem;
+                padding: 0;
+                border: 0;
+                border-radius: 50%;
+                background: var(--primary-color, #3182ce);
+                color: #fff;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+                cursor: pointer;
+                transition: transform 0.2s ease, background 0.2s ease;
+            }
+
+            .visitor-map-toggle:hover {
+                background: var(--secondary-color, #2c5282);
+                transform: translateY(-3px);
+            }
+
+            .visitor-map-toggle svg {
+                width: 1.35rem;
+                height: 1.35rem;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 1.8;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+
+            .visitor-map-toggle i {
+                font-size: 1.15rem;
+            }
+
+            .paper-map-modal[hidden] {
+                display: none;
+            }
+
+            .paper-map-modal {
+                position: fixed;
+                inset: 0;
+                z-index: 12000;
+                display: grid;
+                place-items: center;
+                padding: clamp(12px, 3vw, 36px);
+            }
+
+            .paper-map-backdrop {
+                position: absolute;
+                inset: 0;
+                border: 0;
+                background: rgba(12, 24, 42, 0.58);
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
+            }
+
+            .paper-map-dialog {
+                position: relative;
+                z-index: 1;
+                display: grid;
+                grid-template-rows: auto minmax(0, 1fr);
+                width: min(1280px, 95vw);
+                height: min(780px, 90vh);
+                overflow: hidden;
+                border: 1px solid rgba(49, 90, 180, 0.18);
+                border-radius: 8px;
+                background: rgba(247, 250, 253, 0.98);
+                box-shadow: 0 28px 90px rgba(12, 30, 54, 0.28);
+            }
+
+            .paper-map-head {
+                position: relative;
+                z-index: 5;
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                min-height: 66px;
+                padding: 0.85rem 4.2rem 0.85rem 1.4rem;
+                border-bottom: 1px solid rgba(49, 90, 180, 0.14);
+            }
+
+            .paper-map-title {
+                margin: 0;
+                color: #17326e;
+                font-family: "Faire Octave", Georgia, serif;
+                font-size: clamp(1.45rem, 2.4vw, 2.2rem);
+                font-weight: 400;
+                line-height: 1;
+            }
+
+            .paper-map-summary {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.45rem;
+                min-height: 34px;
+                padding: 0 0.8rem;
+                border: 1px solid rgba(49, 90, 180, 0.2);
+                border-radius: 999px;
+                background: rgba(255, 255, 255, 0.76);
+                color: #315a8c;
+                font: inherit;
+                font-size: 0.84rem;
+                font-weight: 700;
+                cursor: pointer;
+            }
+
+            .paper-map-summary svg,
+            .paper-map-summary i {
+                width: 0.8rem;
+                height: 0.8rem;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 2;
+                transition: transform 0.2s ease;
+            }
+
+            .paper-map-summary[aria-expanded="true"] svg,
+            .paper-map-summary[aria-expanded="true"] i {
+                transform: rotate(180deg);
+            }
+
+            .paper-map-close {
+                position: absolute;
+                top: 50%;
+                right: 1rem;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 2.35rem;
+                height: 2.35rem;
+                padding: 0;
+                border: 1px solid rgba(49, 90, 180, 0.18);
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.72);
+                color: #315a8c;
+                cursor: pointer;
+                transform: translateY(-50%);
+            }
+
+            .paper-map-close svg {
+                width: 1rem;
+                height: 1rem;
+                stroke: currentColor;
+                stroke-width: 2;
+            }
+
+            .paper-map-city-list {
+                position: absolute;
+                top: calc(100% - 4px);
+                left: 1.4rem;
+                z-index: 8;
+                width: min(360px, calc(100vw - 48px));
+                max-height: min(440px, 62vh);
+                margin: 0;
+                padding: 0.45rem;
+                overflow-y: auto;
+                border: 1px solid rgba(49, 90, 180, 0.18);
+                border-radius: 8px;
+                background: rgba(255, 255, 255, 0.98);
+                box-shadow: 0 18px 42px rgba(21, 45, 80, 0.2);
+                list-style: none;
+            }
+
+            .paper-map-city-list[hidden] {
+                display: none;
+            }
+
+            .paper-map-city-list button {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                width: 100%;
+                min-height: 36px;
+                padding: 0.35rem 0.55rem;
+                border: 0;
+                border-radius: 5px;
+                background: transparent;
+                color: #31415f;
+                font: inherit;
+                text-align: left;
+                cursor: pointer;
+            }
+
+            .paper-map-city-list button:hover,
+            .paper-map-city-list button.is-active {
+                background: rgba(91, 132, 207, 0.1);
+            }
+
+            .paper-map-city-list strong {
+                margin-left: 1rem;
+                color: #315a8c;
+            }
+
+            .paper-map-stage {
+                position: relative;
+                display: grid;
+                place-items: center;
+                min-height: 0;
+                overflow: hidden;
+            }
+
+            .paper-map-svg {
+                display: block;
+                width: 100%;
+                height: 100%;
+                min-height: 420px;
+            }
+
+            .paper-map-land path {
+                fill: rgba(90, 125, 151, 0.22);
+                stroke: rgba(247, 250, 253, 0.96);
+                stroke-width: 0.7;
+                stroke-linejoin: round;
+                vector-effect: non-scaling-stroke;
+            }
+
+            .paper-map-land path:nth-child(3n + 2) {
+                fill: rgba(79, 116, 145, 0.27);
+            }
+
+            .paper-map-land path:nth-child(3n) {
+                fill: rgba(107, 139, 162, 0.18);
+            }
+
+            .paper-map-dot-pulse {
+                fill: rgba(61, 151, 105, 0.2);
+                animation: paper-map-pulse 1.8s ease-in-out infinite alternate;
+                transform-box: fill-box;
+                transform-origin: center;
+                pointer-events: none;
+            }
+
+            .paper-map-dot {
+                fill: #2f9a68;
+                stroke: rgba(255, 255, 255, 0.94);
+                stroke-width: 1.1;
+                cursor: pointer;
+            }
+
+            .paper-map-dot.is-active {
+                fill: #176f55;
+                stroke-width: 1.8;
+            }
+
+            .paper-map-tooltip {
+                position: absolute;
+                z-index: 4;
+                max-width: min(300px, calc(100% - 24px));
+                padding: 0.55rem 0.7rem;
+                border: 1px solid rgba(49, 90, 180, 0.16);
+                border-radius: 7px;
+                background: rgba(255, 255, 255, 0.96);
+                color: #253752;
+                font-size: 0.82rem;
+                line-height: 1.35;
+                box-shadow: 0 12px 30px rgba(21, 45, 80, 0.16);
+                pointer-events: none;
+            }
+
+            .paper-map-tooltip[hidden] {
+                display: none;
+            }
+
+            .paper-map-status {
+                position: absolute;
+                left: 50%;
+                bottom: 1.2rem;
+                z-index: 3;
+                margin: 0;
+                color: #5a6c82;
+                font-size: 0.85rem;
+                transform: translateX(-50%);
+            }
+
+            .dark .paper-map-dialog {
+                border-color: rgba(255, 255, 255, 0.13);
+                background: rgba(9, 14, 21, 0.98);
+            }
+
+            .dark .paper-map-head {
+                border-color: rgba(255, 255, 255, 0.12);
+            }
+
+            .dark .paper-map-title,
+            .dark .paper-map-status {
+                color: rgba(255, 255, 255, 0.9);
+            }
+
+            .dark .paper-map-summary,
+            .dark .paper-map-close,
+            .dark .paper-map-city-list,
+            .dark .paper-map-tooltip {
+                border-color: rgba(255, 255, 255, 0.14);
+                background: rgba(18, 25, 35, 0.98);
+                color: rgba(255, 255, 255, 0.9);
+            }
+
+            .dark .paper-map-city-list button {
+                color: rgba(255, 255, 255, 0.86);
+            }
+
+            .dark .paper-map-land path {
+                fill: rgba(132, 164, 187, 0.24);
+                stroke: rgba(9, 14, 21, 0.92);
+            }
+
+            .dark .paper-map-land path:nth-child(3n + 2) {
+                fill: rgba(145, 177, 200, 0.3);
+            }
+
+            .dark .paper-map-land path:nth-child(3n) {
+                fill: rgba(112, 150, 177, 0.2);
+            }
+
+            @keyframes paper-map-pulse {
+                from { opacity: 0.42; transform: scale(0.92); }
+                to { opacity: 0.9; transform: scale(1.18); }
+            }
+
+            @media (max-width: 720px) {
+                .evaluation-table-wrap {
+                    width: 100%;
+                    margin-left: 0;
+                }
+
+                .faq-list {
+                    width: 100%;
+                    margin-left: 0;
+                }
+
+                .visitor-map-toggle {
+                    right: 1rem;
+                    bottom: 4.8rem;
+                    width: 2.5rem;
+                    height: 2.5rem;
+                }
+
+                .paper-map-modal {
+                    padding: 8px;
+                }
+
+                .paper-map-dialog {
+                    width: 100%;
+                    height: min(760px, 94vh);
+                }
+
+                .paper-map-head {
+                    align-items: flex-start;
+                    flex-direction: column;
+                    gap: 0.55rem;
+                    padding: 0.85rem 3.8rem 0.85rem 1rem;
+                }
+
+                .paper-map-city-list {
+                    left: 1rem;
+                }
+            }
+
+            .header-wrapper .button-container {
+                position: absolute;
+                left: 2rem;
+                bottom: 9rem;
+                z-index: 4;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: flex-start;
+                gap: 0.52rem;
+                margin-top: 0 !important;
+                margin-bottom: 0 !important;
+                align-items: center;
+            }
+
+            .header-wrapper .button-container .button {
+                display: inline-flex !important;
+                align-items: center;
+                justify-content: center;
+                gap: 0.42rem;
+                white-space: nowrap;
+                flex: 0 0 auto;
+                margin: 0 !important;
+                min-height: 42px;
+                padding: 0.6rem 0.94rem !important;
+                font-size: 0.92rem !important;
+                background: rgba(229, 238, 253, 1) !important;
+                border: 2px solid #315AB4 !important;
+                color: #234182 !important;
+                border-radius: 999px !important;
+                box-shadow: none !important;
+                font-weight: 700;
+            }
+
+            .header-wrapper .button-container .button .button-leading-icon {
+                display: inline-flex !important;
+                align-items: center;
+                justify-content: center;
+                width: 1em;
+                height: 1em;
+                margin: 0 !important;
+                padding: 0 !important;
+                line-height: 1;
+                flex: 0 0 auto;
+                overflow: visible !important;
+                color: inherit !important;
+                background: transparent !important;
+                border: 0 !important;
+                box-shadow: none !important;
+                filter: none !important;
+            }
+
+            .header-wrapper .button-container .button .button-leading-icon i,
+            .header-wrapper .button-container .button .button-leading-icon svg,
+            .header-wrapper .button-container .button .button-leading-icon img {
+                display: block;
+                width: 1em;
+                height: 1em;
+                margin: 0 !important;
+                color: currentColor;
+                filter: none !important;
+                background: transparent !important;
+                border: 0 !important;
+                box-shadow: none !important;
+                overflow: visible !important;
+            }
+
+            .header-wrapper .button-container .button .button-leading-icon img {
+                object-fit: contain;
+            }
+
+            .header-wrapper .button-container .button:hover {
+                background: rgba(216, 230, 253, 0.66) !important;
+                border-color: #274a98 !important;
+                color: #1b3468 !important;
+                transform: translateY(-1px);
+            }
+
+            .paper-site-counter-footer {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                margin: 42px auto 28px;
+                text-align: center;
+                color: rgba(32, 53, 82, 0.58);
+                font-size: 0.9rem;
+                font-weight: 600;
+                letter-spacing: -0.01em;
+            }
+            .dark .paper-site-counter-footer {
+                color: rgba(255, 255, 255, 0.58);
+            }
+        
+            .paper-site-counter-value::before {
+                content: "｜";
+                margin-right: 8px;
+                color: rgba(32, 53, 82, 0.38);
+            }
+
+            .dark .paper-site-counter-value::before {
+                color: rgba(255, 255, 255, 0.38);
+            }
+
+            .bibtex-card {
+                position: relative;
+                overflow: hidden;
+                width: 150%;
+                margin: 0 0 0 -20%;
+                border: 1px solid rgba(32, 53, 82, 0.08);
+                border-radius: 14px;
+                background: rgba(246, 248, 250, 0.46);
+            }
+
+            .bibtex-card pre {
+                margin: 0;
+                padding: 1.25rem 1.35rem;
+                padding-right: 6.2rem;
+                overflow-x: auto;
+                background: transparent;
+                color: #3c4b5f;
+                font-size: 0.86rem;
+                line-height: 1.5;
+            }
+
+            .bibtex-card code {
+                font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+                white-space: pre;
+            }
+
+            .bibtex-copy-button {
+                position: absolute;
+                top: 0.8rem;
+                right: 0.8rem;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.34rem;
+                padding: 0.4rem 0.64rem;
+                border: 1px solid rgba(32, 53, 82, 0.12);
+                border-radius: 11px;
+                background: rgba(255, 255, 255, 0.62);
+                color: #40516a;
+                font-size: 0.78rem;
+                font-weight: 700;
+                line-height: 1;
+                cursor: pointer;
+                transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+            }
+
+            .bibtex-copy-button:hover {
+                transform: translateY(-1px);
+                background: rgba(255, 255, 255, 0.86);
+                border-color: rgba(32, 53, 82, 0.22);
+            }
+
+            .bibtex-copy-button svg {
+                width: 1em;
+                height: 1em;
+                display: block;
+            }
+
+            .dark .bibtex-card {
+                border-color: rgba(255, 255, 255, 0.14);
+                background: rgba(0, 0, 0, 0.86);
+            }
+
+            .dark .bibtex-card pre {
+                color: rgba(255, 255, 255, 0.9);
+            }
+
+            .dark .bibtex-copy-button {
+                border-color: rgba(255, 255, 255, 0.18);
+                background: rgba(255, 255, 255, 0.08);
+                color: rgba(255, 255, 255, 0.88);
+            }
+
+            .dark .bibtex-copy-button:hover {
+                border-color: rgba(255, 255, 255, 0.34);
+                background: rgba(255, 255, 255, 0.14);
+            }
+
+            @media (max-width: 640px) {
+                .bibtex-card {
+                    width: 100%;
+                    margin-left: 0;
+                }
+
+                .bibtex-card pre {
+                    padding: 3.2rem 1rem 1.1rem;
+                    font-size: 0.78rem;
+                }
+            }
+
+            @media (max-width: 900px) {
+                .header-wrapper {
+                    background-position: 66% top;
+                }
+
+                .header-wrapper .header-container {
+                    position: relative !important;
+                    padding: 42px 16px 24px !important;
+                }
+
+                .header-wrapper .header-content {
+                    max-width: 100% !important;
+                    margin-left: 0;
+                }
+
+                .header-wrapper .cover-title-break {
+                    display: none;
+                }
+
+                .header-wrapper .cover-highlights {
+                    width: 100%;
+                    grid-template-columns: minmax(0, 1fr);
+                }
+
+                .header-wrapper .cover-highlights li {
+                    width: auto !important;
+                    margin-left: 0 !important;
+                    border-radius: 16px;
+                }
+
+                .header-wrapper .button-container {
+                    position: static;
+                    flex-wrap: wrap;
+                    margin-top: 1.25rem !important;
+                }
+            }
+
+            @media (max-width: 640px) {
+                .header-wrapper {
+                    min-height: auto;
+                    padding-bottom: 1.5rem;
+                    background-position: 72% top;
+                }
+
+                .header-wrapper .cover-kicker {
+                    font-size: 0.72rem;
+                }
+
+                .header-wrapper .header-content h1 {
+                    max-width: 100%;
+                    font-size: 1.9rem !important;
+                    line-height: 1.12;
+                }
+
+                .header-wrapper .cover-highlights {
+                    grid-template-columns: 1fr;
+                    gap: 0.5rem;
+                }
+
+                .header-wrapper .cover-highlights li {
+                    grid-template-columns: auto minmax(0, 1fr);
+                    min-height: 0;
+                    padding: 0.65rem 0.72rem;
+                    font-size: 0.84rem;
+                    line-height: 1.4;
+                }
+
+                .header-wrapper .highlight-number {
+                    font-size: 1.35rem;
+                }
+
+                .header-wrapper .button-container {
+                    gap: 0.4rem;
+                }
+
+                .header-wrapper .button-container .button {
+                    min-height: 36px;
+                    padding: 0.48rem 0.7rem !important;
+                    font-size: 0.8rem !important;
+                }
+            }
+
+        </style>
+
+        <link rel="stylesheet" href="./static/css/sky.css">
+
+        <style>
+            /* ---- Ground3 additions on top of the sky skin ---- */
+            .sky-title-word.g3-word {
+                font-size: clamp(4rem, 12vw, 11rem);
+                color: var(--s-ink); padding-top: 0.06em;
+                text-shadow: none;
+            }
+            .sky-chip--soon { opacity: 0.85; }
+            html body .sky-authors sup { font-size: 0.6em; margin-left: 1px; }
+            html body .g3-affils { margin: 10px 0 0 !important; max-width: 980px; font-size: 0.92rem; line-height: 1.6; color: var(--s-ink) !important; opacity: 0.85; }
+            html body .g3-affils .g3-affil { display: inline-block; margin: 0 1.4em 0 0; color: inherit !important; }
+            html body .sky-authors .g3-author { white-space: nowrap; }
+            html body .g3-affils sup { font-size: 0.7em; margin-right: 1px; }
+            html.dark body .g3-affils, html body .header-wrapper.sky-hero .g3-affils { color: #fff !important; }
+            html body .highlight-copy b.g3-num { color: var(--s-blue) !important; font-weight: 800; }
+            html.dark body .highlight-copy b.g3-num { color: var(--s-sky2) !important; }
+            html body .sky-ticker b { margin: 0 0.12em !important; }
+            html body .sky-ticker-track { animation: sky-marquee 84s linear infinite !important; }
+            html body .sky-ticker:hover .sky-ticker-track { animation-play-state: running !important; }
+            html body .header-wrapper.sky-hero .sky-authors {
+                margin: 20px 0 0 !important; max-width: 820px; color: var(--s-ink) !important;
+                font: 700 1.12rem/1.5 var(--s-body); text-shadow: none;
+            }
+            html body .sky-authors a { color: var(--s-ink) !important; text-decoration: none !important; border-bottom: 2px solid rgba(47, 124, 246, 0.45) !important; }
+            html body .sky-authors a:hover { color: var(--s-blue) !important; border-color: var(--s-blue) !important; }
+            html.dark body .sky-authors a, html.dark body .sky-authors span, html.dark body .header-wrapper.sky-hero .sky-authors { color: #fff !important; }
+            html body .sky-authors span { color: var(--s-ink) !important; }
+
+            /* plain hero: medium blue gradient with a faint map grid (no illustrations) */
+            html body .header-wrapper.sky-hero {
+                background-color: #3f86dc !important;
+                background-image:
+                    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+                    radial-gradient(ellipse 60% 70% at 88% 12%, rgba(140, 236, 255, 0.55), rgba(140, 236, 255, 0) 70%),
+                    radial-gradient(ellipse 55% 60% at 8% 100%, rgba(120, 110, 240, 0.35), rgba(120, 110, 240, 0) 70%),
+                    linear-gradient(135deg, #2f64cf 0%, #3a82e0 45%, #3fa6e6 75%, #4cc3e0 100%) !important;
+                background-size: 56px 56px, 56px 56px, 100% 100%, 100% 100%, 100% 100% !important;
+            }
+            html.dark body .header-wrapper.sky-hero {
+                background-color: #163a73 !important;
+                background-image:
+                    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                    linear-gradient(135deg, #142f66 0%, #1b4a90 55%, #1d6f9c 100%) !important;
+                background-size: 56px 56px, 56px 56px, 100% 100% !important;
+            }
+            html body .header-wrapper.sky-hero .header-container { padding-bottom: clamp(44px, 6vw, 72px) !important; }
+            html body .header-wrapper.sky-hero .header-content, html body .header-wrapper.sky-hero h1.sky-title,
+            html body .header-wrapper.sky-hero .sky-title-word.g3-word, html body .header-wrapper.sky-hero .sky-subtitle,
+            html body .header-wrapper.sky-hero .sky-authors, html body .header-wrapper.sky-hero .sky-authors a, html body .header-wrapper.sky-hero .sky-authors span { color: #fff !important; text-shadow: none !important; }
+            html body .header-wrapper.sky-hero .sky-authors a { border-bottom-color: rgba(255, 255, 255, 0.55) !important; }
+            html body .header-wrapper.sky-hero .sky-authors a:hover { border-bottom-color: #fff !important; }
+            html body .header-wrapper.sky-hero .sky-chip { background: #fff; color: var(--s-blue); box-shadow: none; }
+            html body .header-wrapper.sky-hero .sky-chip--ghost { background: rgba(255, 255, 255, 0.12); color: #fff; border: 1px solid rgba(255, 255, 255, 0.55); }
+            html body .header-wrapper.sky-hero { position: relative; }
+            .header-wrapper.sky-hero .header-container { position: relative; z-index: 1; }
+            /* section badge is 54px vs 46px for the hero cards: scale the number with it */
+            html body d-article section > h1::after { font-size: 1.32rem !important; }
+            /* first screen only: title block + buttons; the four cards start right below it */
+            html body .header-wrapper.sky-hero:not(.g3-band) { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; }
+            html body .header-wrapper.sky-hero:not(.g3-band) > .header-container { width: 100%; padding-top: 72px !important; padding-bottom: 48px !important; }
+            /* a bit more air between subtitle, authors, quote and buttons */
+            html body .header-wrapper.sky-hero:not(.g3-band) .sky-authors { margin-top: 28px !important; }
+            html body .header-wrapper.sky-hero:not(.g3-band) .sky-quote { margin-top: 36px !important; }
+            html body .header-wrapper.sky-hero:not(.g3-band) .button-container { margin-top: 38px !important; row-gap: 14px !important; }
+            html body .header-wrapper.sky-hero.g3-band, html.dark body .header-wrapper.sky-hero.g3-band { min-height: 0; background: transparent !important; border: 0; overflow: visible !important; }
+            html body .header-wrapper.sky-hero.g3-band > .header-container { padding-top: clamp(36px, 4vw, 56px) !important; padding-bottom: 8px !important; }
+            html body .header-wrapper.sky-hero.g3-band .cover-highlights { margin: 0 !important; }
+            html body .header-wrapper.sky-hero.g3-band > .header-container { background: none !important; box-shadow: none !important; backdrop-filter: none !important; }
+            html body .header-wrapper.sky-hero.g3-band::before, html body .header-wrapper.sky-hero.g3-band::after { display: none !important; }
+            html body .header-wrapper.sky-hero.g3-band .cover-highlights li { border: 1px solid var(--s-line); }
+            /* original owl logo on a white medallion, right of the title block (just a touch of depth) */
+            .g3-emblem {
+                position: absolute; z-index: 1; pointer-events: none;
+                width: clamp(240px, 25vw, 360px); aspect-ratio: 1; top: 50%; right: calc(max(24px, (100% - 1240px) / 2) + 40px);
+                margin-top: calc(clamp(240px, 25vw, 360px) / -2 - 24px);
+                display: grid; place-items: center; border-radius: 50%;
+                background: radial-gradient(circle at 50% 35%, #ffffff 0%, #ffffff 55%, #eef3fa 100%);
+                box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.28), 0 18px 36px rgba(10, 40, 100, 0.28), inset 0 -6px 14px rgba(15, 42, 82, 0.07);
+                animation: g3-float 6s ease-in-out infinite;
+            }
+            @keyframes g3-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+            .g3-emblem img { width: 72%; height: auto; margin-top: -3%; filter: drop-shadow(0 3px 3px rgba(15, 42, 82, 0.18)); }
+            @media (max-width: 1100px) { .g3-emblem { display: none; } }
+            @media (prefers-reduced-motion: reduce) { .g3-emblem { animation: none; } }
+            .navbar .logo .logo-img { height: 34px; width: auto; }
+            html body .authors .author-name { border-bottom-color: transparent !important; }
+
+            /* HF / ModelScope dropdowns styled as hero buttons */
+            .button-container { position: relative; z-index: 5; }
+            details.dl-menu { position: relative; display: inline-block; }
+            /* let the open HF / ModelScope menus hang below the hero instead of being clipped by it */
+            html body .header-wrapper.sky-hero:not(.g3-band) { overflow-x: clip !important; overflow-y: visible !important; position: relative; z-index: 6; }
+            details.dl-menu > summary { list-style: none; cursor: pointer; }
+            details.dl-menu > summary::-webkit-details-marker { display: none; }
+            details.dl-menu .dl-caret { font-size: 0.72rem; margin-left: 2px; transition: transform 160ms; }
+            details.dl-menu[open] .dl-caret { transform: rotate(180deg); }
+            details.dl-menu .dl-list {
+                position: absolute; left: 0; top: calc(100% + 8px); z-index: 20; min-width: 250px;
+                display: flex; flex-direction: column; padding: 8px; border-radius: 20px;
+                background: var(--s-card); box-shadow: var(--s-lift-hover);
+            }
+            details.dl-menu .dl-list a {
+                display: flex; align-items: baseline; gap: 10px; padding: 9px 12px; border-radius: 12px;
+                color: var(--s-fg) !important; text-decoration: none !important; font: 700 0.92rem/1.2 var(--s-body);
+            }
+            details.dl-menu .dl-list a:hover { background: var(--s-tint); color: var(--s-blue) !important; }
+            details.dl-menu .dl-name { white-space: nowrap; }
+            details.dl-menu .dl-kind { min-width: 92px; font-weight: 400; font-size: 0.82rem; color: var(--s-fg-soft); }
+            .button.is-disabled { opacity: 0.72; cursor: default; }
+
+            /* dataset stat cards */
+            .stat-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 1.6rem; margin-bottom: 1.6rem; }
+            .stat { padding: 18px 10px 16px; border-radius: 22px; background: var(--s-card); box-shadow: 0 10px 28px rgba(10, 58, 133, 0.1); text-align: center; }
+            .stat b { display: block; font: 700 1.9rem/1.1 var(--s-title); color: var(--s-blue); }
+            .stat:nth-child(2) b { color: var(--s-green); } .stat:nth-child(3) b { color: var(--s-orange); }
+            .stat:nth-child(4) b { color: var(--s-purple); } .stat:nth-child(5) b { color: var(--s-sky0); }
+            html.dark .stat:nth-child(5) b { color: var(--s-sky2); }
+            .stat span { display: block; margin-top: 6px; font: 400 0.86rem/1.35 var(--s-body); color: var(--s-fg-soft); }
+
+            /* key finding card */
+            .key-finding {
+                position: relative; margin-top: 1.6rem; margin-bottom: 1.6rem; padding: 18px 22px 18px 64px; border-radius: 22px;
+                background: var(--s-mintbg); color: var(--s-fg); font: 400 1rem/1.6 var(--s-body);
+            }
+            html.dark .key-finding { background: #0f2f3a; }
+            .key-finding::before {
+                content: "\f0eb"; font-family: "Font Awesome 6 Free"; font-weight: 900;
+                position: absolute; left: 20px; top: 18px; width: 30px; height: 30px; border-radius: 50%;
+                display: grid; place-items: center; background: var(--s-green); color: #fff; font-size: 0.9rem;
+            }
+            .key-finding strong { color: var(--s-green); }
+
+            /* tables */
+            .evaluation-table th, .evaluation-table td { text-align: center; white-space: nowrap; }
+            .evaluation-table td:first-child { text-align: left; }
+            .evaluation-table thead .sub th { font-weight: 400 !important; font-style: italic; font-size: 0.82em; }
+            /* light, paper-like tables: no dark header, no tinted rows/columns; best results only in bold */
+            html body table.evaluation-table th, html body table.evaluation-table thead th,
+            html body table.evaluation-table thead th:first-child, html.dark body table.evaluation-table thead th {
+                background: var(--s-card) !important; color: var(--s-fg) !important; border-color: var(--s-border) !important;
+            }
+            html body table.evaluation-table thead tr:last-child th { border-bottom: 1.5px solid var(--s-fg-soft) !important; }
+            html body table.evaluation-table thead tr:first-child th { border-top: 0 !important; }
+            html body table.evaluation-table .best-model td, html body table.evaluation-table .best-model th,
+            html.dark body table.evaluation-table .best-model td { background: var(--s-card) !important; }
+            html body table.evaluation-table .best-model td { border-top: 1.5px solid var(--s-fg-soft) !important; }
+            html body table.evaluation-table .table-group th, html.dark body table.evaluation-table .table-group th {
+                background: color-mix(in srgb, var(--s-fg) 4%, var(--s-card)) !important; color: var(--s-fg-soft) !important;
+            }
+            html body .evaluation-table .best-model td { font-weight: 700 !important; }
+            html body .evaluation-table td strong, html body .evaluation-table td u { color: inherit !important; }
+            html body .evaluation-table .table-group th { text-transform: none !important; letter-spacing: 0 !important; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace !important; font-size: 0.82rem; text-align: left; }
+            .evaluation-table.g3-main { font-size: 0.84rem; }
+            .evaluation-table.g3-main th, .evaluation-table.g3-main td { padding: 0.5rem 0.55rem; }
+            .evaluation-table.abl td:first-child { text-align: center; }
+            .evaluation-table.abl th { text-align: center; }
+            .table-note { font: 400 0.88rem/1.55 var(--s-body); color: var(--s-fg-soft); margin-top: 0.8rem; }
+            .setting-list li { margin-bottom: 0.35rem; }
+            figure.narrow img, figure.narrow { max-width: 760px; margin-left: auto !important; margin-right: auto !important; }
+            figure.g3-small img, figure.g3-small { max-width: 600px; }
+            img.pdf-figure { image-rendering: auto !important; }
+
+            /* resources table */
+            .links-table { width: 100%; border-collapse: collapse; font: 400 0.95rem/1.5 var(--s-body); }
+            .links-table th, .links-table td { padding: 12px 18px; text-align: left; vertical-align: top; }
+            .links-table td + td { white-space: nowrap; }
+
+            @media (max-width: 720px) {
+                .g3-br { display: none; }
+                .stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+                .links-table td + td { white-space: normal; }
+                details.dl-menu .dl-list { min-width: 220px; }
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="reading-progress-bar" id="reading-progress"></div>
+
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="#cover" class="logo" aria-label="Back to the Ground3 cover">
+                    <img src="./static/img/owl.svg?v=4603bea7" alt="Ground3 logo" class="logo-img">Ground3
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#abstract" data-en="Abstract" data-zh="摘要">Abstract</a></li>
+                    <li><a href="#task" data-en="Task" data-zh="任务">Task</a></li>
+                    <li><a href="#dataset" data-en="Data" data-zh="数据">Data</a></li>
+                    <li><a href="#method" data-en="Method" data-zh="方法">Method</a></li>
+                    <li><a href="#experiments" data-en="Results" data-zh="实验">Results</a></li>
+                    <li><a href="#resources" data-en="Resources" data-zh="资源">Resources</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <div class="lang-switch" id="langSwitch">
+                        <span class="lang-option" data-lang="en">EN</span>
+                        <span class="lang-option" data-lang="zh">中文</span>
+                        <div class="lang-slider"></div>
+                    </div>
+                    <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+                </div>
+            </div>
+        </nav>
+
+        <button class="theme-toggle" aria-label="Toggle dark/light mode">
+            <i class="fa-solid fa-moon"></i>
+            <span class="fallback-icon" style="display:none;">🌙</span>
+        </button>
+        <button class="back-to-top" aria-label="Back to top">
+            <i class="fas fa-arrow-up"></i>
+            <span class="fallback-icon" style="display:none;">⬆</span>
+        </button>
+
+        <div class="header-wrapper sky-hero" id="cover">
+            <div class="g3-emblem" aria-hidden="true"><img src="./static/img/owl.svg?v=4603bea7" alt=""></div>
+            <div class="header-container" id="header-container">
+                <div class="header-content">
+                    <div class="sky-topline">
+                        <span class="sky-chip">AAAI 2027</span>
+                        <span class="sky-chip sky-chip--ghost">Optical &middot; SAR &middot; Text</span>
+                    </div>
+                    <h1 class="sky-title" aria-label="Ground3: Large Multimodal Model for Grounded Detection across Optical, SAR, and Text Modalities">
+                        <span class="sky-title-word g3-word" aria-hidden="true">Ground3</span>
+                        <span class="sky-subtitle" aria-hidden="true">Large Multimodal Model for Grounded Detection<br class="g3-br"> across Optical, SAR, and Text Modalities</span>
+                    </h1>
+                    <p class="sky-authors"><span class="g3-author"><a href="https://intellisensing.github.io/our-team/ruiqing-yu/" target="_blank" rel="noreferrer">Ruiqing Yu</a><sup>1,2</sup></span>, <span class="g3-author"><a href="https://jianchengpan.space" target="_blank" rel="noreferrer">Jiancheng Pan</a><sup>3</sup></span>, <span class="g3-author"><a href="https://yanxingliu.github.io/" target="_blank" rel="noreferrer">Yanxing Liu</a><sup>4</sup></span>, <span class="g3-author"><a href="https://jiuniu.ruantang.top/" target="_blank" rel="noreferrer">Jiuniu Wang</a><sup>5</sup></span>, <span class="g3-author"><a href="https://teacher.bupt.edu.cn/xuwenjia/zh_CN/index.htm" target="_blank" rel="noreferrer">Wenjia Xu</a><sup>1,2*</sup></span></p>
+                    <p class="g3-affils"><span class="g3-affil"><sup>1</sup>State Key Laboratory of Networking and Switching Technology, Beijing University of Posts and Telecommunications</span><span class="g3-affil"><sup>2</sup>Beijing Key Laboratory of Convergent Communications and Networking Technologies in LEO Satellite Systems</span><span class="g3-affil"><sup>3</sup>Tsinghua University</span><span class="g3-affil"><sup>4</sup>Chongqing Ant Consumer Finance Co., Ltd.</span><span class="g3-affil"><sup>5</sup>City University of Hong Kong</span><span class="g3-affil" data-en="&lt;sup&gt;*&lt;/sup&gt;Corresponding author" data-zh="&lt;sup&gt;*&lt;/sup&gt;通讯作者"><sup>*</sup>Corresponding author</span></p>
+                    <p class="sky-quote" data-en="Show me one example, in optical, in SAR, or just by name, and I will find &lt;b&gt;every match&lt;/b&gt;: day or night, through cloud and rain." data-zh="给我一个例子，光学的、SAR 的，或者只说个名字，我都能找出&lt;b&gt;所有同类目标&lt;/b&gt;：不分昼夜，穿云透雨。">Show me one example, in optical, in SAR, or just by name, and I will find <b>every match</b>: day or night, through cloud and rain.</p>
+                </div>
+                <div class="button-container">
+                    <a href="https://arxiv.org/abs/2612.11050" class="button" target="_blank" rel="noreferrer">
+                        <span class="button-leading-icon" aria-hidden="true"><img src="./static/img/icons/arxiv-logomark-small.svg?v=51df9746" alt=""></span>
+                        <span>arXiv</span>
+                    </a>
+                    <a href="https://github.com/IntelliSensing/Ground3" class="button" target="_blank" rel="noreferrer">
+                        <span class="button-leading-icon" aria-hidden="true"><img src="./static/img/icons/github.svg?v=3dd2cc81" alt=""></span>
+                        <span>GitHub</span>
+                    </a>
+                    <details class="dl-menu">
+                        <summary class="button">
+                            <span class="button-leading-icon" aria-hidden="true"><img src="./static/img/icons/huggingface.svg?v=bb990d70" alt=""></span>
+                            <span>Hugging Face</span>
+                            <i class="fas fa-chevron-down dl-caret" aria-hidden="true"></i>
+                        </summary>
+                        <div class="dl-list">
+                            <a href="https://huggingface.co/BenQing2002/Ground3" target="_blank" rel="noreferrer"><span class="dl-kind" data-en="Model" data-zh="模型">Model</span><span class="dl-name">Ground3</span></a>
+                            <a href="https://huggingface.co/datasets/BenQing2002/Ground3-Train" target="_blank" rel="noreferrer"><span class="dl-kind" data-en="Training data" data-zh="训练数据">Training data</span><span class="dl-name">Ground3-Train</span></a>
+                            <a href="https://huggingface.co/datasets/BenQing2002/Ground3-Bench" target="_blank" rel="noreferrer"><span class="dl-kind" data-en="Benchmark" data-zh="评测基准">Benchmark</span><span class="dl-name">Ground3-Bench</span></a>
+                        </div>
+                    </details>
+                    <details class="dl-menu">
+                        <summary class="button">
+                            <span class="button-leading-icon" aria-hidden="true"><img src="./static/img/icons/modelscope-color.svg?v=667139fc" alt=""></span>
+                            <span>ModelScope</span>
+                            <i class="fas fa-chevron-down dl-caret" aria-hidden="true"></i>
+                        </summary>
+                        <div class="dl-list">
+                            <a href="https://modelscope.cn/models/benqing/Ground3" target="_blank" rel="noreferrer"><span class="dl-kind" data-en="Model" data-zh="模型">Model</span><span class="dl-name">Ground3</span></a>
+                            <a href="https://modelscope.cn/datasets/benqing/Ground3-160K" target="_blank" rel="noreferrer"><span class="dl-kind" data-en="Training data" data-zh="训练数据">Training data</span><span class="dl-name">Ground3-160K</span></a>
+                            <a href="https://modelscope.cn/datasets/benqing/Ground3-Bench" target="_blank" rel="noreferrer"><span class="dl-kind" data-en="Benchmark" data-zh="评测基准">Benchmark</span><span class="dl-name">Ground3-Bench</span></a>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>
+        <div class="sky-ticker" aria-hidden="true"><div class="sky-ticker-track"><span data-en="&lt;b&gt;6&lt;/b&gt; reference&amp;rarr;target settings" data-zh="&lt;b&gt;6&lt;/b&gt; 种参考&amp;rarr;目标设置"><b>6</b> reference&rarr;target settings</span><span data-en="&lt;b&gt;6,000&lt;/b&gt; verified benchmark samples" data-zh="&lt;b&gt;6,000&lt;/b&gt; 条人工核验评测样本"><b>6,000</b> verified benchmark samples</span><span data-en="&lt;b&gt;~68K&lt;/b&gt; benchmark boxes" data-zh="&lt;b&gt;~6.8 万&lt;/b&gt;个评测框"><b>~68K</b> benchmark boxes</span><span data-en="&lt;b&gt;~160K&lt;/b&gt; training samples" data-zh="&lt;b&gt;~16 万&lt;/b&gt;条训练样本"><b>~160K</b> training samples</span><span data-en="&lt;b&gt;64K&lt;/b&gt; paired OPT&amp;ndash;SAR images" data-zh="&lt;b&gt;6.4 万&lt;/b&gt;对光学&amp;ndash;SAR 配准图像"><b>64K</b> paired OPT&ndash;SAR images</span><span data-en="&lt;b&gt;76.9&lt;/b&gt;&amp;nbsp;/ &lt;b&gt;75.6&lt;/b&gt; overall F1 (visual / text)" data-zh="总体 F1 &lt;b&gt;76.9&lt;/b&gt;&amp;nbsp;/ &lt;b&gt;75.6&lt;/b&gt;（视觉 / 文本）"><b>76.9</b>&nbsp;/ <b>75.6</b> overall F1 (visual / text)</span><span data-en="&lt;b&gt;&amp;minus;48.4%&lt;/b&gt; LLM compute" data-zh="大模型计算量 &lt;b&gt;&amp;minus;48.4%&lt;/b&gt;"><b>&minus;48.4%</b> LLM compute</span><span data-en="&lt;b&gt;6&lt;/b&gt; reference&amp;rarr;target settings" data-zh="&lt;b&gt;6&lt;/b&gt; 种参考&amp;rarr;目标设置"><b>6</b> reference&rarr;target settings</span><span data-en="&lt;b&gt;6,000&lt;/b&gt; verified benchmark samples" data-zh="&lt;b&gt;6,000&lt;/b&gt; 条人工核验评测样本"><b>6,000</b> verified benchmark samples</span><span data-en="&lt;b&gt;~68K&lt;/b&gt; benchmark boxes" data-zh="&lt;b&gt;~6.8 万&lt;/b&gt;个评测框"><b>~68K</b> benchmark boxes</span><span data-en="&lt;b&gt;~160K&lt;/b&gt; training samples" data-zh="&lt;b&gt;~16 万&lt;/b&gt;条训练样本"><b>~160K</b> training samples</span><span data-en="&lt;b&gt;64K&lt;/b&gt; paired OPT&amp;ndash;SAR images" data-zh="&lt;b&gt;6.4 万&lt;/b&gt;对光学&amp;ndash;SAR 配准图像"><b>64K</b> paired OPT&ndash;SAR images</span><span data-en="&lt;b&gt;76.9&lt;/b&gt;&amp;nbsp;/ &lt;b&gt;75.6&lt;/b&gt; overall F1 (visual / text)" data-zh="总体 F1 &lt;b&gt;76.9&lt;/b&gt;&amp;nbsp;/ &lt;b&gt;75.6&lt;/b&gt;（视觉 / 文本）"><b>76.9</b>&nbsp;/ <b>75.6</b> overall F1 (visual / text)</span><span data-en="&lt;b&gt;&amp;minus;48.4%&lt;/b&gt; LLM compute" data-zh="大模型计算量 &lt;b&gt;&amp;minus;48.4%&lt;/b&gt;"><b>&minus;48.4%</b> LLM compute</span><span data-en="&lt;b&gt;6&lt;/b&gt; reference&amp;rarr;target settings" data-zh="&lt;b&gt;6&lt;/b&gt; 种参考&amp;rarr;目标设置"><b>6</b> reference&rarr;target settings</span><span data-en="&lt;b&gt;6,000&lt;/b&gt; verified benchmark samples" data-zh="&lt;b&gt;6,000&lt;/b&gt; 条人工核验评测样本"><b>6,000</b> verified benchmark samples</span><span data-en="&lt;b&gt;~68K&lt;/b&gt; benchmark boxes" data-zh="&lt;b&gt;~6.8 万&lt;/b&gt;个评测框"><b>~68K</b> benchmark boxes</span><span data-en="&lt;b&gt;~160K&lt;/b&gt; training samples" data-zh="&lt;b&gt;~16 万&lt;/b&gt;条训练样本"><b>~160K</b> training samples</span><span data-en="&lt;b&gt;64K&lt;/b&gt; paired OPT&amp;ndash;SAR images" data-zh="&lt;b&gt;6.4 万&lt;/b&gt;对光学&amp;ndash;SAR 配准图像"><b>64K</b> paired OPT&ndash;SAR images</span><span data-en="&lt;b&gt;76.9&lt;/b&gt;&amp;nbsp;/ &lt;b&gt;75.6&lt;/b&gt; overall F1 (visual / text)" data-zh="总体 F1 &lt;b&gt;76.9&lt;/b&gt;&amp;nbsp;/ &lt;b&gt;75.6&lt;/b&gt;（视觉 / 文本）"><b>76.9</b>&nbsp;/ <b>75.6</b> overall F1 (visual / text)</span><span data-en="&lt;b&gt;&amp;minus;48.4%&lt;/b&gt; LLM compute" data-zh="大模型计算量 &lt;b&gt;&amp;minus;48.4%&lt;/b&gt;"><b>&minus;48.4%</b> LLM compute</span><span data-en="&lt;b&gt;6&lt;/b&gt; reference&amp;rarr;target settings" data-zh="&lt;b&gt;6&lt;/b&gt; 种参考&amp;rarr;目标设置"><b>6</b> reference&rarr;target settings</span><span data-en="&lt;b&gt;6,000&lt;/b&gt; verified benchmark samples" data-zh="&lt;b&gt;6,000&lt;/b&gt; 条人工核验评测样本"><b>6,000</b> verified benchmark samples</span><span data-en="&lt;b&gt;~68K&lt;/b&gt; benchmark boxes" data-zh="&lt;b&gt;~6.8 万&lt;/b&gt;个评测框"><b>~68K</b> benchmark boxes</span><span data-en="&lt;b&gt;~160K&lt;/b&gt; training samples" data-zh="&lt;b&gt;~16 万&lt;/b&gt;条训练样本"><b>~160K</b> training samples</span><span data-en="&lt;b&gt;64K&lt;/b&gt; paired OPT&amp;ndash;SAR images" data-zh="&lt;b&gt;6.4 万&lt;/b&gt;对光学&amp;ndash;SAR 配准图像"><b>64K</b> paired OPT&ndash;SAR images</span><span data-en="&lt;b&gt;76.9&lt;/b&gt;&amp;nbsp;/ &lt;b&gt;75.6&lt;/b&gt; overall F1 (visual / text)" data-zh="总体 F1 &lt;b&gt;76.9&lt;/b&gt;&amp;nbsp;/ &lt;b&gt;75.6&lt;/b&gt;（视觉 / 文本）"><b>76.9</b>&nbsp;/ <b>75.6</b> overall F1 (visual / text)</span><span data-en="&lt;b&gt;&amp;minus;48.4%&lt;/b&gt; LLM compute" data-zh="大模型计算量 &lt;b&gt;&amp;minus;48.4%&lt;/b&gt;"><b>&minus;48.4%</b> LLM compute</span></div></div>
+        <div class="header-wrapper sky-hero g3-band">
+            <div class="header-container">
+                <ul class="cover-highlights">
+                    <li>
+                        <span class="highlight-number" aria-hidden="true">01</span>
+                        <span class="highlight-copy" data-en="&lt;strong&gt;Multimodal Reference-Guided Grounding.&lt;/strong&gt; Given an optical or SAR example object, or a category name, Ground3 localizes all matching instances in optical and SAR images, across six reference&amp;rarr;target settings." data-zh="&lt;strong&gt;多模态参考引导定位。&lt;/strong&gt;给定光学或 SAR 图像中的一个示例目标，或一个类别名称，Ground3 在光学和 SAR 图像中定位所有同类目标，覆盖六种参考&amp;rarr;目标设置。"><strong>Multimodal Reference-Guided Grounding.</strong> Given an optical or SAR example object, or a category name, Ground3 localizes all matching instances in optical and SAR images, across six reference&rarr;target settings.</span>
+                    </li>
+                    <li>
+                        <span class="highlight-number" aria-hidden="true">02</span>
+                        <span class="highlight-copy" data-en="&lt;strong&gt;Ground3-Bench &amp;amp; Ground3-160K.&lt;/strong&gt; A manually verified benchmark of 6,000 samples and about 160K training samples with visual and text references, built from public optical and SAR datasets." data-zh="&lt;strong&gt;Ground3-Bench 与 Ground3-160K。&lt;/strong&gt;6,000 条人工核验的评测样本，以及约 16 万条带视觉参考和文本参考的训练样本，均由公开光学与 SAR 数据集构建。"><strong>Ground3-Bench &amp; Ground3-160K.</strong> A manually verified benchmark of 6,000 samples and about 160K training samples with visual and text references, built from public optical and SAR datasets.</span>
+                    </li>
+                    <li>
+                        <span class="highlight-number" aria-hidden="true">03</span>
+                        <span class="highlight-copy" data-en="&lt;strong&gt;Ground3.&lt;/strong&gt; Grounding warmup, Contrastive Alignment via Modality Experts, and Modality-Aware GRPO: &lt;b class=&quot;g3-num&quot;&gt;76.9&lt;/b&gt; / &lt;b class=&quot;g3-num&quot;&gt;75.6&lt;/b&gt; overall F1 under visual / text references, +9.3 / +9.5 over the strongest fine-tuned baseline." data-zh="&lt;strong&gt;Ground3 模型。&lt;/strong&gt;三阶段训练：定位预热、基于模态专家的对比对齐、模态感知 GRPO。视觉 / 文本参考下总体 F1 达 &lt;b class=&quot;g3-num&quot;&gt;76.9&lt;/b&gt; / &lt;b class=&quot;g3-num&quot;&gt;75.6&lt;/b&gt;，比最强微调基线高 9.3 / 9.5。"><strong>Ground3.</strong> Grounding warmup, Contrastive Alignment via Modality Experts, and Modality-Aware GRPO: <b class="g3-num">76.9</b> / <b class="g3-num">75.6</b> overall F1 under visual / text references, +9.3 / +9.5 over the strongest fine-tuned baseline.</span>
+                    </li>
+                    <li>
+                        <span class="highlight-number" aria-hidden="true">04</span>
+                        <span class="highlight-copy" data-en="&lt;strong&gt;Reference Token Compression.&lt;/strong&gt; A training-free strategy that drops background-dominated reference tokens, cutting LLM computation by 48.4% while matching the full-token F1." data-zh="&lt;strong&gt;参考 Token 压缩。&lt;/strong&gt;免训练地丢弃以背景为主的参考 token，大语言模型计算量降低 48.4%，F1 与保留全部 token 时持平。"><strong>Reference Token Compression.</strong> A training-free strategy that drops background-dominated reference tokens, cutting LLM computation by 48.4% while matching the full-token F1.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <d-article>
+            <section id="abstract">
+                <h1 class="text" data-en="Abstract" data-zh="摘要">Abstract</h1>
+                <p class="text" data-en="Multimodal large language models (MLLMs) are increasingly applied to remote-sensing (RS) grounding, but existing approaches remain confined to text reference-guided grounding; visual reference-guided grounding offers a flexible complement that remote-sensing MLLMs have yet to acquire, particularly across the heterogeneous optical (OPT) and SAR sensing modalities. We therefore propose &lt;strong&gt;Multimodal Reference-Guided Grounding&lt;/strong&gt;, unifying visual- and text-reference-guided grounding across OPT, SAR, and text. We construct &lt;strong&gt;Ground3-Bench&lt;/strong&gt;, a manually verified benchmark covering six reference&amp;ndash;target settings, and &lt;strong&gt;Ground3-160K&lt;/strong&gt;, a large-scale training dataset with both visual and text references. Since fine-tuning on such data alone still falls short on cross-modal grounding, we propose &lt;strong&gt;Ground3&lt;/strong&gt;, trained with a three-stage pipeline: a reference-guided grounding warmup establishes basic task capability; Contrastive Alignment via Modality Experts applies multi-level InfoNCE alignment to paired OPT&amp;ndash;SAR representations while modality experts absorb the alignment-grounding interference; and Modality-Aware GRPO (MA-GRPO) optimizes box-level localization directly, with IoU-based soft-F1 rewards for OPT targets and DIoU-based rewards for SAR targets. Ground3 achieves the strongest overall performance on Ground3-Bench, reaching 76.9%/75.6% overall F1 under visual/text references, exceeding the strongest fine-tuned baseline by 9.3/9.5 points. We additionally propose a training-free Reference Token Compression strategy that discards background-dominated reference tokens, cutting LLM computation by 48.4% while matching the full-token F1." data-zh="多模态大语言模型（MLLM）在遥感定位任务中的应用日益广泛，但现有方法仍局限于文本参考引导的定位；视觉参考引导的定位是一种灵活的补充，而遥感多模态大模型尚不具备这一能力，在异构的光学（OPT）与 SAR 两种成像模态之间尤其如此。为此，我们提出&lt;strong&gt;多模态参考引导定位&lt;/strong&gt;（Multimodal Reference-Guided Grounding），在光学、SAR 与文本之间统一视觉参考与文本参考引导的定位。我们构建了 &lt;strong&gt;Ground3-Bench&lt;/strong&gt;——一个覆盖六种参考&amp;ndash;目标设置、经人工核验的评测基准，以及 &lt;strong&gt;Ground3-160K&lt;/strong&gt;——一个同时包含视觉参考与文本参考的大规模训练集。由于仅在这些数据上微调仍难以胜任跨模态定位，我们提出 &lt;strong&gt;Ground3&lt;/strong&gt;，采用三阶段训练：参考引导定位预热建立基本的任务能力；基于模态专家的对比对齐对配对的光学&amp;ndash;SAR 表示施加多层级 InfoNCE 对齐，同时由模态专家吸收对齐与定位之间的干扰；模态感知 GRPO（MA-GRPO）直接优化框级定位，对光学目标使用基于 IoU 的 soft-F1 奖励，对 SAR 目标使用基于 DIoU 的奖励。Ground3 在 Ground3-Bench 上取得最佳总体性能，视觉 / 文本参考下总体 F1 分别达到 76.9% / 75.6%，比最强的微调基线高 9.3 / 9.5 个点。我们还提出一种免训练的参考 Token 压缩策略，丢弃以背景为主的参考 token，在 F1 与保留全部 token 持平的同时将大语言模型计算量降低 48.4%。">Multimodal large language models (MLLMs) are increasingly applied to remote-sensing (RS) grounding, but existing approaches remain confined to text reference-guided grounding; visual reference-guided grounding offers a flexible complement that remote-sensing MLLMs have yet to acquire, particularly across the heterogeneous optical (OPT) and SAR sensing modalities. We therefore propose <strong>Multimodal Reference-Guided Grounding</strong>, unifying visual- and text-reference-guided grounding across OPT, SAR, and text. We construct <strong>Ground3-Bench</strong>, a manually verified benchmark covering six reference&ndash;target settings, and <strong>Ground3-160K</strong>, a large-scale training dataset with both visual and text references. Since fine-tuning on such data alone still falls short on cross-modal grounding, we propose <strong>Ground3</strong>, trained with a three-stage pipeline: a reference-guided grounding warmup establishes basic task capability; Contrastive Alignment via Modality Experts applies multi-level InfoNCE alignment to paired OPT&ndash;SAR representations while modality experts absorb the alignment-grounding interference; and Modality-Aware GRPO (MA-GRPO) optimizes box-level localization directly, with IoU-based soft-F1 rewards for OPT targets and DIoU-based rewards for SAR targets. Ground3 achieves the strongest overall performance on Ground3-Bench, reaching 76.9%/75.6% overall F1 under visual/text references, exceeding the strongest fine-tuned baseline by 9.3/9.5 points. We additionally propose a training-free Reference Token Compression strategy that discards background-dominated reference tokens, cutting LLM computation by 48.4% while matching the full-token F1.</p>
+                <d-figure>
+                    <figure class="narrow g3-small">
+                        <img src="figs/teaser.png?v=3e30bdbe" alt="Multimodal Reference-Guided Grounding" class="pdf-figure" data-zoomable="" draggable="false">
+                        <figcaption data-en="&lt;strong&gt;Multimodal Reference-Guided Grounding.&lt;/strong&gt; A reference, which is either a category name or an OPT/SAR image with the instance boxed in red, indicates the object category to localize in an OPT or SAR target image." data-zh="&lt;strong&gt;多模态参考引导定位。&lt;/strong&gt;参考可以是一个类别名称，也可以是一张用红框标出示例目标的光学 / SAR 图像，它指明要在光学或 SAR 目标图像中定位的目标类别。"><strong>Multimodal Reference-Guided Grounding.</strong> A reference, which is either a category name or an OPT/SAR image with the instance boxed in red, indicates the object category to localize in an OPT or SAR target image.</figcaption>
+                    </figure>
+                </d-figure>
+            </section>
+
+            <section id="task">
+                <h1 class="text" data-en="Multimodal Reference-Guided Grounding" data-zh="多模态参考引导定位">Multimodal Reference-Guided Grounding</h1>
+                <p class="text" data-en="Existing remote-sensing MLLMs specify the object to find almost exclusively by a category name. Text is explicit, but it requires the user to recognize and name the object, which is hard when the category is unfamiliar or visually ambiguous. A &lt;strong&gt;visual reference&lt;/strong&gt; instead shows the model an example object. Because remote-sensing imagery comes from heterogeneous sensors, both the reference and the target can be &lt;strong&gt;optical (OPT)&lt;/strong&gt; or &lt;strong&gt;SAR&lt;/strong&gt;. Together with text references, the task covers six reference&amp;rarr;target settings:" data-zh="现有遥感多模态大模型几乎只用类别名称来指定要找的目标。文本表达明确，但要求用户先认出并说出目标的名称，当类别陌生或外观模糊时这并不容易。&lt;strong&gt;视觉参考&lt;/strong&gt;则直接给模型看一个示例目标。由于遥感影像来自异构传感器，参考和目标都可以是&lt;strong&gt;光学（OPT）&lt;/strong&gt;或 &lt;strong&gt;SAR&lt;/strong&gt; 图像。连同文本参考，任务共覆盖六种参考&amp;rarr;目标设置：">Existing remote-sensing MLLMs specify the object to find almost exclusively by a category name. Text is explicit, but it requires the user to recognize and name the object, which is hard when the category is unfamiliar or visually ambiguous. A <strong>visual reference</strong> instead shows the model an example object. Because remote-sensing imagery comes from heterogeneous sensors, both the reference and the target can be <strong>optical (OPT)</strong> or <strong>SAR</strong>. Together with text references, the task covers six reference&rarr;target settings:</p>
+                <ul class="text setting-list">
+                    <li data-en="&lt;strong&gt;In-modal&lt;/strong&gt;: OPT&amp;rarr;OPT and SAR&amp;rarr;SAR, retrieving all instances that match a reference across images from different sensors and conditions, including all-weather, day-and-night workflows where only SAR is available." data-zh="&lt;strong&gt;模态内&lt;/strong&gt;：OPT&amp;rarr;OPT 与 SAR&amp;rarr;SAR，在来自不同传感器、不同成像条件的图像中找出与参考匹配的所有目标，包括只有 SAR 可用的全天时、全天候场景。"><strong>In-modal</strong>: OPT&rarr;OPT and SAR&rarr;SAR, retrieving all instances that match a reference across images from different sensors and conditions, including all-weather, day-and-night workflows where only SAR is available.</li>
+                    <li data-en="&lt;strong&gt;Cross-modal&lt;/strong&gt;: OPT&amp;rarr;SAR lets an optical example localize targets in hard-to-read SAR scenes without SAR expertise; SAR&amp;rarr;OPT queries a target first captured in SAR against optical imagery that is far easier to recognize." data-zh="&lt;strong&gt;跨模态&lt;/strong&gt;：OPT&amp;rarr;SAR 让用户无需 SAR 判读经验，用一个光学示例就能在难以判读的 SAR 场景中定位目标；SAR&amp;rarr;OPT 则用先在 SAR 中捕获到的目标，去检索更易辨认的光学影像。"><strong>Cross-modal</strong>: OPT&rarr;SAR lets an optical example localize targets in hard-to-read SAR scenes without SAR expertise; SAR&rarr;OPT queries a target first captured in SAR against optical imagery that is far easier to recognize.</li>
+                    <li data-en="&lt;strong&gt;Text reference&lt;/strong&gt;: TEXT&amp;rarr;OPT and TEXT&amp;rarr;SAR, with the category name as the reference." data-zh="&lt;strong&gt;文本参考&lt;/strong&gt;：TEXT&amp;rarr;OPT 与 TEXT&amp;rarr;SAR，以类别名称作为参考。"><strong>Text reference</strong>: TEXT&rarr;OPT and TEXT&rarr;SAR, with the category name as the reference.</li>
+                </ul>
+                <d-figure>
+                    <figure>
+                        <img src="figs/overview.png?v=0af3ceac" alt="Overview of the task, datasets and model performance" class="pdf-figure" data-zoomable="" draggable="false">
+                        <figcaption data-en="&lt;strong&gt;Overview of the proposed task, datasets, and model performance.&lt;/strong&gt; Top: example single- and multi-class reference&amp;ndash;target pairs across all six settings; red marks the reference image and its visual prompt (point, box, or mask, see icons), cyan marks predicted boxes on the target image. Bottom left: dataset composition of Ground3-Bench and Ground3-160K, colored by reference&amp;ndash;target setting; each ring segment is further broken down by source dataset pair. Bottom right: Ground3 ranks first in all seven reported results among fine-tuned comparison models, each shown in a distinct color (see legend); parenthetical values are the F1 margin (%) over the runner-up." data-zh="&lt;strong&gt;任务、数据集与模型性能概览。&lt;/strong&gt;上：六种设置下单类别与多类别的参考&amp;ndash;目标样例；红色标出参考图像及其视觉提示（点、框或掩码，见图标），青色为目标图像上的预测框。左下：Ground3-Bench 与 Ground3-160K 的数据构成，按参考&amp;ndash;目标设置着色，每段圆环再按来源数据集配对细分。右下：在所有微调对比模型中（各模型颜色见图例），Ground3 在全部七项结果上均排名第一；括号内为领先第二名的 F1 差值（%）。"><strong>Overview of the proposed task, datasets, and model performance.</strong> Top: example single- and multi-class reference&ndash;target pairs across all six settings; red marks the reference image and its visual prompt (point, box, or mask, see icons), cyan marks predicted boxes on the target image. Bottom left: dataset composition of Ground3-Bench and Ground3-160K, colored by reference&ndash;target setting; each ring segment is further broken down by source dataset pair. Bottom right: Ground3 ranks first in all seven reported results among fine-tuned comparison models, each shown in a distinct color (see legend); parenthetical values are the F1 margin (%) over the runner-up.</figcaption>
+                    </figure>
+                </d-figure>
+            </section>
+
+            <section id="dataset">
+                <h1 class="text" data-en="Ground3-Bench and Ground3-160K" data-zh="Ground3-Bench 与 Ground3-160K">Ground3-Bench and Ground3-160K</h1>
+                <p class="text" data-en="Each sample is a triplet of a reference (an OPT or SAR image with the prompted object marked by a box, point or mask, or a category name), a target image, and the ground-truth boxes of all matching instances in the target. Both datasets are built with the same pipeline: (1) &lt;strong&gt;category alignment&lt;/strong&gt; across source datasets, (2) &lt;strong&gt;rule-based reference&amp;ndash;target pairing&lt;/strong&gt;, and (3) &lt;strong&gt;quality control&lt;/strong&gt;, which balances the modality settings and, for the benchmark, manually removes truncated, too-small, or barely visible SAR references." data-zh="每个样本是一个三元组：参考（一张用框、点或掩码标出目标的光学或 SAR 图像，或一个类别名称）、目标图像，以及目标图像中所有匹配目标的真值框。两个数据集采用同一套构建流程：（1）跨源数据集的&lt;strong&gt;类别对齐&lt;/strong&gt;；（2）&lt;strong&gt;基于规则的参考&amp;ndash;目标配对&lt;/strong&gt;；（3）&lt;strong&gt;质量控制&lt;/strong&gt;，平衡各模态设置，并在评测集中人工剔除被截断、过小或几乎不可见的 SAR 参考。">Each sample is a triplet of a reference (an OPT or SAR image with the prompted object marked by a box, point or mask, or a category name), a target image, and the ground-truth boxes of all matching instances in the target. Both datasets are built with the same pipeline: (1) <strong>category alignment</strong> across source datasets, (2) <strong>rule-based reference&ndash;target pairing</strong>, and (3) <strong>quality control</strong>, which balances the modality settings and, for the benchmark, manually removes truncated, too-small, or barely visible SAR references.</p>
+                <div class="stat-row text">
+                    <div class="stat"><b>6</b><span data-en="reference→target settings" data-zh="种参考→目标设置">reference&rarr;target settings</span></div>
+                    <div class="stat"><b>6,000</b><span data-en="benchmark samples" data-zh="条评测样本">benchmark samples</span></div>
+                    <div class="stat"><b>~68K</b><span data-en="benchmark boxes" data-zh="个评测框">benchmark boxes</span></div>
+                    <div class="stat"><b>~160K</b><span data-en="training samples" data-zh="条训练样本">training samples</span></div>
+                </div>
+                <p class="text" data-en="&lt;strong&gt;Ground3-Bench&lt;/strong&gt; is built from the &lt;em&gt;test&lt;/em&gt; splits of DIOR and SARDet-100K and the &lt;em&gt;validation&lt;/em&gt; split of DOTA, with 1,000 samples per setting. Under visual references, OPT&amp;rarr;OPT includes within-dataset (DIOR&amp;rarr;DIOR, DOTA&amp;rarr;DOTA) and cross-dataset (DIOR&amp;harr;DOTA) pairs. &lt;strong&gt;Ground3-160K&lt;/strong&gt; is built from the &lt;em&gt;trainval&lt;/em&gt; splits of DIOR and SARDet-100K and the &lt;em&gt;train&lt;/em&gt; splits of NWPU VHR-10, LEVIR, DOTA and SODA-A, so no benchmark image is used as either a reference or a target during training." data-zh="&lt;strong&gt;Ground3-Bench&lt;/strong&gt; 取自 DIOR 与 SARDet-100K 的&lt;em&gt;测试集&lt;/em&gt;以及 DOTA 的&lt;em&gt;验证集&lt;/em&gt;，每种设置 1,000 条样本。视觉参考下，OPT&amp;rarr;OPT 包含数据集内（DIOR&amp;rarr;DIOR、DOTA&amp;rarr;DOTA）与跨数据集（DIOR&amp;harr;DOTA）两类配对。&lt;strong&gt;Ground3-160K&lt;/strong&gt; 取自 DIOR 与 SARDet-100K 的&lt;em&gt;训练+验证集&lt;/em&gt;，以及 NWPU VHR-10、LEVIR、DOTA、SODA-A 的&lt;em&gt;训练集&lt;/em&gt;，因此评测集中的图像在训练时既不会作为参考，也不会作为目标出现。"><strong>Ground3-Bench</strong> is built from the <em>test</em> splits of DIOR and SARDet-100K and the <em>validation</em> split of DOTA, with 1,000 samples per setting. Under visual references, OPT&rarr;OPT includes within-dataset (DIOR&rarr;DIOR, DOTA&rarr;DOTA) and cross-dataset (DIOR&harr;DOTA) pairs. <strong>Ground3-160K</strong> is built from the <em>trainval</em> splits of DIOR and SARDet-100K and the <em>train</em> splits of NWPU VHR-10, LEVIR, DOTA and SODA-A, so no benchmark image is used as either a reference or a target during training.</p>
+            </section>
+
+            <section id="method">
+                <h1 class="text" data-en="Method" data-zh="方法">Method</h1>
+                <d-figure>
+                    <figure>
+                        <img src="figs/framework.png?v=9a23d0e2" alt="Ground3 framework" class="pdf-figure" data-zoomable="" draggable="false">
+                        <figcaption data-en="&lt;strong&gt;Ground3 framework for Multimodal Reference-Guided Grounding.&lt;/strong&gt; Stage 1 (grounding warmup) establishes reference-guided grounding across visual, text, and joint visual-text references; Stage 2 (contrastive alignment) combines multi-level OPT&amp;ndash;SAR contrastive learning with modality experts to reduce interference between alignment and grounding; and Stage 3 (modality-aware policy optimization, MA-GRPO) directly optimizes localization with modality-aware rewards. At inference, training-free Reference Token Compression removes redundant reference tokens." data-zh="&lt;strong&gt;Ground3 多模态参考引导定位框架。&lt;/strong&gt;阶段一（定位预热）在视觉、文本及视觉+文本联合参考下建立参考引导定位能力；阶段二（对比对齐）将多层级光学&amp;ndash;SAR 对比学习与模态专家相结合，减小对齐与定位之间的干扰；阶段三（模态感知策略优化，MA-GRPO）用模态感知奖励直接优化定位。推理时，免训练的参考 Token 压缩去除冗余的参考 token。"><strong>Ground3 framework for Multimodal Reference-Guided Grounding.</strong> Stage 1 (grounding warmup) establishes reference-guided grounding across visual, text, and joint visual-text references; Stage 2 (contrastive alignment) combines multi-level OPT&ndash;SAR contrastive learning with modality experts to reduce interference between alignment and grounding; and Stage 3 (modality-aware policy optimization, MA-GRPO) directly optimizes localization with modality-aware rewards. At inference, training-free Reference Token Compression removes redundant reference tokens.</figcaption>
+                    </figure>
+                </d-figure>
+                <p class="text" data-en="Ground3 is built on Florence-2-large. A shared DaViT visual encoder encodes the target image and the reference image (with the visual prompt drawn in red), the visual tokens are concatenated with a fixed instruction, and the language model decodes the boxes autoregressively. Each box is represented by four location tokens (&lt;code&gt;&amp;lt;loc_0&amp;gt;&lt;/code&gt;&amp;ndash;&lt;code&gt;&amp;lt;loc_999&amp;gt;&lt;/code&gt;)." data-zh="Ground3 基于 Florence-2-large 构建。共享的 DaViT 视觉编码器分别编码目标图像和参考图像（视觉提示以红色绘制在参考图上），视觉 token 与固定指令拼接后，由语言模型自回归地解码出框。每个框用四个位置 token（&lt;code&gt;&amp;lt;loc_0&amp;gt;&lt;/code&gt;&amp;ndash;&lt;code&gt;&amp;lt;loc_999&amp;gt;&lt;/code&gt;）表示。">Ground3 is built on Florence-2-large. A shared DaViT visual encoder encodes the target image and the reference image (with the visual prompt drawn in red), the visual tokens are concatenated with a fixed instruction, and the language model decodes the boxes autoregressively. Each box is represented by four location tokens (<code>&lt;loc_0&gt;</code>&ndash;<code>&lt;loc_999&gt;</code>).</p>
+                <h2 class="text" data-en="Stage 1: Reference-Guided Grounding Warmup" data-zh="阶段一：参考引导定位预热">Stage 1: Reference-Guided Grounding Warmup</h2>
+                <p class="text" data-en="The base model is fine-tuned on Ground3-160K, jointly sampling visual, text, and visual+text references, which gives it basic reference-guided grounding capability." data-zh="在 Ground3-160K 上微调基座模型，混合采样视觉参考、文本参考和视觉+文本参考，使模型具备基本的参考引导定位能力。">The base model is fine-tuned on Ground3-160K, jointly sampling visual, text, and visual+text references, which gives it basic reference-guided grounding capability.</p>
+                <h2 class="text" data-en="Stage 2: Contrastive Alignment via Modality Experts" data-zh="阶段二：基于模态专家的对比对齐">Stage 2: Contrastive Alignment via Modality Experts</h2>
+                <p class="text" data-en="SAR images, formed by coherent microwave backscatter with speckle, lie far from optical images in feature space, so grounding weakens whenever the reference and target modalities differ. We align the two modalities on over 64K co-registered OPT–SAR pairs (M4-SAR, OpenEarthMap-SAR, SpaceNet 6 and SpaceNet 9) with a three-level InfoNCE loss on global, patch, and patch-to-global features:" data-zh="SAR 图像由相干微波后向散射成像、带有相干斑噪声，在特征空间中与光学图像相距甚远，因此只要参考与目标的模态不同，定位效果就会变差。我们在超过 6.4 万对配准的光学–SAR 图像（M4-SAR、OpenEarthMap-SAR、SpaceNet 6 与 SpaceNet 9）上，用全局、patch 以及 patch 到全局三个层级的 InfoNCE 损失对齐两种模态：">SAR images, formed by coherent microwave backscatter with speckle, lie far from optical images in feature space, so grounding weakens whenever the reference and target modalities differ. We align the two modalities on over 64K co-registered OPT&ndash;SAR pairs (M4-SAR, OpenEarthMap-SAR, SpaceNet 6 and SpaceNet 9) with a three-level InfoNCE loss on global, patch, and patch-to-global features:</p>
+                <p class="math text">\[ \mathcal{L}_{\mathrm{align}} = \lambda_1\mathcal{L}_{\mathrm{global}} + \lambda_2\mathcal{L}_{\mathrm{patch}} + \lambda_3\mathcal{L}_{\mathrm{cross}}. \]</p>
+                <p class="text" data-en="Optical features are stop-gradient targets, so the loss pulls SAR toward them, while they change only indirectly via shared layers; alignment micro-batches are interleaved with grounding micro-batches. Because alignment and grounding push the shared encoder in conflicting directions, selected encoder blocks get a pair of &lt;strong&gt;modality-expert FFNs&lt;/strong&gt; (OPT / SAR), selected by the input modality, while all other parameters stay shared." data-zh="光学特征作为截断梯度的目标，损失把 SAR 特征拉向它们，光学特征只会经由共享层间接变化；对齐 micro-batch 与定位 micro-batch 交替进行。由于对齐与定位会把共享编码器推向相互冲突的方向，我们为部分编码器层配备一对&lt;strong&gt;模态专家 FFN&lt;/strong&gt;（光学 / SAR），按输入模态选择，其余参数保持共享。">Optical features are stop-gradient targets, so the loss pulls SAR toward them, while they change only indirectly via shared layers; alignment micro-batches are interleaved with grounding micro-batches. Because alignment and grounding push the shared encoder in conflicting directions, selected encoder blocks get a pair of <strong>modality-expert FFNs</strong> (OPT / SAR), selected by the input modality, while all other parameters stay shared.</p>
+                <d-figure>
+                    <figure class="narrow g3-small">
+                        <img src="figs/alignment_feature_vis.png?v=81178e53" alt="t-SNE before and after contrastive alignment" class="pdf-figure" data-zoomable="" draggable="false">
+                        <figcaption data-en="&lt;strong&gt;Effect of Stage 2 contrastive alignment.&lt;/strong&gt; t-SNE of global visual-encoder features on co-registered OPT&amp;ndash;SAR pairs, before (left) and after (right) the contrastive alignment stage, colored by modality." data-zh="&lt;strong&gt;阶段二对比对齐的效果。&lt;/strong&gt;配准光学&amp;ndash;SAR 图像对的视觉编码器全局特征 t-SNE，左为对比对齐前，右为对齐后，按模态着色。"><strong>Effect of Stage 2 contrastive alignment.</strong> t-SNE of global visual-encoder features on co-registered OPT&ndash;SAR pairs, before (left) and after (right) the contrastive alignment stage, colored by modality.</figcaption>
+                    </figure>
+                </d-figure>
+                <h2 class="text" data-en="Stage 3: Modality-Aware GRPO (MA-GRPO)" data-zh="阶段三：模态感知 GRPO（MA-GRPO）">Stage 3: Modality-Aware GRPO (MA-GRPO)</h2>
+                <p class="text" data-en="Token-level cross-entropy supervises box quality only indirectly, so we optimize localization directly with GRPO and a soft-F1 reward over greedily matched boxes. For OPT targets the match score is the IoU. SAR targets are small, sparse and low-contrast, so predictions often do not overlap the ground truth; with an IoU reward, whole rollout groups then score zero and the group-normalized advantages vanish. For SAR targets we therefore use a rescaled, center-distance-aware DIoU score that stays informative without overlap:" data-zh="token 级交叉熵只能间接监督框的质量，因此我们用 GRPO 直接优化定位，奖励为贪心匹配后的 soft-F1。光学目标的匹配分数为 IoU。SAR 目标小、稀疏、对比度低，预测框常常与真值不重叠；若用 IoU 奖励，整组 rollout 得分全为零，组内归一化的优势随之消失。因此对 SAR 目标，我们使用经过缩放、考虑中心距离的 DIoU 分数，即使不重叠也能提供有效信号：">Token-level cross-entropy supervises box quality only indirectly, so we optimize localization directly with GRPO and a soft-F1 reward over greedily matched boxes. For OPT targets the match score is the IoU. SAR targets are small, sparse and low-contrast, so predictions often do not overlap the ground truth; with an IoU reward, whole rollout groups then score zero and the group-normalized advantages vanish. For SAR targets we therefore use a rescaled, center-distance-aware DIoU score that stays informative without overlap:</p>
+                <p class="math text">\[ s^{\mathrm{SAR}} = \frac{\mathrm{DIoU}(\hat{b}, b^*) + 1}{2},\qquad \mathrm{DIoU} = \mathrm{IoU} - \frac{\lVert c_{\hat{b}} - c_{b^*}\rVert_2^2}{d^2}. \]</p>
+                <p class="text" data-en="Each rollout is scored with the OPT or SAR reward according to its target modality." data-zh="每个 rollout 按其目标图像的模态，使用光学或 SAR 奖励打分。">Each rollout is scored with the OPT or SAR reward according to its target modality.</p>
+                <h2 class="text" data-en="Reference Token Compression" data-zh="参考 Token 压缩">Reference Token Compression</h2>
+                <p class="text" data-en="Visual references feed the language model two high-resolution images, and most reference tokens depict background. At inference, Ground3 keeps only the reference spatial tokens that are least similar (by cosine similarity) to the target&#x27;s global token, and leaves the target tokens intact. This step is training-free and adds no parameters; it works across sensors because Stage 2 has already placed OPT and SAR tokens in a shared feature space." data-zh="视觉参考会向语言模型输入两张高分辨率图像，而参考图的大部分 token 描述的是背景。推理时，Ground3 只保留与目标图全局 token 余弦相似度最低的参考空间 token，目标图的 token 保持不变。这一步免训练、不增加参数；由于阶段二已将光学和 SAR 的 token 放进同一特征空间，它在不同传感器之间同样适用。">Visual references feed the language model two high-resolution images, and most reference tokens depict background. At inference, Ground3 keeps only the reference spatial tokens that are least similar (by cosine similarity) to the target's global token, and leaves the target tokens intact. This step is training-free and adds no parameters; it works across sensors because Stage 2 has already placed OPT and SAR tokens in a shared feature space.</p>
+            </section>
+
+            <section id="experiments">
+                <h1 class="text" data-en="Results" data-zh="实验结果">Results</h1>
+                <h2 class="text" data-en="Main Results on Ground3-Bench" data-zh="Ground3-Bench 主要结果">Main Results on Ground3-Bench</h2>
+                <div class="evaluation-table-wrap" role="region" aria-label="Main results on Ground3-Bench" tabindex="0">
+                    <table class="evaluation-table g3-main">
+                        <thead>
+                            <tr>
+                                <th rowspan="3" scope="col" data-en="Model" data-zh="模型">Model</th>
+                                <th colspan="7" scope="colgroup" data-en="Visual Reference" data-zh="视觉参考">Visual Reference</th>
+                                <th colspan="3" scope="colgroup" data-en="Text Reference" data-zh="文本参考">Text Reference</th>
+                            </tr>
+                            <tr>
+                                <th colspan="3">OPT&rarr;OPT</th><th>OPT&rarr;SAR</th><th>SAR&rarr;OPT</th><th>SAR&rarr;SAR</th>
+                                <th rowspan="2" data-en="Overall" data-zh="总体">Overall</th>
+                                <th>TEXT&rarr;OPT</th><th>TEXT&rarr;SAR</th>
+                                <th rowspan="2" data-en="Overall" data-zh="总体">Overall</th>
+                            </tr>
+                            <tr class="sub">
+                                <th data-en="Within-dataset" data-zh="数据集内">Within-dataset</th><th data-en="Cross-dataset" data-zh="跨数据集">Cross-dataset</th><th data-en="Overall" data-zh="总体">Overall</th>
+                                <th data-en="Cross-modal" data-zh="跨模态">Cross-modal</th><th data-en="Cross-modal" data-zh="跨模态">Cross-modal</th><th data-en="Mixed" data-zh="混合">Mixed</th>
+                                <th data-en="Cross-modal" data-zh="跨模态">Cross-modal</th><th data-en="Cross-modal" data-zh="跨模态">Cross-modal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="table-group" data-rank-exclude><th colspan="11" data-en="MLLM for Zero-Shot (IoU=0.25)" data-zh="零样本多模态大模型（IoU=0.25）">MLLM for Zero-Shot (IoU=0.25)</th></tr>
+                            <tr><td>Qwen3-VL-32B</td><td>18.2</td><td>10.9</td><td>17.3</td><td>0.1</td><td>1.9</td><td>0.1</td><td class="ovl">16.7</td><td>12.3</td><td>0.0</td><td class="ovl">9.1</td></tr>
+                            <tr><td>InternVL3-78B</td><td>5.0</td><td>3.4</td><td>4.4</td><td>0.3</td><td>3.1</td><td>0.4</td><td class="ovl">4.4</td><td>7.1</td><td>1.1</td><td class="ovl">5.5</td></tr>
+                            <tr class="table-group" data-rank-exclude><th colspan="11" data-en="Trained Models (IoU=0.5)" data-zh="经过训练的模型（IoU=0.5）">Trained Models (IoU=0.5)</th></tr>
+                            <tr><td>GeoChat</td><td>12.6</td><td>7.4</td><td>12.0</td><td>7.0</td><td>4.4</td><td>14.6</td><td class="ovl">12.6</td><td>6.8</td><td>21.5</td><td class="ovl">11.3</td></tr>
+                            <tr><td>VHM</td><td>32.9</td><td>11.2</td><td>30.2</td><td>29.2</td><td>2.6</td><td>35.5</td><td class="ovl">30.4</td><td>5.4</td><td>27.5</td><td class="ovl">8.6</td></tr>
+                            <tr><td>EarthDial</td><td>32.4</td><td>19.2</td><td>32.0</td><td>22.0</td><td>7.7</td><td>24.3</td><td class="ovl">32.5</td><td>7.9</td><td>26.5</td><td class="ovl">11.1</td></tr>
+                            <tr><td>Qwen2.5-VL-3B</td><td>53.4</td><td>41.7</td><td>51.4</td><td>24.5</td><td>37.4</td><td>55.3</td><td class="ovl">52.2</td><td>43.1</td><td>57.6</td><td class="ovl">44.5</td></tr>
+                            <tr><td>Qwen3-VL-2B</td><td>32.4</td><td>31.0</td><td>33.9</td><td>36.6</td><td>16.4</td><td>30.9</td><td class="ovl">34.3</td><td>24.9</td><td>39.1</td><td class="ovl">25.8</td></tr>
+                            <tr><td>InternVL3.5-2B</td><td>55.7</td><td>48.7</td><td>55.9</td><td>73.1</td><td>35.8</td><td>63.5</td><td class="ovl">57.6</td><td>33.1</td><td>64.3</td><td class="ovl">38.7</td></tr>
+                            <tr><td>Florence-2-large</td><td>69.3</td><td>50.3</td><td>66.4</td><td>82.1</td><td>56.7</td><td>77.8</td><td class="ovl">67.6</td><td>65.3</td><td>78.1</td><td class="ovl">66.1</td></tr>
+                            <tr class="best-model"><td>Ground3 (Ours)</td><td>76.8</td><td>56.6</td><td>75.7</td><td>82.3</td><td>75.2</td><td>82.6</td><td class="ovl">76.9</td><td>74.6</td><td>82.5</td><td class="ovl">75.6</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text table-note" data-en="F1-score (%) on Ground3-Bench under visual and text references for two groups of models: (1) zero-shot MLLMs, evaluated at IoU = 0.25 to avoid floor effects, and (2) models trained on Ground3-160K (all fine-tuned from pretrained checkpoints), evaluated at IoU = 0.5. Within-/Cross-dataset indicate whether the reference and target images share the same optical source dataset; Cross-modal pairs different reference and target modalities; Mixed marks SAR&amp;rarr;SAR, as SARDet-100K blends multiple SAR sources. Best per column in &lt;strong&gt;bold&lt;/strong&gt;." data-zh="Ground3-Bench 上视觉参考与文本参考下的 F1 分数（%），分两组模型：（1）零样本多模态大模型，为避免分数过低，以 IoU = 0.25 评测；（2）在 Ground3-160K 上训练的模型（均从预训练权重微调），以 IoU = 0.5 评测。数据集内 / 跨数据集表示参考图与目标图是否来自同一光学数据集；跨模态表示参考与目标模态不同；SAR&amp;rarr;SAR 标为混合，因为 SARDet-100K 混合了多个 SAR 来源。每列最优以&lt;strong&gt;粗体&lt;/strong&gt;标出。">F1-score (%) on Ground3-Bench under visual and text references for two groups of models: (1) zero-shot MLLMs, evaluated at IoU = 0.25 to avoid floor effects, and (2) models trained on Ground3-160K (all fine-tuned from pretrained checkpoints), evaluated at IoU = 0.5. Within-/Cross-dataset indicate whether the reference and target images share the same optical source dataset; Cross-modal pairs different reference and target modalities; Mixed marks SAR&rarr;SAR, as SARDet-100K blends multiple SAR sources. Best per column in <strong>bold</strong>.</p>
+                <div class="key-finding text" data-en="Even after fine-tuning on Ground3-160K, existing MLLMs struggle, especially in the cross-modal SAR&amp;rarr;OPT setting. Ground3 is best in every column and exceeds the strongest fine-tuned baseline (Florence-2-large) by &lt;strong&gt;9.3&lt;/strong&gt; / &lt;strong&gt;9.5&lt;/strong&gt; overall F1 under visual / text references, with the largest gain on SAR&amp;rarr;OPT (&lt;strong&gt;+18.5&lt;/strong&gt;)." data-zh="即使在 Ground3-160K 上微调，现有多模态大模型依然表现吃力，在跨模态的 SAR&amp;rarr;OPT 设置下尤甚。Ground3 在每一列都是最优，视觉 / 文本参考下的总体 F1 比最强微调基线（Florence-2-large）高 &lt;strong&gt;9.3&lt;/strong&gt; / &lt;strong&gt;9.5&lt;/strong&gt;，其中 SAR&amp;rarr;OPT 提升最大（&lt;strong&gt;+18.5&lt;/strong&gt;）。">Even after fine-tuning on Ground3-160K, existing MLLMs struggle, especially in the cross-modal SAR&rarr;OPT setting. Ground3 is best in every column and exceeds the strongest fine-tuned baseline (Florence-2-large) by <strong>9.3</strong> / <strong>9.5</strong> overall F1 under visual / text references, with the largest gain on SAR&rarr;OPT (<strong>+18.5</strong>).</div>
+
+                <h2 class="text" data-en="Ablation of the Training Stages" data-zh="训练阶段消融">Ablation of the Training Stages</h2>
+                <div class="evaluation-table-wrap" role="region" aria-label="Ablation of the training stages" tabindex="0">
+                    <table class="evaluation-table abl">
+                        <thead>
+                            <tr>
+                                <th colspan="2" data-en="Stage 2: Contrastive Alignment" data-zh="阶段二：对比对齐">Stage 2: Contrastive Alignment</th>
+                                <th colspan="3" data-en="Stage 3: GRPO Reward" data-zh="阶段三：GRPO 奖励">Stage 3: GRPO Reward</th>
+                                <th colspan="2" data-en="Overall F1" data-zh="总体 F1">Overall F1</th>
+                            </tr>
+                            <tr>
+                                <th>InfoNCE</th><th>ModalityFFN</th><th>IoU</th><th>DIoU</th><th>MA</th>
+                                <th data-en="Visual" data-zh="视觉">Visual</th><th data-en="Text" data-zh="文本">Text</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>67.6</td><td>66.1</td></tr>
+                            <tr><td>&check;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>71.2</td><td>65.9</td></tr>
+                            <tr><td>&ndash;</td><td>&check;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>68.6</td><td>58.2</td></tr>
+                            <tr><td>&check;</td><td>&check;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>73.6</td><td>66.2</td></tr>
+                            <tr><td>&check;</td><td>&check;</td><td>&check;</td><td>&ndash;</td><td>&ndash;</td><td>76.3</td><td>75.0</td></tr>
+                            <tr><td>&check;</td><td>&check;</td><td>&ndash;</td><td>&check;</td><td>&ndash;</td><td><u>76.5</u></td><td><strong>76.0</strong></td></tr>
+                            <tr><td>&check;</td><td>&check;</td><td>&ndash;</td><td>&ndash;</td><td>&check;</td><td><strong>76.9</strong></td><td><u>75.6</u></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text table-note" data-en="&lt;strong&gt;Ablation of Stage-2 contrastive alignment and Stage-3 policy-optimization designs.&lt;/strong&gt; F1-score (%); all variants share the same Stage-1 warmup checkpoint. IoU, DIoU, MA denote how the match score in the soft-F1 reward is computed during GRPO. Best per column is &lt;strong&gt;bold&lt;/strong&gt;; second-best is &lt;u&gt;underlined&lt;/u&gt;." data-zh="&lt;strong&gt;阶段二对比对齐与阶段三策略优化设计的消融。&lt;/strong&gt;F1 分数（%）；所有变体共用同一个阶段一预热权重。IoU、DIoU、MA 表示 GRPO 中 soft-F1 奖励的匹配分数如何计算。每列最优以&lt;strong&gt;粗体&lt;/strong&gt;标出，次优加&lt;u&gt;下划线&lt;/u&gt;。"><strong>Ablation of Stage-2 contrastive alignment and Stage-3 policy-optimization designs.</strong> F1-score (%); all variants share the same Stage-1 warmup checkpoint. IoU, DIoU, MA denote how the match score in the soft-F1 reward is computed during GRPO. Best per column is <strong>bold</strong>; second-best is <u>underlined</u>.</p>
+
+                <h2 class="text" data-en="Reference Token Compression" data-zh="参考 Token 压缩">Reference Token Compression</h2>
+                <d-figure>
+                    <figure class="narrow">
+                        <img src="figs/token_compression.png?v=861dd93f" alt="Reference token compression trade-off" class="pdf-figure" data-zoomable="" draggable="false">
+                        <figcaption data-en="&lt;strong&gt;Effect of training-free reference token compression.&lt;/strong&gt; Visual-reference overall F1 under different retained spatial-token budgets and selection strategies; circle size denotes LLM GFLOPs. Dashed lines denote retaining all reference tokens (Full) or only the global token (Global)." data-zh="&lt;strong&gt;免训练参考 Token 压缩的效果。&lt;/strong&gt;不同保留空间 token 比例与选择策略下的视觉参考总体 F1；圆圈大小表示大语言模型的 GFLOPs。虚线分别表示保留全部参考 token（Full）与只保留全局 token（Global）。"><strong>Effect of training-free reference token compression.</strong> Visual-reference overall F1 under different retained spatial-token budgets and selection strategies; circle size denotes LLM GFLOPs. Dashed lines denote retaining all reference tokens (Full) or only the global token (Global).</figcaption>
+                    </figure>
+                </d-figure>
+                <p class="text" data-en="Cosine selection is substantially more robust than random selection and VisionZip under compact token budgets: at 1/64, cosine achieves 73.2 overall F1, versus 47.7 (random) and 42.8 (VisionZip). Retaining 1/16 of reference spatial tokens yields 76.9 overall F1, matching the full-token result at the reported precision, while reducing LLM GFLOPs from 1231.60 to 635.89 (48.4%)." data-zh="在 token 预算很小时，余弦选择比随机选择和 VisionZip 稳健得多：保留 1/64 时，余弦选择的总体 F1 为 73.2，随机选择为 47.7，VisionZip 为 42.8。保留 1/16 的参考空间 token 时总体 F1 为 76.9，在报告精度下与保留全部 token 持平，同时大语言模型 GFLOPs 从 1231.60 降至 635.89（降低 48.4%）。">Cosine selection is substantially more robust than random selection and VisionZip under compact token budgets: at 1/64, cosine achieves 73.2 overall F1, versus 47.7 (random) and 42.8 (VisionZip). Retaining 1/16 of reference spatial tokens yields 76.9 overall F1, matching the full-token result at the reported precision, while reducing LLM GFLOPs from 1231.60 to 635.89 (48.4%).</p>
+
+                <h2 class="text" data-en="Qualitative Comparison" data-zh="定性对比">Qualitative Comparison</h2>
+                <d-figure>
+                    <figure class="narrow">
+                        <img src="figs/qualitative.png?v=1550ae18" alt="Qualitative comparison with fine-tuned models" class="pdf-figure" data-zoomable="" draggable="false">
+                        <figcaption data-en="&lt;strong&gt;Qualitative comparison with fine-tuned models.&lt;/strong&gt; First column: reference image, with reference object highlighted in red; remaining columns: predictions from each model. Green: ground truth; yellow/cyan: predictions (distinct colors per category in multi-category examples), with per-example F1 (IoU = 0.5) below." data-zh="&lt;strong&gt;与微调模型的定性对比。&lt;/strong&gt;第一列为参考图像，参考目标以红色标出；其余各列为各模型的预测。绿色为真值，黄色 / 青色为预测（多类别样例中每个类别用不同颜色），下方为该样例的 F1（IoU = 0.5）。"><strong>Qualitative comparison with fine-tuned models.</strong> First column: reference image, with reference object highlighted in red; remaining columns: predictions from each model. Green: ground truth; yellow/cyan: predictions (distinct colors per category in multi-category examples), with per-example F1 (IoU = 0.5) below.</figcaption>
+                    </figure>
+                </d-figure>
+            </section>
+
+            <section id="conclusion">
+                <h1 class="text" data-en="Conclusion" data-zh="结论">Conclusion</h1>
+                <p class="text" data-en="We propose &lt;strong&gt;Multimodal Reference-Guided Grounding&lt;/strong&gt; with &lt;strong&gt;Ground3-Bench&lt;/strong&gt;, &lt;strong&gt;Ground3-160K&lt;/strong&gt;, and &lt;strong&gt;Ground3&lt;/strong&gt;, a three-stage model (grounding warmup, contrastive alignment via modality experts, and MA-GRPO) that substantially outperforms all fine-tuned baselines on Ground3-Bench, exceeding the strongest fine-tuned baseline by 9.3/9.5 points overall under visual/text references. With 1/16 of the reference spatial tokens, cosine-based Reference Token Compression matches the full-token F1 and cuts LLM GFLOPs by 48.4%. One limitation is that all SAR imagery derives from SARDet-100K, leaving transfer to other sensors and bands for future work." data-zh="我们提出了&lt;strong&gt;多模态参考引导定位&lt;/strong&gt;任务，以及 &lt;strong&gt;Ground3-Bench&lt;/strong&gt;、&lt;strong&gt;Ground3-160K&lt;/strong&gt; 和 &lt;strong&gt;Ground3&lt;/strong&gt;。Ground3 采用三阶段训练（定位预热、基于模态专家的对比对齐、MA-GRPO），在 Ground3-Bench 上大幅超过所有微调基线，视觉 / 文本参考下的总体 F1 比最强微调基线高 9.3 / 9.5 个点。基于余弦相似度的参考 Token 压缩只保留 1/16 的参考空间 token，即可达到与保留全部 token 相同的 F1，并将大语言模型 GFLOPs 降低 48.4%。局限在于所有 SAR 影像都来自 SARDet-100K，向其他传感器和波段的迁移留待未来工作。">We propose <strong>Multimodal Reference-Guided Grounding</strong> with <strong>Ground3-Bench</strong>, <strong>Ground3-160K</strong>, and <strong>Ground3</strong>, a three-stage model (grounding warmup, contrastive alignment via modality experts, and MA-GRPO) that substantially outperforms all fine-tuned baselines on Ground3-Bench, exceeding the strongest fine-tuned baseline by 9.3/9.5 points overall under visual/text references. With 1/16 of the reference spatial tokens, cosine-based Reference Token Compression matches the full-token F1 and cuts LLM GFLOPs by 48.4%. One limitation is that all SAR imagery derives from SARDet-100K, leaving transfer to other sensors and bands for future work.</p>
+            </section>
+
+            <section id="resources">
+                <h1 class="text" data-en="Code, Model and Data" data-zh="代码、模型与数据">Code, Model and Data</h1>
+                <div class="evaluation-table-wrap" role="region" aria-label="Resources" tabindex="0">
+                    <table class="evaluation-table links-table">
+                        <thead><tr><th data-en="Resource" data-zh="资源">Resource</th><th data-en="Link" data-zh="链接">Link</th></tr></thead>
+                        <tbody>
+                        <tr><td data-en="&lt;strong&gt;Code&lt;/strong&gt; (training, evaluation and data tools)" data-zh="&lt;strong&gt;代码&lt;/strong&gt;（训练、评测与数据工具）"><strong>Code</strong> (training, evaluation and data tools)</td><td><a href="https://github.com/IntelliSensing/Ground3" target="_blank">GitHub: IntelliSensing/Ground3</a></td></tr>
+                        <tr><td data-en="&lt;strong&gt;Ground3&lt;/strong&gt; model weights" data-zh="&lt;strong&gt;Ground3&lt;/strong&gt; 模型权重"><strong>Ground3</strong> model weights</td><td><a href="https://huggingface.co/BenQing2002/Ground3" target="_blank">HuggingFace</a> &middot; <a href="https://modelscope.cn/models/benqing/Ground3" target="_blank">ModelScope</a></td></tr>
+                        <tr><td data-en="&lt;strong&gt;Ground3-Train&lt;/strong&gt; (Ground3-160K + paired OPT&amp;ndash;SAR images)" data-zh="&lt;strong&gt;Ground3-Train&lt;/strong&gt;（Ground3-160K + 光学&amp;ndash;SAR 配准图像）"><strong>Ground3-Train</strong> (Ground3-160K + paired OPT&ndash;SAR images)</td><td><a href="https://huggingface.co/datasets/BenQing2002/Ground3-Train" target="_blank">HuggingFace</a> &middot; <a href="https://modelscope.cn/datasets/benqing/Ground3-160K" target="_blank">ModelScope</a></td></tr>
+                        <tr><td data-en="&lt;strong&gt;Ground3-Bench&lt;/strong&gt;" data-zh="&lt;strong&gt;Ground3-Bench&lt;/strong&gt;"><strong>Ground3-Bench</strong></td><td><a href="https://huggingface.co/datasets/BenQing2002/Ground3-Bench" target="_blank">HuggingFace</a> &middot; <a href="https://modelscope.cn/datasets/benqing/Ground3-Bench" target="_blank">ModelScope</a></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <div id="bibtex" style="position: relative; margin-top: 40px; margin-bottom: 0px;">
+                <h2 class="text" style="margin-top:0px; margin-bottom:10px" data-en="BibTeX" data-zh="引用">BibTeX</h2>
+                <div class="bibtex-card">
+                    <button class="bibtex-copy-button" type="button" data-copy-bibtex aria-label="Copy BibTeX">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M9 9.5A2.5 2.5 0 0 1 11.5 7h5A2.5 2.5 0 0 1 19 9.5v8a2.5 2.5 0 0 1-2.5 2.5h-5A2.5 2.5 0 0 1 9 17.5v-8Z" fill="none" stroke="currentColor" stroke-width="2" />
+                            <path d="M6 15.5H5.5A2.5 2.5 0 0 1 3 13V5.5A2.5 2.5 0 0 1 5.5 3h5A2.5 2.5 0 0 1 13 5.5V6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                        <span>Copy</span>
+                    </button>
+                    <pre><code id="bibtex-code">@inproceedings{ground3,
+  title     = {Ground3: Large Multimodal Model for Grounded Detection across Optical, SAR, and Text Modalities},
+  author    = {Yu, Ruiqing and Pan, Jiancheng and Liu, Yanxing and Wang, Jiuniu and Xu, Wenjia},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}</code></pre>
+                </div>
+            </div>
+        </d-article>
+        <div class="paper-site-counter-footer">
+            <span>Ground3 &middot; AAAI 2027</span>
+            <span class="paper-site-counter-value"><a href="https://github.com/IntelliSensing" target="_blank" rel="noopener" style="color: inherit;">IntelliSensing</a></span>
+        </div>
+
+        <script type="module">
+
+            function applyTopThreeHighlights() {
+                const rankClasses = ['rank-first', 'rank-second', 'rank-third'];
+
+                document.querySelectorAll('table[data-rank-top-three]').forEach(table => {
+                    const rows = Array.from(table.querySelectorAll('tbody tr'))
+                        .filter(row => !row.matches('.table-group, [data-rank-exclude]'))
+                        .filter(row => row.querySelectorAll('td').length > 1);
+
+                    const columnCount = Math.max(0, ...rows.map(row => row.querySelectorAll('td').length));
+                    for (let columnIndex = 1; columnIndex < columnCount; columnIndex += 1) {
+                        const cells = rows
+                            .map(row => row.querySelectorAll('td')[columnIndex])
+                            .filter(Boolean);
+
+                        const topValues = [...new Set(cells
+                            .map(cell => Number.parseFloat(cell.textContent.trim()))
+                            .filter(Number.isFinite))]
+                            .sort((a, b) => b - a)
+                            .slice(0, 3);
+
+                        cells.forEach(cell => {
+                            cell.classList.remove(...rankClasses);
+                            const value = Number.parseFloat(cell.textContent.trim());
+                            const rankIndex = topValues.indexOf(value);
+                            if (rankIndex >= 0) cell.classList.add(rankClasses[rankIndex]);
+                        });
+                    }
+                });
+            }
+
+            function checkFontAwesome() {}
+
+            // Language toggle functionality
+            let currentLang = localStorage.getItem('lang') || 'en';
+
+            function initLanguage() {
+                applyLanguage(currentLang);
+                updateLangSwitch();
+            }
+
+            function setLanguage(lang) {
+                currentLang = lang;
+                localStorage.setItem('lang', currentLang);
+                applyLanguage(currentLang);
+                updateLangSwitch();
+            }
+
+            function applyLanguage(lang) {
+                document.querySelectorAll('[data-en][data-zh]').forEach(el => {
+                    const text = el.getAttribute(`data-${lang}`);
+                    if (text) {
+                        // Use innerHTML if content contains HTML tags, otherwise use textContent
+                        if (text.includes('<') && text.includes('>')) {
+                            el.innerHTML = text;
+                        } else {
+                            el.textContent = text;
+                        }
+                    }
+                });
+                document.documentElement.lang = lang;
+            }
+
+            function updateLangSwitch() {
+                const langSwitch = document.getElementById('langSwitch');
+                if (langSwitch) {
+                    langSwitch.setAttribute('data-active', currentLang);
+                    // Update active class on options
+                    langSwitch.querySelectorAll('.lang-option').forEach(opt => {
+                        opt.classList.toggle('active', opt.getAttribute('data-lang') === currentLang);
+                    });
+                }
+            }
+
+            // Initialize language on page load
+            document.addEventListener('DOMContentLoaded', () => {
+                applyTopThreeHighlights();
+                initLanguage();
+                const langSwitch = document.getElementById('langSwitch');
+                if (langSwitch) {
+                    langSwitch.querySelectorAll('.lang-option').forEach(opt => {
+                        opt.addEventListener('click', () => {
+                            const lang = opt.getAttribute('data-lang');
+                            if (lang !== currentLang) {
+                                setLanguage(lang);
+                            }
+                        });
+                    });
+                }
+            });
+
+            // Theme toggle functionality
+            document.addEventListener('DOMContentLoaded', () => {
+                const themeToggle = document.querySelector('.theme-toggle');
+                const htmlElement = document.documentElement;
+                const themeIcon = themeToggle.querySelector('i');
+                const themeIconFallback = themeToggle.querySelector('.fallback-icon');
+
+                // 初始化状态
+                const isDark = localStorage.getItem('theme') === 'dark' || 
+                            (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+                if (isDark) htmlElement.classList.add('dark');
+                if (themeIcon) themeIcon.className = 'fa-solid ' + (isDark ? 'fa-sun' : 'fa-moon');
+                if (themeIconFallback) {
+                    themeIconFallback.textContent = isDark ? '☀️' : '🌙';
+                    themeIconFallback.style.display = 'inline';
+                }
+
+                // 点击切换
+                themeToggle.addEventListener('click', () => {
+                    htmlElement.classList.toggle('dark');
+                    const nowDark = htmlElement.classList.contains('dark');
+                    localStorage.setItem('theme', nowDark ? 'dark' : 'light');
+                    if (themeIcon) themeIcon.className = 'fa-solid ' + (nowDark ? 'fa-sun' : 'fa-moon');
+                    if (themeIconFallback) themeIconFallback.textContent = nowDark ? '☀️' : '🌙';
+                });
+            });
+
+            // Back to top functionality
+            const backToTopButton = document.querySelector('.back-to-top');
+
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    backToTopButton.classList.add('visible');
+                } else {
+                    backToTopButton.classList.remove('visible');
+                }
+
+                // 更新阅读进度条
+                updateReadingProgress();
+            });
+
+            backToTopButton.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+
+            // 移动端菜单切换
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const navLinks = document.querySelector('.nav-links');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+
+            // 平滑滚动到锚点
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        // 使用 getBoundingClientRect + pageYOffset 计算绝对位置，更精准
+                        const navbarHeight = 80; // 顶部导航栏高度
+                        const elementTop = targetElement.getBoundingClientRect().top + window.pageYOffset;
+                        
+                        window.scrollTo({
+                            top: elementTop - navbarHeight,
+                            behavior: 'smooth'
+                        });
+
+                        // 移动端点击后关闭菜单
+                        const navLinks = document.querySelector('.nav-links');
+                        if (navLinks && window.innerWidth <= 768) {
+                            navLinks.classList.remove('active');
+                        }
+                    }
+                });
+            });
+
+            // 滚动动效
+            function checkVisibility() {
+                const fadeElements = document.querySelectorAll('.fade-in');
+                const staggerItems = document.querySelectorAll('.stagger-item');
+
+                fadeElements.forEach((element, index) => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.classList.add('visible');
+                    }
+                });
+
+                staggerItems.forEach((element, index) => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        setTimeout(() => {
+                            element.classList.add('visible');
+                        }, 100 * (index % 5)); // 每5个元素一组，错开显示时间
+                    }
+                });
+            }
+
+            // 初始检查可见性
+            window.addEventListener('load', checkVisibility);
+            // 滚动时检查可见性
+            window.addEventListener('scroll', checkVisibility);
+
+            // 确保所有text-center类的元素都居中显示
+            function enforceTextCenter() {
+                document.querySelectorAll('.text-center').forEach(el => {
+                    el.style.textAlign = 'center';
+                });
+
+                document.querySelectorAll('.main-title, .section-title, h3.text-center').forEach(el => {
+                    el.style.textAlign = 'center';
+                });
+            }
+
+            // 初始检查可见性和样式
+            window.addEventListener('load', function () {
+                checkVisibility();
+                checkFontAwesome();
+                enforceTextCenter();
+                updateReadingProgress();
+            });
+
+            // 阅读进度条功能
+            function updateReadingProgress() {
+                const progressBar = document.getElementById('reading-progress');
+                const totalHeight = document.body.scrollHeight - window.innerHeight;
+                const progress = (window.scrollY / totalHeight) * 100;
+                progressBar.style.width = `${progress}%`;
+
+                // 控制导航栏显示
+                const navbar = document.querySelector('.navbar');
+                const coverHeader = document.querySelector('.header-wrapper');
+                const coverHeight = coverHeader.offsetHeight;
+
+                if (window.scrollY > coverHeight - 100) {
+                    navbar.classList.add('visible');
+                } else {
+                    navbar.classList.remove('visible');
+                }
+            }
+            // 监听滚动事件以更新进度条和导航栏显示
+            window.addEventListener('scroll', updateReadingProgress);
+
+     
+        </script>
+        <script>
+            const bibtexCopyButton = document.querySelector('[data-copy-bibtex]');
+            const bibtexCode = document.querySelector('#bibtex-code');
+
+            bibtexCopyButton?.addEventListener('click', async () => {
+                const text = bibtexCode?.textContent?.trim() ?? '';
+                if (!text) return;
+
+                try {
+                    await navigator.clipboard.writeText(text);
+                    const label = bibtexCopyButton.querySelector('span');
+                    if (!label) return;
+                    const previousText = label.textContent;
+                    label.textContent = 'Copied';
+                    window.setTimeout(() => {
+                        label.textContent = previousText || 'Copy';
+                    }, 1400);
+                } catch (error) {
+                    console.warn('Failed to copy BibTeX:', error);
+                }
+            });
+        </script>
+        <script>
+            document.addEventListener('click', function (e) {
+                document.querySelectorAll('details.dl-menu[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+            });
+            document.querySelectorAll('details.dl-menu').forEach(function (d) {
+                d.addEventListener('toggle', function () {
+                    if (d.open) document.querySelectorAll('details.dl-menu[open]').forEach(function (o) { if (o !== d) o.removeAttribute('open'); });
+                });
+            });
+        </script>
+    </body>
+</html>
