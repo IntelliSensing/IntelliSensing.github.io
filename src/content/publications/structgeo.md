@@ -15,7 +15,7 @@ tags:
   - "Remote Sensing"
 researchAreas:
   - "eo-applications"
-image: "/assets/publications/structgeo.jpg"
+image: "public/assets/pub/structgeo.png"
 paperSite: structgeo
 paperUrl: "https://arxiv.org/abs/2612.11223"
 codeUrl: "https://github.com/IntelliSensing/StructGeo"
