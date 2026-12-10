@@ -16,10 +16,11 @@ authors:
 tags:
   - "IGARSS 2026"
   - "Multimodal Fusion"
-
-researchAreas:
   - "HSI"
   - "LiDAR"
+
+researchAreas:
+  - "eo-applications"
 
 image: "/assets/pub/HLFN.png"
 
