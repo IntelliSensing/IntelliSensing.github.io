@@ -2,7 +2,7 @@
 title: "AeroFuse: A Robust and Lightweight HSI–LiDAR Fusion Framework for Onboard Remote Sensing"
 description: "AeroFuse enables robust and efficient onboard HSI–LiDAR fusion by leveraging LiDAR-derived geometry to stabilize degraded spectral features and bidirectional bridge attention to capture cross-modal correspondences. It compresses LiDAR representations into compact tokens and employs a lightweight Conformer classifier to support resource-efficient onboard interpretation."
 pubDate: 2026-11-11
-venue: "TGRS 2026"
+venue: "TGRS"
 
 authors:
   - "Siyuan Wan"
@@ -13,7 +13,7 @@ authors:
 
 
 tags:
-  - "TGRS 2026"
+  - "TGRS"
   - "Multimodal Fusion"
   - "HSI"
   - "LiDAR"
