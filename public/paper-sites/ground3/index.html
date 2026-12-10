@@ -24,7 +24,6 @@
         <link rel="stylesheet" href="./static/css/style.css">
         <link rel="stylesheet" href="./static/fa6/css/all.min.css">
 
-        <script src="./static/js/jquery.min.js"></script>
         <script>
             (function blockAlphaXivInjection() {
                 var alphaXivSelector = [
@@ -1585,7 +1584,6 @@
             .g3-advance-stats strong { display: block; margin-bottom: 4px; color: var(--s-blue); font: 700 clamp(1.9rem, 5vw, 3.25rem)/1.08 var(--s-title); }
             html.dark .g3-advance-stats strong { color: var(--s-sky2); }
             .g3-advance-stats span { display: block; font: 700 0.9rem/1.4 var(--s-body); }
-            .g3-advance .g3-metric { margin: 16px 0 0; font-size: 0.82rem; }
             .g3-technical h3 { margin: 24px 0 8px; font: 700 1.17rem/1.35 var(--s-title); }
             .g3-technical p {
                 max-width: 92ch; margin: 8px 0 16px;
@@ -1594,6 +1592,7 @@
             .g3-technical figure {
                 box-sizing: border-box; width: 100%; max-width: 830px; margin: 14px auto 0 !important;
             }
+            #method > figure { max-width: none; padding: clamp(8px, 1.2vw, 14px); }
             .g3-technical figure img {
                 display: block; width: 100%; height: auto; border-radius: 13px; background: #fff;
             }
@@ -1746,7 +1745,7 @@
                     <h1 class="sky-title">
                         <span class="sky-title-word g3-word">Ground3</span>
                     </h1>
-                    <p class="sky-subtitle" data-en="Use an example or a category name to find matching objects in optical and SAR imagery." data-zh="用示例目标或类名，在光学和合成孔径雷达（SAR）图像中查找同类目标。">Use an example or a category name to find matching objects in optical and SAR imagery.</p>
+                    <p class="sky-subtitle" data-en="Use an example or a category name to find matching objects in optical and SAR imagery." data-zh="用示例目标或类名，在光学和雷达图像中查找同类目标。">Use an example or a category name to find matching objects in optical and SAR imagery.</p>
                     <div class="g3-credits">
                         <p><span class="g3-author"><a href="https://intellisensing.github.io/our-team/ruiqing-yu/" target="_blank" rel="noreferrer">Ruiqing Yu</a><sup>1,2</sup></span>, <span class="g3-author"><a href="https://jianchengpan.space" target="_blank" rel="noreferrer">Jiancheng Pan</a><sup>3</sup></span>, <span class="g3-author"><a href="https://yanxingliu.github.io/" target="_blank" rel="noreferrer">Yanxing Liu</a><sup>4</sup></span>, <span class="g3-author"><a href="https://jiuniu.ruantang.top/" target="_blank" rel="noreferrer">Jiuniu Wang</a><sup>5</sup></span>, <span class="g3-author"><a href="https://teacher.bupt.edu.cn/xuwenjia/zh_CN/index.htm" target="_blank" rel="noreferrer">Wenjia Xu</a><sup>1,2*</sup></span></p>
                         <details>
@@ -1803,7 +1802,7 @@
                     <video src="./static/video/ground3_demo.mp4?v=0d2ae4b4" poster="./static/video/ground3_demo_poster.jpg?v=5dcfd3c8" autoplay muted loop playsinline controls preload="metadata" aria-label="Ground3 demo"></video>
                 </div>
             </div>
-            <p class="g3-demo-caption" data-en="Given a visual or text reference, Ground3 predicts bounding boxes for all matching instances in an optical or SAR target image." data-zh="给定视觉或文本参考，Ground3 在光学或 SAR 目标图像中定位所有匹配实例并输出边界框。">Given a visual or text reference, Ground3 predicts bounding boxes for all matching instances in an optical or SAR target image.</p>
+            <p class="g3-demo-caption" data-en="Given a visual or text reference, Ground3 predicts bounding boxes for all matching instances in an optical or SAR target image." data-zh="给定视觉或文本参考，Ground3 在光学或雷达目标图像中定位所有匹配实例并输出边界框。">Given a visual or text reference, Ground3 predicts bounding boxes for all matching instances in an optical or SAR target image.</p>
         </div>
         <section class="g3-section" id="capabilities" aria-labelledby="capabilities-heading">
             <div class="g3-gallery-heading">
@@ -1837,7 +1836,7 @@
                     <img src="./static/img/examples/text-sar-result-thumb.webp?v=61905b9f" alt="" width="300" height="300" loading="lazy" decoding="async">
                     <span class="g3-capability-copy">
                         <span class="g3-capability-title" data-en="Bridges" data-zh="桥梁">Bridges</span>
-                        <span class="g3-capability-description" data-en="Text → SAR" data-zh="文本 → SAR">Text → SAR</span>
+                        <span class="g3-capability-description" data-en="Text → SAR" data-zh="文本 → 雷达">Text → SAR</span>
                     </span>
                 </button>
                 <button type="button" class="g3-capability" role="tab" id="capability-visual"
@@ -1853,7 +1852,7 @@
                     <img src="./static/img/examples/cross-result-thumb.webp?v=37976f80" alt="" width="300" height="300" loading="lazy" decoding="async">
                     <span class="g3-capability-copy">
                         <span class="g3-capability-title" data-en="Ships" data-zh="船只">Ships</span>
-                        <span class="g3-capability-description" data-en="Optical → SAR" data-zh="光学 → SAR">Optical → SAR</span>
+                        <span class="g3-capability-description" data-en="Optical → SAR" data-zh="光学 → 雷达">Optical → SAR</span>
                     </span>
                 </button>
                 <button type="button" class="g3-capability" role="tab" id="capability-cross-reverse"
@@ -1861,7 +1860,7 @@
                     <img src="./static/img/examples/cross-reverse-result-thumb.webp?v=5d90f0cf" alt="" width="300" height="300" loading="lazy" decoding="async">
                     <span class="g3-capability-copy">
                         <span class="g3-capability-title" data-en="Storage tanks" data-zh="储油罐">Storage tanks</span>
-                        <span class="g3-capability-description" data-en="SAR → Optical" data-zh="SAR → 光学">SAR → Optical</span>
+                        <span class="g3-capability-description" data-en="SAR → Optical" data-zh="雷达 → 光学">SAR → Optical</span>
                     </span>
                 </button>
                 <button type="button" class="g3-capability" role="tab" id="capability-visual-sar"
@@ -1869,7 +1868,7 @@
                     <img src="./static/img/examples/visual-sar-result-thumb.webp?v=88e433ea" alt="" width="300" height="300" loading="lazy" decoding="async">
                     <span class="g3-capability-copy">
                         <span class="g3-capability-title" data-en="Vehicles" data-zh="车辆">Vehicles</span>
-                        <span class="g3-capability-description" data-en="SAR → SAR" data-zh="SAR → SAR">SAR → SAR</span>
+                        <span class="g3-capability-description" data-en="SAR → SAR" data-zh="雷达 → 雷达">SAR → SAR</span>
                     </span>
                 </button>
                 <button type="button" class="g3-capability" role="tab" id="capability-multi"
@@ -1877,7 +1876,7 @@
                     <img src="./static/img/examples/multi-result-thumb.webp?v=d35a1a77" alt="" width="300" height="300" loading="lazy" decoding="async">
                     <span class="g3-capability-copy">
                         <span class="g3-capability-title" data-en="Bridges and tanks" data-zh="桥梁和储油罐">Bridges and tanks</span>
-                        <span class="g3-capability-description" data-en="Text → SAR · Multiple classes" data-zh="文本 → SAR · 多类别">Text → SAR · Multiple classes</span>
+                        <span class="g3-capability-description" data-en="Text → SAR · Multiple classes" data-zh="文本 → 雷达 · 多类别">Text → SAR · Multiple classes</span>
                     </span>
                 </button>
                 <button type="button" class="g3-capability" role="tab" id="capability-multi-opt"
@@ -1911,7 +1910,7 @@
                             <div class="g3-example-prompt"><code><span aria-hidden="true"></span>bridge</code></div>
                         </figure>
                         <figure>
-                            <figcaption data-en="Prediction on SAR imagery" data-zh="SAR 图像上的预测">Prediction on SAR imagery</figcaption>
+                            <figcaption data-en="Prediction on SAR imagery" data-zh="雷达图像上的预测">Prediction on SAR imagery</figcaption>
                             <img src="./static/img/examples/text-sar-result.webp?v=1d639dc8" alt="Predicted boxes around bridges in a SAR image." width="720" height="720" decoding="async">
                         </figure>
                     </div>
@@ -1937,7 +1936,7 @@
                             <img src="./static/img/examples/cross-reference.webp?v=cfddcd79" alt="Optical reference for ships with a mask prompt." width="720" height="720" decoding="async">
                         </figure>
                         <figure>
-                            <figcaption data-en="Prediction on SAR imagery" data-zh="SAR 图像上的预测">Prediction on SAR imagery</figcaption>
+                            <figcaption data-en="Prediction on SAR imagery" data-zh="雷达图像上的预测">Prediction on SAR imagery</figcaption>
                             <img src="./static/img/examples/cross-result.webp?v=7320904a" alt="Predicted boxes around ships in a SAR image." width="720" height="720" decoding="async">
                         </figure>
                     </div>
@@ -1946,7 +1945,7 @@
                      aria-labelledby="capability-cross-reverse" tabindex="0" hidden>
                     <div class="g3-example-grid">
                         <figure>
-                            <figcaption data-en="SAR reference · Point prompt" data-zh="SAR 参考图 · 点提示">SAR reference · Point prompt</figcaption>
+                            <figcaption data-en="SAR reference · Point prompt" data-zh="雷达参考图 · 点提示">SAR reference · Point prompt</figcaption>
                             <img src="./static/img/examples/cross-reverse-reference.webp?v=6417084a" alt="SAR reference for storage tanks with a point prompt." width="720" height="720" decoding="async">
                         </figure>
                         <figure>
@@ -1959,11 +1958,11 @@
                      aria-labelledby="capability-visual-sar" tabindex="0" hidden>
                     <div class="g3-example-grid">
                         <figure>
-                            <figcaption data-en="SAR reference · Box prompt" data-zh="SAR 参考图 · 框提示">SAR reference · Box prompt</figcaption>
+                            <figcaption data-en="SAR reference · Box prompt" data-zh="雷达参考图 · 框提示">SAR reference · Box prompt</figcaption>
                             <img src="./static/img/examples/visual-sar-reference.webp?v=a40abe58" alt="SAR reference for vehicles with a box prompt." width="720" height="720" decoding="async">
                         </figure>
                         <figure>
-                            <figcaption data-en="Prediction on SAR imagery" data-zh="SAR 图像上的预测">Prediction on SAR imagery</figcaption>
+                            <figcaption data-en="Prediction on SAR imagery" data-zh="雷达图像上的预测">Prediction on SAR imagery</figcaption>
                             <img src="./static/img/examples/visual-sar-result.webp?v=f10cceaa" alt="Predicted boxes around vehicles in a SAR image." width="720" height="720" decoding="async">
                         </figure>
                     </div>
@@ -1976,7 +1975,7 @@
                             <div class="g3-example-prompt"><code><span aria-hidden="true"></span>bridge</code><code><span aria-hidden="true"></span>storage tank</code></div>
                         </figure>
                         <figure>
-                            <figcaption data-en="Prediction on SAR imagery" data-zh="SAR 图像上的预测">Prediction on SAR imagery</figcaption>
+                            <figcaption data-en="Prediction on SAR imagery" data-zh="雷达图像上的预测">Prediction on SAR imagery</figcaption>
                             <img src="./static/img/examples/multi-result.webp?v=1cd6c593" alt="A bridge in orange and storage tanks in blue." width="720" height="720" decoding="async">
                         </figure>
                     </div>
@@ -2002,12 +2001,11 @@
             <div class="g3-advances">
                 <article class="g3-advance">
                     <h3 data-en="More accurate grounding" data-zh="更准确的目标定位">More accurate grounding</h3>
-                    <p data-en="After grounding warmup, modality experts help align optical and SAR features. Modality-aware GRPO then refines box predictions with rewards tailored to each image type." data-zh="定位预热后，Ground3 通过模态专家对齐光学与 SAR 特征，再用模态感知 GRPO 针对两种图像分别优化预测框。">After grounding warmup, modality experts help align optical and SAR features. Modality-aware GRPO then refines box predictions with rewards tailored to each image type.</p>
+                    <p data-en="After grounding warmup, modality experts help align optical and SAR features. Modality-aware GRPO then refines box predictions with rewards tailored to each image type." data-zh="定位预热后，Ground3 通过模态专家对齐光学与雷达特征，再用模态感知 GRPO 针对两种图像分别优化预测框。">After grounding warmup, modality experts help align optical and SAR features. Modality-aware GRPO then refines box predictions with rewards tailored to each image type.</p>
                     <ul class="g3-advance-stats">
                         <li><strong>+9.3</strong><span data-en="F1 points with visual references" data-zh="视觉参考 F1 提升（百分点）">F1 points with visual references</span></li>
                         <li><strong>+9.5</strong><span data-en="F1 points with text references" data-zh="文本参考 F1 提升（百分点）">F1 points with text references</span></li>
                     </ul>
-                    <p class="g3-metric" data-en="Ground3 reaches 76.9% and 75.6% F1, respectively, compared with fine-tuned Florence-2-large on Ground3-Bench at IoU = 0.5." data-zh="Ground3-Bench 上的 F1 分别为 76.9% 和 75.6%，以微调后的 Florence-2-large 为基线（IoU = 0.5）。">Ground3 reaches 76.9% and 75.6% F1, respectively, compared with fine-tuned Florence-2-large on Ground3-Bench at IoU = 0.5.</p>
                 </article>
                 <article class="g3-advance">
                     <h3 data-en="Reference token compression" data-zh="参考 token 压缩">Reference token compression</h3>
@@ -2041,8 +2039,8 @@
         </section>
         <section class="g3-section g3-technical" id="method" aria-labelledby="method-heading">
             <h2 id="method-heading" data-en="Method" data-zh="方法">Method</h2>
-            <figure>
-                <a href="figs/framework.png?v=9a23d0e2"><img src="figs/framework.png?v=9a23d0e2" alt="Ground3 training pipeline and reference token compression" loading="lazy" decoding="async"></a>
+            <figure class="g3-detail-card">
+                <a href="figs/framework.png?v=7cc73849"><img src="figs/framework.png?v=7cc73849" alt="Ground3 training pipeline and reference token compression" loading="lazy" decoding="async"></a>
                 <figcaption data-en="Ground3 combines three training stages with training-free reference token compression at inference." data-zh="Ground3 采用三阶段训练，并在推理时使用免训练的参考 token 压缩。">Ground3 combines three training stages with training-free reference token compression at inference.</figcaption>
             </figure>
             <div class="g3-detail-grid">
@@ -2052,11 +2050,11 @@
                 </article>
                 <article class="g3-detail-card">
                     <h3 data-en="Contrastive alignment via modality experts" data-zh="基于模态专家的对比对齐">Contrastive alignment via modality experts</h3>
-                    <p data-en="We align optical and SAR representations at multiple levels using paired images. Separate feed-forward experts for each modality reduce interference between alignment and grounding." data-zh="用配对图像在多个层级对齐光学和 SAR 特征，并为两种模态设置独立的前馈专家，减轻对齐与定位之间的干扰。">We align optical and SAR representations at multiple levels using paired images. Separate feed-forward experts for each modality reduce interference between alignment and grounding.</p>
+                    <p data-en="We align optical and SAR representations at multiple levels using paired images. Separate feed-forward experts for each modality reduce interference between alignment and grounding." data-zh="用配对图像在多个层级对齐光学和雷达特征，并为两种模态设置独立的前馈专家，减轻对齐与定位之间的干扰。">We align optical and SAR representations at multiple levels using paired images. Separate feed-forward experts for each modality reduce interference between alignment and grounding.</p>
                 </article>
                 <article class="g3-detail-card">
                     <h3 data-en="Modality-aware GRPO" data-zh="模态感知 GRPO">Modality-aware GRPO</h3>
-                    <p data-en="We optimize localization with a box-level soft-F1 reward. Optical targets use IoU, while SAR targets use DIoU to retain a distance signal when boxes do not overlap." data-zh="使用框级 soft-F1 奖励优化定位。光学目标使用 IoU，SAR 目标使用 DIoU，让预测框和标注框没有重叠时仍能利用中心距离。">We optimize localization with a box-level soft-F1 reward. Optical targets use IoU, while SAR targets use DIoU to retain a distance signal when boxes do not overlap.</p>
+                    <p data-en="We optimize localization with a box-level soft-F1 reward. Optical targets use IoU, while SAR targets use DIoU to retain a distance signal when boxes do not overlap." data-zh="使用框级 soft-F1 奖励优化定位。光学目标使用 IoU，雷达目标使用 DIoU，让预测框和标注框没有重叠时仍能利用中心距离。">We optimize localization with a box-level soft-F1 reward. Optical targets use IoU, while SAR targets use DIoU to retain a distance signal when boxes do not overlap.</p>
                 </article>
                 <article class="g3-detail-card">
                     <h3 data-en="Reference token compression" data-zh="参考 token 压缩">Reference token compression</h3>
@@ -2078,10 +2076,10 @@
                                 <th scope="colgroup" colspan="3" data-en="Text reference" data-zh="文本参考">Text reference</th>
                             </tr>
                             <tr>
-                                <th colspan="3">OPT → OPT</th>
-                                <th scope="col">OPT → SAR</th><th scope="col">SAR → OPT</th><th scope="col">SAR → SAR</th>
+                                <th colspan="3" data-en="OPT → OPT" data-zh="光学 → 光学">OPT → OPT</th>
+                                <th scope="col" data-en="OPT → SAR" data-zh="光学 → 雷达">OPT → SAR</th><th scope="col" data-en="SAR → OPT" data-zh="雷达 → 光学">SAR → OPT</th><th scope="col" data-en="SAR → SAR" data-zh="雷达 → 雷达">SAR → SAR</th>
                                 <th scope="col" rowspan="2" data-en="Overall" data-zh="总体">Overall</th>
-                                <th scope="col">TEXT → OPT</th><th scope="col">TEXT → SAR</th>
+                                <th scope="col" data-en="TEXT → OPT" data-zh="文本 → 光学">TEXT → OPT</th><th scope="col" data-en="TEXT → SAR" data-zh="文本 → 雷达">TEXT → SAR</th>
                                 <th scope="col" rowspan="2" data-en="Overall" data-zh="总体">Overall</th>
                             </tr>
                             <tr>
@@ -2091,10 +2089,10 @@
                             </tr>
                         </thead>
 <tbody><tr class="g3-result-group"><th scope="rowgroup" colspan="12" data-en="Zero-shot models (IoU = 0.25)" data-zh="零样本模型（IoU = 0.25）">Zero-shot models (IoU = 0.25)</th></tr><tr><th scope="row">Qwen3-VL-32B</th><td>32B</td><td>18.2</td><td>10.9</td><td>17.3</td><td>0.1</td><td>1.9</td><td>0.1</td><td>16.7</td><td>12.3</td><td>0.0</td><td>9.1</td></tr><tr><th scope="row">InternVL3-78B</th><td>78B</td><td>5.0</td><td>3.4</td><td>4.4</td><td>0.3</td><td>3.1</td><td>0.4</td><td>4.4</td><td>7.1</td><td>1.1</td><td>5.5</td></tr></tbody>
-<tbody><tr class="g3-result-group"><th scope="rowgroup" colspan="12" data-en="Models trained on Ground3-160K (IoU = 0.5)" data-zh="在 Ground3-160K 上训练的模型（IoU = 0.5）">Models trained on Ground3-160K (IoU = 0.5)</th></tr><tr><th scope="row">GeoChat</th><td>7B</td><td>12.6</td><td>7.4</td><td>12.0</td><td>7.0</td><td>4.4</td><td>14.6</td><td>12.6</td><td>6.8</td><td>21.5</td><td>11.3</td></tr><tr><th scope="row">VHM</th><td>7B</td><td>32.9</td><td>11.2</td><td>30.2</td><td>29.2</td><td>2.6</td><td>35.5</td><td>30.4</td><td>5.4</td><td>27.5</td><td>8.6</td></tr><tr><th scope="row">EarthDial</th><td>4B</td><td>32.4</td><td>19.2</td><td>32.0</td><td>22.0</td><td>7.7</td><td>24.3</td><td>32.5</td><td>7.9</td><td>26.5</td><td>11.1</td></tr><tr><th scope="row">Qwen2.5-VL-3B</th><td>3B</td><td>53.4</td><td>41.7</td><td>51.4</td><td>24.5</td><td>37.4</td><td>55.3</td><td>52.2</td><td>43.1</td><td>57.6</td><td>44.5</td></tr><tr><th scope="row">Qwen3-VL-2B</th><td>2B</td><td>32.4</td><td>31.0</td><td>33.9</td><td>36.6</td><td>16.4</td><td>30.9</td><td>34.3</td><td>24.9</td><td>39.1</td><td>25.8</td></tr><tr><th scope="row">InternVL3.5-2B</th><td>2B</td><td>55.7</td><td>48.7</td><td>55.9</td><td>73.1</td><td>35.8</td><td>63.5</td><td>57.6</td><td>33.1</td><td>64.3</td><td>38.7</td></tr><tr><th scope="row">Florence-2-large</th><td>0.78B</td><td>69.3</td><td>50.3</td><td>66.4</td><td>82.1</td><td>56.7</td><td>77.8</td><td>67.6</td><td>65.3</td><td>78.1</td><td>66.1</td></tr><tr class="g3-our-results"><th scope="row">Ground3</th><td>0.85B</td><td>76.8</td><td>56.6</td><td>75.7</td><td>82.3</td><td>75.2</td><td>82.6</td><td>76.9</td><td>74.6</td><td>82.5</td><td>75.6</td></tr></tbody>
+<tbody><tr class="g3-result-group"><th scope="rowgroup" colspan="12" data-en="Trained Models (IoU=0.5)" data-zh="经过训练的模型（IoU=0.5）">Trained Models (IoU=0.5)</th></tr><tr><th scope="row">GeoChat</th><td>7B</td><td>12.6</td><td>7.4</td><td>12.0</td><td>7.0</td><td>4.4</td><td>14.6</td><td>12.6</td><td>6.8</td><td>21.5</td><td>11.3</td></tr><tr><th scope="row">VHM</th><td>7B</td><td>32.9</td><td>11.2</td><td>30.2</td><td>29.2</td><td>2.6</td><td>35.5</td><td>30.4</td><td>5.4</td><td>27.5</td><td>8.6</td></tr><tr><th scope="row">EarthDial</th><td>4B</td><td>32.4</td><td>19.2</td><td>32.0</td><td>22.0</td><td>7.7</td><td>24.3</td><td>32.5</td><td>7.9</td><td>26.5</td><td>11.1</td></tr><tr><th scope="row">Qwen2.5-VL-3B</th><td>3B</td><td>53.4</td><td>41.7</td><td>51.4</td><td>24.5</td><td>37.4</td><td>55.3</td><td>52.2</td><td>43.1</td><td>57.6</td><td>44.5</td></tr><tr><th scope="row">Qwen3-VL-2B</th><td>2B</td><td>32.4</td><td>31.0</td><td>33.9</td><td>36.6</td><td>16.4</td><td>30.9</td><td>34.3</td><td>24.9</td><td>39.1</td><td>25.8</td></tr><tr><th scope="row">InternVL3.5-2B</th><td>2B</td><td>55.7</td><td>48.7</td><td>55.9</td><td>73.1</td><td>35.8</td><td>63.5</td><td>57.6</td><td>33.1</td><td>64.3</td><td>38.7</td></tr><tr><th scope="row">Florence-2-large</th><td>0.78B</td><td>69.3</td><td>50.3</td><td>66.4</td><td>82.1</td><td>56.7</td><td>77.8</td><td>67.6</td><td>65.3</td><td>78.1</td><td>66.1</td></tr><tr class="g3-our-results"><th scope="row">Ground3</th><td>0.85B</td><td>76.8</td><td>56.6</td><td>75.7</td><td>82.3</td><td>75.2</td><td>82.6</td><td>76.9</td><td>74.6</td><td>82.5</td><td>75.6</td></tr></tbody>
                     </table>
                 </div>
-                <p id="benchmark-note" class="g3-result-note" data-en="Scores are F1 percentages. Zero-shot models use IoU = 0.25 and models trained on Ground3-160K use IoU = 0.5. Within-dataset and cross-dataset refer to the source of the optical images." data-zh="表中数值为 F1（%）。零样本模型使用 IoU = 0.25，在 Ground3-160K 上训练的模型使用 IoU = 0.5。数据集内和跨数据集指光学参考图与目标图的来源。">Scores are F1 percentages. Zero-shot models use IoU = 0.25 and models trained on Ground3-160K use IoU = 0.5. Within-dataset and cross-dataset refer to the source of the optical images.</p>
+                <p id="benchmark-note" class="g3-result-note" data-en="Scores are F1 percentages. Within-dataset and cross-dataset refer to the source of the optical images." data-zh="表中数值为 F1（%）。数据集内和跨数据集指光学参考图与目标图的来源。">Scores are F1 percentages. Within-dataset and cross-dataset refer to the source of the optical images.</p>
             </article>
             <article class="g3-detail-card g3-compression-card">
                 <div>
@@ -2107,7 +2105,7 @@
                 </div>
                 <figure class="g3-compression-figure">
                     <a href="figs/token_compression.png?v=861dd93f"><img src="figs/token_compression.png?v=861dd93f" alt="Visual-reference F1 and language model GFLOPs at different retained token budgets" loading="lazy" decoding="async"></a>
-                    <figcaption data-en="Circle size shows LLM GFLOPs. Dashed lines mark the full-reference and global-only baselines." data-zh="圆圈大小表示语言模型 GFLOPs，虚线标出全部参考 token 和仅保留全局 token 两条基线。">Circle size shows LLM GFLOPs. Dashed lines mark the full-reference and global-only baselines.</figcaption>
+                    <figcaption data-en="Dot size shows GFLOPs. Dashes mark baselines." data-zh="圆点大小表示 GFLOPs，虚线为基线。">Dot size shows GFLOPs. Dashes mark baselines.</figcaption>
                 </figure>
             </article>
         </section>
