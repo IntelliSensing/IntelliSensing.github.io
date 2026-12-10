@@ -24,7 +24,7 @@ researchAreas:
 
 image: "/assets/pub/AeroFuse.png"
 
-paperSite: https://ieeexplore.ieee.org/document/11793208
+
 
 paperUrl: "https://ieeexplore.ieee.org/document/11793208"
 codeUrl: "https://github.com/SiyuanWan99/AeroFuse"

@@ -24,7 +24,7 @@ researchAreas:
 
 image: "/assets/pub/HLFN.png"
 
-paperSite: https://ieeexplore.ieee.org/document/11730578
+
 
 paperUrl: "https://ieeexplore.ieee.org/document/11730578"
 
