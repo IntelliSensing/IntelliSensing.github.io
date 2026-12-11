@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" class="light" data-skin="sky">
     <head>
-        <title>Ground3 — Find matching objects in optical and SAR imagery</title>
+        <title>Ground3: Large Multimodal Model for Grounded Detection across Optical, SAR, and Text Modalities</title>
         <link rel="icon" type="image/svg+xml" href="./static/img/owl.svg?v=4603bea7">
 
         <meta charset="utf-8">
@@ -13,12 +13,12 @@
         <meta property="og:image" content="https://intellisensing.github.io/paper-sites/ground3/static/img/og-cover.jpg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content="Ground3 — Find matching objects in optical and SAR imagery" />
-        <meta property="og:title" content="Ground3 — Find matching objects in optical and SAR imagery" />
+        <meta property="og:image:alt" content="Ground3: Large Multimodal Model for Grounded Detection across Optical, SAR, and Text Modalities" />
+        <meta property="og:title" content="Ground3: Large Multimodal Model for Grounded Detection across Optical, SAR, and Text Modalities" />
         <meta property="og:description" content="Ground3 finds matching objects in optical and SAR imagery using a marked example or a category name." />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:image" content="https://intellisensing.github.io/paper-sites/ground3/static/img/og-cover.jpg" />
-        <meta name="twitter:title" content="Ground3 — Find matching objects in optical and SAR imagery" />
+        <meta name="twitter:title" content="Ground3: Large Multimodal Model for Grounded Detection across Optical, SAR, and Text Modalities" />
         <meta name="twitter:description" content="Ground3 finds matching objects in optical and SAR imagery using a marked example or a category name." />
 
         <link rel="stylesheet" href="./static/css/style.css">
@@ -273,7 +273,7 @@
             border-radius: 12px;
             }
 
-            /* 导航栏容器布局优化 */
+            
             .navbar .nav-container {
                 max-width: 1400px;
                 padding: 0 1.5rem !important;
@@ -281,14 +281,14 @@
                 position: relative;
             }
 
-            /* Logo 更靠左 */
+            
             .navbar .logo {
                 margin-right: auto;
                 padding-left: 0;
                 flex-shrink: 0;
             }
 
-            /* 导航链接居中 */
+            
             .navbar .nav-links {
                 position: absolute;
                 left: 50%;
@@ -300,7 +300,7 @@
                 margin-left: 0;
             }
 
-            /* 导航栏右侧操作区 */
+            
             .navbar .nav-actions {
                 display: flex;
                 align-items: center;
@@ -309,7 +309,7 @@
                 flex-shrink: 0;
             }
 
-            /* 语言切换滑块选择器 */
+            
             .lang-switch {
                 display: flex;
                 align-items: center;
@@ -351,7 +351,7 @@
                 transform: translateX(100%);
             }
 
-            /* 深色模式 */
+            
             .dark .lang-switch {
                 background-color: rgba(255, 255, 255, 0.1);
             }
@@ -368,7 +368,7 @@
                 background-color: rgba(255, 255, 255, 0.2);
             }
 
-            /* 移动端响应式 */
+            
             @media (max-width: 768px) {
                 .nav-actions {
                     gap: 0.5rem;
@@ -390,7 +390,7 @@
                 font-display: swap;
             }
 
-            /* header-wrapper 刚好一屏高度 */
+            
             .header-wrapper {
                 min-height: max(100vh, 860px);
                 position: relative;
@@ -1387,9 +1387,12 @@
 
         <style>
             /* ---- Ground3 additions on top of the sky skin ---- */
+            /* Outfit (SIL OFL): geometric like Adventor, but with a symmetric round "3" */
+            @font-face { font-family: "G3 Outfit"; src: url("./static/fonts/Outfit-Bold-latin.woff") format("woff"); font-weight: 700; font-display: swap; }
+            html body .sky-title-word.g3-word, html body .navbar .logo { font-family: "G3 Outfit", var(--s-title) !important; font-weight: 700 !important; }
             .sky-title-word.g3-word {
                 font-size: clamp(2.75rem, 5.8vw, 5rem);
-                color: #fff;
+                color: var(--s-ink);
                 text-shadow: none;
             }
             .g3-demo, .g3-section {
@@ -1398,37 +1401,59 @@
                 margin: 0 auto;
                 padding-inline: clamp(16px, 3vw, 40px);
             }
-            .g3-demo { padding-block: clamp(24px, 4vw, 52px) 0; scroll-margin-top: 64px; }
+            .g3-demo { padding-block: clamp(14px, 2vw, 24px) 0; scroll-margin-top: 64px; }
             .g3-demo .sky-video { width: 100%; margin: 0; transform: none; }
+            .g3-demo .sky-video-frame { padding-bottom: 8px; }
             .g3-demo .sky-video-frame video { aspect-ratio: auto 91 / 45; height: auto; background: #fff; border-radius: 22px; }
-            /* plain hero: medium blue gradient with a faint map grid (no illustrations) */
+            /* plain academic hero: white, dark text, hairline divider */
+            html body { background: #fff !important; background-image: none !important; }
+            html.dark body { background: #0f1a2b !important; background-image: none !important; }
             html body .header-wrapper.sky-hero {
-                background-color: #3f86dc !important;
-                background-image:
-                    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
-                    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
-                    radial-gradient(ellipse 60% 70% at 88% 12%, rgba(140, 236, 255, 0.55), rgba(140, 236, 255, 0) 70%),
-                    radial-gradient(ellipse 55% 60% at 8% 100%, rgba(120, 110, 240, 0.35), rgba(120, 110, 240, 0) 70%),
-                    linear-gradient(135deg, #2f64cf 0%, #3a82e0 45%, #3fa6e6 75%, #4cc3e0 100%) !important;
-                background-size: 56px 56px, 56px 56px, 100% 100%, 100% 100%, 100% 100% !important;
+                background: #fff !important; background-image: none !important;
+                border-bottom: 1px solid #e5e7eb;
             }
             html.dark body .header-wrapper.sky-hero {
-                background-color: #163a73 !important;
-                background-image:
-                    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-                    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-                    linear-gradient(135deg, #142f66 0%, #1b4a90 55%, #1d6f9c 100%) !important;
-                background-size: 56px 56px, 56px 56px, 100% 100% !important;
+                background: #0f1a2b !important; background-image: none !important;
+                border-bottom-color: #22324a;
             }
+            html body .header-wrapper.sky-hero .header-content { color: var(--s-ink); }
+            html body .header-wrapper.sky-hero h1.sky-title { color: var(--s-ink); }
+            html.dark body .header-wrapper.sky-hero .header-content,
+            html.dark body .header-wrapper.sky-hero h1.sky-title,
+            html.dark .sky-title-word.g3-word,
+            html.dark body .header-wrapper.sky-hero .sky-subtitle,
+            html.dark .g3-credits { color: #e6edf6 !important; }
+            html body .header-wrapper.sky-hero .button-container .button {
+                background: #fff !important; color: var(--s-ink) !important;
+                border: 1px solid #cfd8e3 !important; box-shadow: none !important;
+            }
+            html body .header-wrapper.sky-hero .button-container a.button:hover,
+            html body .header-wrapper.sky-hero .button-container summary.button:hover {
+                background: var(--s-ink) !important; color: #fff !important; border-color: var(--s-ink) !important;
+                transform: none !important; box-shadow: none !important;
+            }
+            html body .header-wrapper.sky-hero .button-container .button .button-leading-icon { background: transparent !important; }
+            html body .header-wrapper.sky-hero .button-container a.button:hover .button-leading-icon,
+            html body .header-wrapper.sky-hero .button-container summary.button:hover .button-leading-icon { color: #fff !important; }
+            html body .paper-site-counter-footer,
+            html.dark body .paper-site-counter-footer {
+                background: #f6f8fa !important; color: #4a5a70 !important;
+                border-top: 1px solid #e3e8ef !important; font-weight: 500 !important;
+            }
+            html.dark body .paper-site-counter-footer { background: #0f1a2b !important; color: #a9b8cc !important; border-top-color: #22324a !important; }
+            html body .paper-site-counter-value::before, html body .paper-site-credit::before { color: #9aa8ba !important; }
             html body .header-wrapper.sky-hero .header-container {
-                padding-block: clamp(42px, 5vw, 66px) clamp(28px, 3.5vw, 48px) !important;
+                padding-block: calc(var(--g3-nav-h, 54px) + clamp(30px, 4vw, 52px)) clamp(16px, 2vw, 24px) !important;
             }
-            html body .header-wrapper.sky-hero .sky-chip {
-                background: #fff; color: var(--s-blue); box-shadow: none;
-                padding: 0.35rem 0.65rem; font-size: 0.72rem;
+            .g3-venue {
+                display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 8px;
+                color: #b3121b; font-weight: 700; font-size: clamp(1.02rem, 1.4vw, 1.2rem); letter-spacing: 0.08em;
             }
+            .g3-venue-line { width: 56px; height: 1.5px; background: linear-gradient(90deg, transparent, #c9a24a); }
+            .g3-venue-line:last-child { transform: scaleX(-1); }
+            html.dark .g3-venue { color: #ff7a72; }
             html body .header-wrapper.sky-hero .sky-subtitle {
-                margin-top: 12px; color: #fff; text-shadow: none;
+                margin-top: 12px; color: #33465f; text-shadow: none; font-weight: 600;
                 font-size: clamp(0.9rem, 1.3vw, 1.04rem);
             }
             html body .header-wrapper.sky-hero .button-container { margin-top: 16px !important; gap: 8px 10px; }
@@ -1446,22 +1471,25 @@
             html body .header-wrapper.sky-hero .button-container .button .button-leading-icon img {
                 width: 11px !important; height: 11px !important;
             }
-            /* original owl logo on a white medallion, right of the title block (just a touch of depth) */
-            .g3-emblem {
-                position: absolute; z-index: 1; pointer-events: none;
-                --emblem-size: clamp(175px, 18vw, 245px);
-                width: var(--emblem-size); aspect-ratio: 1; top: 50%; right: calc(max(24px, (100% - 1240px) / 2) + 40px);
-                margin-top: calc(var(--emblem-size) / -2);
-                display: grid; place-items: center; border-radius: 50%;
-                background: radial-gradient(circle at 50% 35%, #ffffff 0%, #ffffff 55%, #eef3fa 100%);
-                box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.28), 0 18px 36px rgba(10, 40, 100, 0.28), inset 0 -6px 14px rgba(15, 42, 82, 0.07);
-                animation: g3-float 6s ease-in-out infinite;
-            }
-            @keyframes g3-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
-            .g3-emblem img { width: 72%; height: auto; margin-top: -3%; filter: drop-shadow(0 3px 3px rgba(15, 42, 82, 0.18)); }
-            @media (max-width: 1100px) { .g3-emblem { display: none; } }
-            @media (prefers-reduced-motion: reduce) { .g3-emblem { animation: none; } }
             .navbar .logo .logo-img { height: 28px; width: auto; }
+            html body .navbar { transform: none !important; padding: 0.3rem 0 !important; }
+            /* centered academic header (title / authors / affiliations / links all centered) */
+            html body .header-wrapper.sky-hero .header-container { text-align: center; }
+            html body .header-wrapper.sky-hero .header-content { max-width: 980px !important; margin: 0 auto !important; text-align: center; }
+            html body .header-wrapper.sky-hero .sky-topline { justify-content: center; margin-bottom: 14px; }
+            .sky-title-word.g3-word { text-align: center; }
+            html body .header-wrapper.sky-hero .sky-subtitle { margin-left: auto; margin-right: auto; }
+            .g3-credits { max-width: 980px !important; margin-left: auto; margin-right: auto; }
+            .g3-affil-logos { justify-content: center; }
+            .g3-affils { justify-content: center; }
+            .g3-affil:nth-child(1), .g3-affil:nth-child(2) { flex-basis: 100%; }
+            html body .header-wrapper.sky-hero .button-container { justify-content: center; }
+            html body .header-wrapper.sky-hero h1.g3-title-row {
+                display: flex !important; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 18px;
+            }
+            .g3-title-logo { height: clamp(56px, 6.4vw, 84px); width: auto; }
+            html body .header-wrapper.sky-hero .header-container { padding-top: calc(var(--g3-nav-h, 54px) + 30px) !important; }
+            html body .navbar .lang-switch { transform: scale(0.86); transform-origin: right center; }
             html body .authors .author-name { border-bottom-color: transparent !important; }
 
             /* HF / ModelScope dropdowns styled as hero buttons */
@@ -1488,8 +1516,8 @@
             .g3-section { padding-block-start: clamp(44px, 6vw, 76px); scroll-margin-top: 32px; }
             .g3-section h2 { margin: 0 0 18px; color: var(--s-fg); font: 700 clamp(1.55rem, 3vw, 2.2rem)/1.2 var(--s-title); }
             .g3-demo-caption {
-                margin: 12px auto 0; text-align: center;
-                color: var(--s-fg-soft); font: 400 0.9rem/1.5 var(--s-body);
+                margin: 0; padding: 6px 12px 0; text-align: center;
+                color: var(--s-fg); font: 400 0.95rem/1.5 var(--s-body);
             }
             .g3-gallery { display: grid; gap: 14px; }
             .g3-gallery-heading { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
@@ -1535,7 +1563,7 @@
             .g3-example { min-width: 0; }
             .g3-example-grid {
                 display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: clamp(8px, 1.5vw, 16px); max-width: 900px; margin: 0 auto;
+                gap: clamp(8px, 1.5vw, 16px); max-width: none; margin: 0;
             }
             .g3-example figure {
                 box-sizing: border-box; display: flex; flex-direction: column;
@@ -1552,29 +1580,44 @@
             .g3-example img, .g3-example-prompt { display: block; width: 100%; aspect-ratio: 1; border-radius: 10px; }
             .g3-example img { height: auto; }
             .g3-example-prompt {
-                box-sizing: border-box;
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-                align-items: center;
-                gap: 8px;
-                padding: 6px;
-                background: #10213a;
-                color: #f1fbff;
+                box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; align-items: center;
+                gap: 4px; padding: 12px; background: #f4f6f9; border: 1px solid var(--s-border);
             }
-            .g3-example-prompt code {
-                display: flex;
-                align-items: center;
-                gap: 6px;
-                max-width: 100%;
-                padding: 6px 8px;
-                border-radius: 8px;
-                background: #263c57;
-                color: inherit;
-                font-size: clamp(0.73rem, 1.5vw, 1.05rem);
+            /* T_text{airplane}: same font throughout; T, subscript and braces in the caption colour */
+            .g3-tvar { white-space: nowrap; font-style: italic; margin-right: 0.06em; }
+            .g3-tvar sub { font-size: 0.55em; vertical-align: -0.25em; margin-left: 0.04em; }
+            .g3-text-ref-word, .g3-text-token { color: var(--s-fg); white-space: nowrap; }
+            .g3-text-token .g3-tvar sub { font-size: 0.68em; }
+            .g3-brace-in { margin: 0 0.18em; }
+            .g3-out-label { font: 700 0.86rem/1.55 var(--s-body); margin-right: 3px; }
+            .g3-text-ref-word {
+                font: 700 clamp(1.6rem, 4vw, 2.8rem)/1.2 var(--s-body); letter-spacing: 0;
             }
-            .g3-example-prompt code span { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 2px; background: #ff8800; }
-            .g3-example-prompt code:nth-child(2) span { background: #0099ff; }
+            html.dark .g3-example-prompt { background: #16243a; }
+            .g3-exchange {
+                display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: clamp(8px, 1.5vw, 14px);
+                padding: 10px 16px; border: 1px solid var(--s-border); border-radius: 14px; background: var(--s-card);
+            }
+            .g3-turn { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-width: 0; }
+            .g3-avatar { flex: 0 0 26px; width: 26px; height: 26px; border-radius: 50%; }
+            .g3-avatar-user { display: grid; place-items: center; background: #e8edf4; color: #4a5a70; }
+            html body .g3-example .g3-exchange img.g3-avatar-model {
+                display: block; width: 26px; height: 26px; aspect-ratio: auto; border-radius: 0; object-fit: contain;
+            }
+            @media (max-width: 640px) { .g3-turn-arrow { display: none; } .g3-exchange { flex-direction: column; align-items: flex-start; } }
+            .g3-turn-label { color: var(--s-fg-soft); font: 600 0.72rem/1.4 var(--s-body); letter-spacing: 0.05em; text-transform: uppercase; margin-right: 2px; }
+            .g3-turn-arrow { color: #9aa8ba; font-size: 1.1rem; }
+            .g3-img-token, .g3-text-token, .g3-loc {
+                display: inline-flex; align-items: center; gap: 5px; padding: 1px 8px; border-radius: 6px;
+                background: #eef2f7; border: 1px solid #dbe2eb; color: #4a5a70; font: 500 0.8rem/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+            }
+            .g3-img-token::before { content: ''; width: 11px; height: 9px; border: 1.5px solid currentColor; border-radius: 2px; }
+            .g3-text-token { font: 700 0.86rem/1.55 var(--s-body); background: #fff; }
+            .g3-loc { color: #1f5fbf; background: #f1f6fd; border-color: #d3e1f5; }
+            .g3-turn-note { color: var(--s-fg-soft); font: 400 0.8rem/1.4 var(--s-body); }
+            html.dark .g3-img-token, html.dark .g3-text-token { background: #1d2c44; border-color: #2c3e5a; color: #a9b8cc; }
+            html.dark .g3-loc { background: #17263d; border-color: #2c3e5a; color: #8cb8ff; }
+            html.dark .g3-avatar-user { background: #1d2c44; color: #a9b8cc; }
             .g3-advances { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; }
             .g3-advance { padding: clamp(18px, 3vw, 32px); }
             .g3-advance h3 { margin: 0 0 10px; font: 700 clamp(1.2rem, 2.7vw, 1.7rem)/1.2 var(--s-title); }
@@ -1640,14 +1683,14 @@
             .g3-credits {
                 max-width: 720px;
                 margin-top: 13px;
-                color: #fff;
+                color: #33465f;
                 font: 400 0.79rem/1.45 var(--s-body);
             }
             .g3-credits p { margin: 0 0 5px; font: 700 0.86rem/1.45 var(--s-body); }
-            .g3-credits a { color: inherit; text-underline-offset: 2px; }
+            .g3-credits a { color: #1f5fbf; text-decoration: none; }
+            .g3-credits a:hover { text-decoration: underline; text-underline-offset: 2px; }
+            html.dark .g3-credits a { color: #8cc0ff; }
             .g3-credits .g3-author { white-space: nowrap; }
-            .g3-credits summary { width: fit-content; cursor: pointer; font-weight: 600; }
-            .g3-credits details[open] summary { margin-bottom: 5px; }
             .g3-affils { display: flex; flex-wrap: wrap; column-gap: 12px; align-items: baseline; }
             .g3-affil-logos {
                 display: flex; flex-wrap: wrap; align-items: center;
@@ -1660,8 +1703,8 @@
                 display: block; width: auto; height: auto;
                 max-width: 190px; max-height: 74px;
             }
-            .g3-credits details:not([open]) .g3-affils,
-            .g3-credits details:not([open]) .g3-affil-logos { display: none; }
+            /* template sets img { image-rendering: crisp-edges } which makes downscaled images jagged in Chrome */
+            html body img { image-rendering: auto !important; }
             .g3-affil { display: inline-block; }
             .g3-affil sup { margin-inline-end: 0.35em; }
 
@@ -1683,14 +1726,12 @@
                 }
             }
             @media (max-width: 480px) {
-                html body .header-wrapper.sky-hero .header-container { padding-block: 32px 22px !important; }
+                html body .header-wrapper.sky-hero .header-container { padding-block: calc(var(--g3-nav-h, 54px) + 20px) 22px !important; }
                 .g3-credits { font-size: 0.72rem; }
                 .g3-credits p { font-size: 0.8rem; }
-                .g3-affil-logos {
-                    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px;
-                }
-                .g3-affil-logo { height: 68px; }
-                .g3-affil-logo img { max-width: min(100%, 164px); max-height: 64px; }
+                .g3-affil-logos { gap: 10px 16px; }
+                .g3-affil-logo { height: 56px; }
+                .g3-affil-logo img { max-width: 140px; max-height: 50px; }
                 .g3-capability-title { font-size: 0.9rem; }
                 .g3-example figcaption { font-size: 0.78rem; }
                 .g3-bench-stats .g3-bench-sample-label { font-size: 0.8rem; }
@@ -1707,19 +1748,14 @@
                     <img src="./static/img/owl.svg?v=4603bea7" alt="Ground3 logo" class="logo-img">Ground3
                 </a>
                 <ul class="nav-links">
-                    <li><a href="#demo" data-en="Demo" data-zh="演示">Demo</a></li>
-                    <li><a href="#capabilities" data-en="Capabilities" data-zh="模型能力">Capabilities</a></li>
-                    <li><a href="#experiments" data-en="Advances" data-zh="主要创新">Advances</a></li>
-                    <li><a href="#data" data-en="Data" data-zh="数据">Data</a></li>
-                    <li><a href="#method" data-en="Method" data-zh="方法">Method</a></li>
-                    <li><a href="#results" data-en="Results" data-zh="实验结果">Results</a></li>
+                    <li><a href="#demo">Demo</a></li>
+                    <li><a href="#capabilities">Capabilities</a></li>
+                    <li><a href="#experiments">Advances</a></li>
+                    <li><a href="#data">Data</a></li>
+                    <li><a href="#method">Method</a></li>
+                    <li><a href="#results">Results</a></li>
                 </ul>
                 <div class="nav-actions">
-                    <div class="lang-switch" id="langSwitch">
-                        <span class="lang-option" data-lang="en">EN</span>
-                        <span class="lang-option" data-lang="zh">中文</span>
-                        <div class="lang-slider"></div>
-                    </div>
                     <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
                 </div>
             </div>
@@ -1736,34 +1772,30 @@
 
         <main>
         <div class="header-wrapper sky-hero" id="cover">
-            <div class="g3-emblem" aria-hidden="true"><img src="./static/img/owl.svg?v=4603bea7" alt=""></div>
             <div class="header-container" id="header-container">
                 <div class="header-content">
-                    <div class="sky-topline">
-                        <span class="sky-chip">AAAI 2027</span>
-                    </div>
-                    <h1 class="sky-title">
+                    <h1 class="sky-title g3-title-row">
+                        <img class="g3-title-logo" src="./static/img/owl.svg?v=4603bea7" alt="" aria-hidden="true">
                         <span class="sky-title-word g3-word">Ground3</span>
                     </h1>
-                    <p class="sky-subtitle" data-en="Use an example or a category name to find matching objects in optical and SAR imagery." data-zh="用示例目标或类名，在光学和雷达图像中查找同类目标。">Use an example or a category name to find matching objects in optical and SAR imagery.</p>
+                    <p class="sky-subtitle">Large Multimodal Model for Grounded Detection across Optical, SAR, and Text Modalities</p>
+                    <div class="g3-venue"><span class="g3-venue-line"></span>AAAI 2027<span class="g3-venue-line"></span></div>
                     <div class="g3-credits">
                         <p><span class="g3-author"><a href="https://intellisensing.github.io/our-team/ruiqing-yu/" target="_blank" rel="noreferrer">Ruiqing Yu</a><sup>1,2</sup></span>, <span class="g3-author"><a href="https://jianchengpan.space" target="_blank" rel="noreferrer">Jiancheng Pan</a><sup>3</sup></span>, <span class="g3-author"><a href="https://yanxingliu.github.io/" target="_blank" rel="noreferrer">Yanxing Liu</a><sup>4</sup></span>, <span class="g3-author"><a href="https://jiuniu.ruantang.top/" target="_blank" rel="noreferrer">Jiuniu Wang</a><sup>5</sup></span>, <span class="g3-author"><a href="https://teacher.bupt.edu.cn/xuwenjia/zh_CN/index.htm" target="_blank" rel="noreferrer">Wenjia Xu</a><sup>1,2*</sup></span></p>
-                        <details>
-                            <summary data-en="Affiliations" data-zh="作者单位">Affiliations</summary>
-                            <div class="g3-affil-logos">
-                                <a class="g3-affil-logo" href="https://vi.bupt.edu.cn/jcxt/xhgf.htm" target="_blank" rel="noreferrer"><img src="./static/img/affiliations/bupt.png?v=92eb470e" alt="Beijing University of Posts and Telecommunications" loading="lazy" decoding="async"></a>
-<a class="g3-affil-logo" href="https://vi.tsinghua.edu.cn/gk/xxbz/xh.htm" target="_blank" rel="noreferrer"><img src="./static/img/affiliations/tsinghua.png?v=6cf890d7" alt="Tsinghua University" loading="lazy" decoding="async"></a>
-<a class="g3-affil-logo" href="https://www.myxiaojin.cn/" target="_blank" rel="noreferrer"><img src="./static/img/affiliations/ant-consumer-finance.png?v=92ded3cb" alt="Ant Consumer Finance" loading="lazy" decoding="async"></a>
-<a class="g3-affil-logo" href="https://www.cityu.edu.hk/" target="_blank" rel="noreferrer"><img src="./static/img/affiliations/cityu.png?v=38f20547" alt="City University of Hong Kong" loading="lazy" decoding="async"></a>
-                            </div>
-                            <div class="g3-affils"><span class="g3-affil"><sup>1</sup>State Key Laboratory of Networking and Switching Technology, Beijing University of Posts and Telecommunications</span><span class="g3-affil"><sup>2</sup>Beijing Key Laboratory of Convergent Communications and Networking Technologies in LEO Satellite Systems</span><span class="g3-affil"><sup>3</sup>Tsinghua University</span><span class="g3-affil"><sup>4</sup>Chongqing Ant Consumer Finance Co., Ltd.</span><span class="g3-affil"><sup>5</sup>City University of Hong Kong</span><span class="g3-affil" data-en="&lt;sup&gt;*&lt;/sup&gt;Corresponding author" data-zh="&lt;sup&gt;*&lt;/sup&gt;通讯作者"><sup>*</sup>Corresponding author</span></div>
-                        </details>
+                        <div class="g3-affil-logos">
+                            <a class="g3-affil-logo" href="https://vi.bupt.edu.cn/jcxt/xhgf.htm" target="_blank" rel="noreferrer"><img src="./static/img/affiliations/bupt.png?v=ec656a5d" alt="Beijing University of Posts and Telecommunications" loading="lazy" decoding="async"></a>
+<span class="g3-affil-logo"><img src="./static/img/affiliations/leo-lab.png?v=8587f97f" alt="Beijing Key Laboratory of Convergent Communications and Networking Technologies in LEO Satellite Systems" loading="lazy" decoding="async"></span>
+<a class="g3-affil-logo" href="https://vi.tsinghua.edu.cn/gk/xxbz/xh.htm" target="_blank" rel="noreferrer"><img src="./static/img/affiliations/tsinghua.png?v=b3f8e50b" alt="Tsinghua University" loading="lazy" decoding="async"></a>
+<a class="g3-affil-logo" href="https://www.myxiaojin.cn/" target="_blank" rel="noreferrer"><img src="./static/img/affiliations/ant-consumer-finance.png?v=6f0f1483" alt="Ant Consumer Finance" loading="lazy" decoding="async"></a>
+<a class="g3-affil-logo" href="https://www.cityu.edu.hk/" target="_blank" rel="noreferrer"><img src="./static/img/affiliations/cityu.png?v=fa12bad9" alt="City University of Hong Kong" loading="lazy" decoding="async"></a>
+                        </div>
+                        <div class="g3-affils"><span class="g3-affil"><sup>1</sup>State Key Laboratory of Networking and Switching Technology, Beijing University of Posts and Telecommunications</span><span class="g3-affil"><sup>2</sup>Beijing Key Laboratory of Convergent Communications and Networking Technologies in LEO Satellite Systems</span><span class="g3-affil"><sup>3</sup>Tsinghua University</span><span class="g3-affil"><sup>4</sup>Chongqing Ant Consumer Finance Co., Ltd.</span><span class="g3-affil"><sup>5</sup>City University of Hong Kong</span><span class="g3-affil"><sup>*</sup>Corresponding author</span></div>
                     </div>
                 </div>
                 <div class="button-container">
                     <a href="https://arxiv.org/abs/2612.11050" class="button" target="_blank" rel="noreferrer">
                         <span class="button-leading-icon" aria-hidden="true"><img src="./static/img/icons/arxiv-logomark-small.svg?v=51df9746" alt=""></span>
-                        <span data-en="Paper" data-zh="论文">Paper</span>
+                        <span>Paper</span>
                     </a>
                     <a href="https://github.com/IntelliSensing/Ground3" class="button" target="_blank" rel="noreferrer">
                         <span class="button-leading-icon" aria-hidden="true"><img src="./static/img/icons/github.svg?v=3dd2cc81" alt=""></span>
@@ -1776,9 +1808,9 @@
                             <i class="fas fa-chevron-down dl-caret" aria-hidden="true"></i>
                         </summary>
                         <div class="dl-list">
-                            <a href="https://huggingface.co/BenQing2002/Ground3" target="_blank" rel="noreferrer"><span class="dl-kind" data-en="Model" data-zh="模型">Model</span><span class="dl-name">Ground3</span></a>
-                            <a href="https://huggingface.co/datasets/BenQing2002/Ground3-Train" target="_blank" rel="noreferrer"><span class="dl-kind" data-en="Training data" data-zh="训练数据">Training data</span><span class="dl-name">Ground3-Train</span></a>
-                            <a href="https://huggingface.co/datasets/BenQing2002/Ground3-Bench" target="_blank" rel="noreferrer"><span class="dl-kind" data-en="Benchmark" data-zh="评测基准">Benchmark</span><span class="dl-name">Ground3-Bench</span></a>
+                            <a href="https://huggingface.co/BenQing2002/Ground3" target="_blank" rel="noreferrer"><span class="dl-kind">Model</span><span class="dl-name">Ground3</span></a>
+                            <a href="https://huggingface.co/datasets/BenQing2002/Ground3-Train" target="_blank" rel="noreferrer"><span class="dl-kind">Training data</span><span class="dl-name">Ground3-Train</span></a>
+                            <a href="https://huggingface.co/datasets/BenQing2002/Ground3-Bench" target="_blank" rel="noreferrer"><span class="dl-kind">Benchmark</span><span class="dl-name">Ground3-Bench</span></a>
                         </div>
                     </details>
                     <details class="dl-menu">
@@ -1788,9 +1820,9 @@
                             <i class="fas fa-chevron-down dl-caret" aria-hidden="true"></i>
                         </summary>
                         <div class="dl-list">
-                            <a href="https://modelscope.cn/models/benqing/Ground3" target="_blank" rel="noreferrer"><span class="dl-kind" data-en="Model" data-zh="模型">Model</span><span class="dl-name">Ground3</span></a>
-                            <a href="https://modelscope.cn/datasets/benqing/Ground3-160K" target="_blank" rel="noreferrer"><span class="dl-kind" data-en="Training data" data-zh="训练数据">Training data</span><span class="dl-name">Ground3-160K</span></a>
-                            <a href="https://modelscope.cn/datasets/benqing/Ground3-Bench" target="_blank" rel="noreferrer"><span class="dl-kind" data-en="Benchmark" data-zh="评测基准">Benchmark</span><span class="dl-name">Ground3-Bench</span></a>
+                            <a href="https://modelscope.cn/models/benqing/Ground3" target="_blank" rel="noreferrer"><span class="dl-kind">Model</span><span class="dl-name">Ground3</span></a>
+                            <a href="https://modelscope.cn/datasets/benqing/Ground3-160K" target="_blank" rel="noreferrer"><span class="dl-kind">Training data</span><span class="dl-name">Ground3-160K</span></a>
+                            <a href="https://modelscope.cn/datasets/benqing/Ground3-Bench" target="_blank" rel="noreferrer"><span class="dl-kind">Benchmark</span><span class="dl-name">Ground3-Bench</span></a>
                         </div>
                     </details>
                 </div>
@@ -1799,17 +1831,17 @@
         <div class="g3-demo" id="demo">
             <div class="sky-video">
                 <div class="sky-video-frame">
-                    <video src="./static/video/ground3_demo.mp4?v=0d2ae4b4" poster="./static/video/ground3_demo_poster.jpg?v=5dcfd3c8" autoplay muted loop playsinline controls preload="metadata" aria-label="Ground3 demo"></video>
+                    <video src="./static/video/ground3_demo.mp4?v=08e1df67" poster="./static/video/ground3_demo_poster.jpg?v=5dcfd3c8" autoplay muted loop playsinline controls preload="metadata" aria-label="Ground3 demo"></video>
+                    <p class="g3-demo-caption">Given a visual or text reference, Ground3 predicts bounding boxes for all matching instances in an optical or SAR target image.</p>
                 </div>
             </div>
-            <p class="g3-demo-caption" data-en="Given a visual or text reference, Ground3 predicts bounding boxes for all matching instances in an optical or SAR target image." data-zh="给定视觉或文本参考，Ground3 在光学或雷达目标图像中定位所有匹配实例并输出边界框。">Given a visual or text reference, Ground3 predicts bounding boxes for all matching instances in an optical or SAR target image.</p>
         </div>
         <section class="g3-section" id="capabilities" aria-labelledby="capabilities-heading">
             <div class="g3-gallery-heading">
-                <h2 id="capabilities-heading" data-en="What you can do with Ground3" data-zh="Ground3 能做什么">What you can do with Ground3</h2>
+                <h2 id="capabilities-heading">What you can do with Ground3</h2>
                 <div class="g3-gallery-controls">
                     <button type="button" id="example-autoplay" aria-controls="example-strip" aria-pressed="true">
-                        <span class="sr-only" data-en="Automatically rotate examples" data-zh="自动轮播示例">Automatically rotate examples</span>
+                        <span class="sr-only">Automatically rotate examples</span>
                         <i class="fa-solid fa-pause" aria-hidden="true"></i>
                         <i class="fa-solid fa-play" aria-hidden="true"></i>
                     </button>
@@ -1827,64 +1859,64 @@
                         aria-controls="example-text" aria-selected="true" tabindex="0">
                     <img src="./static/img/examples/text-result-thumb.webp?v=d60b2f88" alt="" width="300" height="300" loading="lazy" decoding="async">
                     <span class="g3-capability-copy">
-                        <span class="g3-capability-title" data-en="Aircraft" data-zh="飞机">Aircraft</span>
-                        <span class="g3-capability-description" data-en="Text → Optical" data-zh="文本 → 光学">Text → Optical</span>
+                        <span class="g3-capability-title">Aircraft</span>
+                        <span class="g3-capability-description">Text → Optical</span>
                     </span>
                 </button>
                 <button type="button" class="g3-capability" role="tab" id="capability-text-sar"
                         aria-controls="example-text-sar" aria-selected="false" tabindex="-1">
                     <img src="./static/img/examples/text-sar-result-thumb.webp?v=61905b9f" alt="" width="300" height="300" loading="lazy" decoding="async">
                     <span class="g3-capability-copy">
-                        <span class="g3-capability-title" data-en="Bridges" data-zh="桥梁">Bridges</span>
-                        <span class="g3-capability-description" data-en="Text → SAR" data-zh="文本 → 雷达">Text → SAR</span>
+                        <span class="g3-capability-title">Bridges</span>
+                        <span class="g3-capability-description">Text → SAR</span>
                     </span>
                 </button>
                 <button type="button" class="g3-capability" role="tab" id="capability-visual"
                         aria-controls="example-visual" aria-selected="false" tabindex="-1">
                     <img src="./static/img/examples/visual-result-thumb.webp?v=f5d23465" alt="" width="300" height="300" loading="lazy" decoding="async">
                     <span class="g3-capability-copy">
-                        <span class="g3-capability-title" data-en="Basketball courts" data-zh="篮球场">Basketball courts</span>
-                        <span class="g3-capability-description" data-en="Optical → Optical" data-zh="光学 → 光学">Optical → Optical</span>
+                        <span class="g3-capability-title">Basketball courts</span>
+                        <span class="g3-capability-description">Optical → Optical</span>
                     </span>
                 </button>
                 <button type="button" class="g3-capability" role="tab" id="capability-cross"
                         aria-controls="example-cross" aria-selected="false" tabindex="-1">
                     <img src="./static/img/examples/cross-result-thumb.webp?v=37976f80" alt="" width="300" height="300" loading="lazy" decoding="async">
                     <span class="g3-capability-copy">
-                        <span class="g3-capability-title" data-en="Ships" data-zh="船只">Ships</span>
-                        <span class="g3-capability-description" data-en="Optical → SAR" data-zh="光学 → 雷达">Optical → SAR</span>
+                        <span class="g3-capability-title">Ships</span>
+                        <span class="g3-capability-description">Optical → SAR</span>
                     </span>
                 </button>
                 <button type="button" class="g3-capability" role="tab" id="capability-cross-reverse"
                         aria-controls="example-cross-reverse" aria-selected="false" tabindex="-1">
                     <img src="./static/img/examples/cross-reverse-result-thumb.webp?v=5d90f0cf" alt="" width="300" height="300" loading="lazy" decoding="async">
                     <span class="g3-capability-copy">
-                        <span class="g3-capability-title" data-en="Storage tanks" data-zh="储油罐">Storage tanks</span>
-                        <span class="g3-capability-description" data-en="SAR → Optical" data-zh="雷达 → 光学">SAR → Optical</span>
+                        <span class="g3-capability-title">Storage tanks</span>
+                        <span class="g3-capability-description">SAR → Optical</span>
                     </span>
                 </button>
                 <button type="button" class="g3-capability" role="tab" id="capability-visual-sar"
                         aria-controls="example-visual-sar" aria-selected="false" tabindex="-1">
                     <img src="./static/img/examples/visual-sar-result-thumb.webp?v=88e433ea" alt="" width="300" height="300" loading="lazy" decoding="async">
                     <span class="g3-capability-copy">
-                        <span class="g3-capability-title" data-en="Vehicles" data-zh="车辆">Vehicles</span>
-                        <span class="g3-capability-description" data-en="SAR → SAR" data-zh="雷达 → 雷达">SAR → SAR</span>
+                        <span class="g3-capability-title">Vehicles</span>
+                        <span class="g3-capability-description">SAR → SAR</span>
                     </span>
                 </button>
                 <button type="button" class="g3-capability" role="tab" id="capability-multi"
                         aria-controls="example-multi" aria-selected="false" tabindex="-1">
                     <img src="./static/img/examples/multi-result-thumb.webp?v=d35a1a77" alt="" width="300" height="300" loading="lazy" decoding="async">
                     <span class="g3-capability-copy">
-                        <span class="g3-capability-title" data-en="Bridges and tanks" data-zh="桥梁和储油罐">Bridges and tanks</span>
-                        <span class="g3-capability-description" data-en="Text → SAR · Multiple classes" data-zh="文本 → 雷达 · 多类别">Text → SAR · Multiple classes</span>
+                        <span class="g3-capability-title">Bridges and tanks</span>
+                        <span class="g3-capability-description">Text → SAR · Multiple classes</span>
                     </span>
                 </button>
                 <button type="button" class="g3-capability" role="tab" id="capability-multi-opt"
                         aria-controls="example-multi-opt" aria-selected="false" tabindex="-1">
                     <img src="./static/img/examples/multi-opt-result-thumb.webp?v=ca7cacac" alt="" width="300" height="300" loading="lazy" decoding="async">
                     <span class="g3-capability-copy">
-                        <span class="g3-capability-title" data-en="Aircraft and tanks" data-zh="飞机和储油罐">Aircraft and tanks</span>
-                        <span class="g3-capability-description" data-en="Text → Optical · Multiple classes" data-zh="文本 → 光学 · 多类别">Text → Optical · Multiple classes</span>
+                        <span class="g3-capability-title">Aircraft and tanks</span>
+                        <span class="g3-capability-description">Text → Optical · Multiple classes</span>
                     </span>
                 </button>
                 </div>
@@ -1893,231 +1925,343 @@
                      aria-labelledby="capability-text" tabindex="0">
                     <div class="g3-example-grid">
                         <figure>
-                            <figcaption data-en="Text prompt" data-zh="文本提示">Text prompt</figcaption>
-                            <div class="g3-example-prompt"><code><span aria-hidden="true"></span>airplane</code></div>
+                            <figcaption>Text reference</figcaption>
+                            <div class="g3-example-prompt"><span class="g3-text-ref-word"><span class="g3-tvar">T<sub>text</sub></span>{<span class="g3-brace-in"><span style="color: #ff8800">airplane</span></span>}</span></div>
                         </figure>
                         <figure>
-                            <figcaption data-en="Prediction on optical imagery" data-zh="光学图像上的预测">Prediction on optical imagery</figcaption>
+                            <figcaption>Prediction on optical imagery</figcaption>
                             <img src="./static/img/examples/text-result.webp?v=b91ab06b" alt="Predicted boxes around aircraft on an apron." width="720" height="720" decoding="async">
                         </figure>
+                    </div>
+                    <div class="g3-exchange">
+                        <div class="g3-turn">
+                            <span class="g3-avatar g3-avatar-user" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="currentColor"/></svg></span>
+                            <span class="g3-turn-label">Input</span>
+                            <span class="g3-img-token">target image</span><span class="g3-text-token"><span><span class="g3-tvar">T<sub>text</sub></span>{<span class="g3-brace-in"><span style="color: #ff8800">airplane</span></span>}</span></span>
+                        </div>
+                        <span class="g3-turn-arrow" aria-hidden="true">&rarr;</span>
+                        <div class="g3-turn">
+                            <img class="g3-avatar g3-avatar-model" src="./static/img/owl.svg?v=4603bea7" alt="" aria-hidden="true">
+                            <span class="g3-turn-label">Ground3 output</span>
+                            <code class="g3-loc"><span class="g3-out-label" style="color: #ff8800">airplane</span>&lt;loc_x1&gt;&lt;loc_y1&gt;&lt;loc_x2&gt;&lt;loc_y2&gt;&hellip;</code>
+                            <span class="g3-turn-note">autoregressive, 4 tokens per box</span>
+                        </div>
                     </div>
                 </div>
                 <div class="g3-example" role="tabpanel" id="example-text-sar"
                      aria-labelledby="capability-text-sar" tabindex="0" hidden>
                     <div class="g3-example-grid">
                         <figure>
-                            <figcaption data-en="Text prompt" data-zh="文本提示">Text prompt</figcaption>
-                            <div class="g3-example-prompt"><code><span aria-hidden="true"></span>bridge</code></div>
+                            <figcaption>Text reference</figcaption>
+                            <div class="g3-example-prompt"><span class="g3-text-ref-word"><span class="g3-tvar">T<sub>text</sub></span>{<span class="g3-brace-in"><span style="color: #ff8800">bridge</span></span>}</span></div>
                         </figure>
                         <figure>
-                            <figcaption data-en="Prediction on SAR imagery" data-zh="雷达图像上的预测">Prediction on SAR imagery</figcaption>
+                            <figcaption>Prediction on SAR imagery</figcaption>
                             <img src="./static/img/examples/text-sar-result.webp?v=1d639dc8" alt="Predicted boxes around bridges in a SAR image." width="720" height="720" decoding="async">
                         </figure>
+                    </div>
+                    <div class="g3-exchange">
+                        <div class="g3-turn">
+                            <span class="g3-avatar g3-avatar-user" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="currentColor"/></svg></span>
+                            <span class="g3-turn-label">Input</span>
+                            <span class="g3-img-token">target image</span><span class="g3-text-token"><span><span class="g3-tvar">T<sub>text</sub></span>{<span class="g3-brace-in"><span style="color: #ff8800">bridge</span></span>}</span></span>
+                        </div>
+                        <span class="g3-turn-arrow" aria-hidden="true">&rarr;</span>
+                        <div class="g3-turn">
+                            <img class="g3-avatar g3-avatar-model" src="./static/img/owl.svg?v=4603bea7" alt="" aria-hidden="true">
+                            <span class="g3-turn-label">Ground3 output</span>
+                            <code class="g3-loc"><span class="g3-out-label" style="color: #ff8800">bridge</span>&lt;loc_x1&gt;&lt;loc_y1&gt;&lt;loc_x2&gt;&lt;loc_y2&gt;&hellip;</code>
+                            <span class="g3-turn-note">autoregressive, 4 tokens per box</span>
+                        </div>
                     </div>
                 </div>
                 <div class="g3-example" role="tabpanel" id="example-visual"
                      aria-labelledby="capability-visual" tabindex="0" hidden>
                     <div class="g3-example-grid">
                         <figure>
-                            <figcaption data-en="Optical reference · Point prompt" data-zh="光学参考图 · 点提示">Optical reference · Point prompt</figcaption>
+                            <figcaption>Optical reference · Point prompt</figcaption>
                             <img src="./static/img/examples/visual-reference.webp?v=5da2dcb3" alt="Optical reference for basketball courts with a point prompt." width="720" height="720" decoding="async">
                         </figure>
                         <figure>
-                            <figcaption data-en="Prediction on optical imagery" data-zh="光学图像上的预测">Prediction on optical imagery</figcaption>
+                            <figcaption>Prediction on optical imagery</figcaption>
                             <img src="./static/img/examples/visual-result.webp?v=0fae476d" alt="Predicted boxes around basketball courts." width="720" height="720" decoding="async">
                         </figure>
+                    </div>
+                    <div class="g3-exchange">
+                        <div class="g3-turn">
+                            <span class="g3-avatar g3-avatar-user" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="currentColor"/></svg></span>
+                            <span class="g3-turn-label">Input</span>
+                            <span class="g3-img-token">target image</span><span class="g3-img-token">reference image</span><span class="g3-text-token"><span class="g3-tvar">T<sub>visual</sub></span></span>
+                        </div>
+                        <span class="g3-turn-arrow" aria-hidden="true">&rarr;</span>
+                        <div class="g3-turn">
+                            <img class="g3-avatar g3-avatar-model" src="./static/img/owl.svg?v=4603bea7" alt="" aria-hidden="true">
+                            <span class="g3-turn-label">Ground3 output</span>
+                            <code class="g3-loc">&lt;loc_x1&gt;&lt;loc_y1&gt;&lt;loc_x2&gt;&lt;loc_y2&gt;&hellip;</code>
+                            <span class="g3-turn-note">autoregressive, 4 tokens per box</span>
+                        </div>
                     </div>
                 </div>
                 <div class="g3-example" role="tabpanel" id="example-cross"
                      aria-labelledby="capability-cross" tabindex="0" hidden>
                     <div class="g3-example-grid">
                         <figure>
-                            <figcaption data-en="Optical reference · Mask prompt" data-zh="光学参考图 · 掩码提示">Optical reference · Mask prompt</figcaption>
+                            <figcaption>Optical reference · Mask prompt</figcaption>
                             <img src="./static/img/examples/cross-reference.webp?v=cfddcd79" alt="Optical reference for ships with a mask prompt." width="720" height="720" decoding="async">
                         </figure>
                         <figure>
-                            <figcaption data-en="Prediction on SAR imagery" data-zh="雷达图像上的预测">Prediction on SAR imagery</figcaption>
+                            <figcaption>Prediction on SAR imagery</figcaption>
                             <img src="./static/img/examples/cross-result.webp?v=7320904a" alt="Predicted boxes around ships in a SAR image." width="720" height="720" decoding="async">
                         </figure>
+                    </div>
+                    <div class="g3-exchange">
+                        <div class="g3-turn">
+                            <span class="g3-avatar g3-avatar-user" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="currentColor"/></svg></span>
+                            <span class="g3-turn-label">Input</span>
+                            <span class="g3-img-token">target image</span><span class="g3-img-token">reference image</span><span class="g3-text-token"><span class="g3-tvar">T<sub>visual</sub></span></span>
+                        </div>
+                        <span class="g3-turn-arrow" aria-hidden="true">&rarr;</span>
+                        <div class="g3-turn">
+                            <img class="g3-avatar g3-avatar-model" src="./static/img/owl.svg?v=4603bea7" alt="" aria-hidden="true">
+                            <span class="g3-turn-label">Ground3 output</span>
+                            <code class="g3-loc">&lt;loc_x1&gt;&lt;loc_y1&gt;&lt;loc_x2&gt;&lt;loc_y2&gt;&hellip;</code>
+                            <span class="g3-turn-note">autoregressive, 4 tokens per box</span>
+                        </div>
                     </div>
                 </div>
                 <div class="g3-example" role="tabpanel" id="example-cross-reverse"
                      aria-labelledby="capability-cross-reverse" tabindex="0" hidden>
                     <div class="g3-example-grid">
                         <figure>
-                            <figcaption data-en="SAR reference · Point prompt" data-zh="雷达参考图 · 点提示">SAR reference · Point prompt</figcaption>
+                            <figcaption>SAR reference · Point prompt</figcaption>
                             <img src="./static/img/examples/cross-reverse-reference.webp?v=6417084a" alt="SAR reference for storage tanks with a point prompt." width="720" height="720" decoding="async">
                         </figure>
                         <figure>
-                            <figcaption data-en="Prediction on optical imagery" data-zh="光学图像上的预测">Prediction on optical imagery</figcaption>
+                            <figcaption>Prediction on optical imagery</figcaption>
                             <img src="./static/img/examples/cross-reverse-result.webp?v=363ecfa7" alt="Predicted boxes around storage tanks in an optical image." width="720" height="720" decoding="async">
                         </figure>
+                    </div>
+                    <div class="g3-exchange">
+                        <div class="g3-turn">
+                            <span class="g3-avatar g3-avatar-user" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="currentColor"/></svg></span>
+                            <span class="g3-turn-label">Input</span>
+                            <span class="g3-img-token">target image</span><span class="g3-img-token">reference image</span><span class="g3-text-token"><span class="g3-tvar">T<sub>visual</sub></span></span>
+                        </div>
+                        <span class="g3-turn-arrow" aria-hidden="true">&rarr;</span>
+                        <div class="g3-turn">
+                            <img class="g3-avatar g3-avatar-model" src="./static/img/owl.svg?v=4603bea7" alt="" aria-hidden="true">
+                            <span class="g3-turn-label">Ground3 output</span>
+                            <code class="g3-loc">&lt;loc_x1&gt;&lt;loc_y1&gt;&lt;loc_x2&gt;&lt;loc_y2&gt;&hellip;</code>
+                            <span class="g3-turn-note">autoregressive, 4 tokens per box</span>
+                        </div>
                     </div>
                 </div>
                 <div class="g3-example" role="tabpanel" id="example-visual-sar"
                      aria-labelledby="capability-visual-sar" tabindex="0" hidden>
                     <div class="g3-example-grid">
                         <figure>
-                            <figcaption data-en="SAR reference · Box prompt" data-zh="雷达参考图 · 框提示">SAR reference · Box prompt</figcaption>
+                            <figcaption>SAR reference · Box prompt</figcaption>
                             <img src="./static/img/examples/visual-sar-reference.webp?v=a40abe58" alt="SAR reference for vehicles with a box prompt." width="720" height="720" decoding="async">
                         </figure>
                         <figure>
-                            <figcaption data-en="Prediction on SAR imagery" data-zh="雷达图像上的预测">Prediction on SAR imagery</figcaption>
+                            <figcaption>Prediction on SAR imagery</figcaption>
                             <img src="./static/img/examples/visual-sar-result.webp?v=f10cceaa" alt="Predicted boxes around vehicles in a SAR image." width="720" height="720" decoding="async">
                         </figure>
+                    </div>
+                    <div class="g3-exchange">
+                        <div class="g3-turn">
+                            <span class="g3-avatar g3-avatar-user" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="currentColor"/></svg></span>
+                            <span class="g3-turn-label">Input</span>
+                            <span class="g3-img-token">target image</span><span class="g3-img-token">reference image</span><span class="g3-text-token"><span class="g3-tvar">T<sub>visual</sub></span></span>
+                        </div>
+                        <span class="g3-turn-arrow" aria-hidden="true">&rarr;</span>
+                        <div class="g3-turn">
+                            <img class="g3-avatar g3-avatar-model" src="./static/img/owl.svg?v=4603bea7" alt="" aria-hidden="true">
+                            <span class="g3-turn-label">Ground3 output</span>
+                            <code class="g3-loc">&lt;loc_x1&gt;&lt;loc_y1&gt;&lt;loc_x2&gt;&lt;loc_y2&gt;&hellip;</code>
+                            <span class="g3-turn-note">autoregressive, 4 tokens per box</span>
+                        </div>
                     </div>
                 </div>
                 <div class="g3-example" role="tabpanel" id="example-multi"
                      aria-labelledby="capability-multi" tabindex="0" hidden>
                     <div class="g3-example-grid">
                         <figure>
-                            <figcaption data-en="Text prompt" data-zh="文本提示">Text prompt</figcaption>
-                            <div class="g3-example-prompt"><code><span aria-hidden="true"></span>bridge</code><code><span aria-hidden="true"></span>storage tank</code></div>
+                            <figcaption>Text reference</figcaption>
+                            <div class="g3-example-prompt"><span class="g3-text-ref-word"><span class="g3-tvar">T<sub>text</sub></span>{<span class="g3-brace-in"><span style="color: #ff8800">bridge</span>, <span style="color: #0099ff">storage tank</span></span>}</span></div>
                         </figure>
                         <figure>
-                            <figcaption data-en="Prediction on SAR imagery" data-zh="雷达图像上的预测">Prediction on SAR imagery</figcaption>
+                            <figcaption>Prediction on SAR imagery</figcaption>
                             <img src="./static/img/examples/multi-result.webp?v=1cd6c593" alt="A bridge in orange and storage tanks in blue." width="720" height="720" decoding="async">
                         </figure>
+                    </div>
+                    <div class="g3-exchange">
+                        <div class="g3-turn">
+                            <span class="g3-avatar g3-avatar-user" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="currentColor"/></svg></span>
+                            <span class="g3-turn-label">Input</span>
+                            <span class="g3-img-token">target image</span><span class="g3-text-token"><span><span class="g3-tvar">T<sub>text</sub></span>{<span class="g3-brace-in"><span style="color: #ff8800">bridge</span>, <span style="color: #0099ff">storage tank</span></span>}</span></span>
+                        </div>
+                        <span class="g3-turn-arrow" aria-hidden="true">&rarr;</span>
+                        <div class="g3-turn">
+                            <img class="g3-avatar g3-avatar-model" src="./static/img/owl.svg?v=4603bea7" alt="" aria-hidden="true">
+                            <span class="g3-turn-label">Ground3 output</span>
+                            <code class="g3-loc"><span class="g3-out-label" style="color: #ff8800">bridge</span>&lt;loc_x1&gt;&lt;loc_y1&gt;&lt;loc_x2&gt;&lt;loc_y2&gt;&hellip;</code>
+                            <span class="g3-turn-note">autoregressive, 4 tokens per box</span>
+                        </div>
                     </div>
                 </div>
                 <div class="g3-example" role="tabpanel" id="example-multi-opt"
                      aria-labelledby="capability-multi-opt" tabindex="0" hidden>
                     <div class="g3-example-grid">
                         <figure>
-                            <figcaption data-en="Text prompt" data-zh="文本提示">Text prompt</figcaption>
-                            <div class="g3-example-prompt"><code><span aria-hidden="true"></span>airplane</code><code><span aria-hidden="true"></span>storage tank</code></div>
+                            <figcaption>Text reference</figcaption>
+                            <div class="g3-example-prompt"><span class="g3-text-ref-word"><span class="g3-tvar">T<sub>text</sub></span>{<span class="g3-brace-in"><span style="color: #ff8800">airplane</span>, <span style="color: #0099ff">storage tank</span></span>}</span></div>
                         </figure>
                         <figure>
-                            <figcaption data-en="Prediction on optical imagery" data-zh="光学图像上的预测">Prediction on optical imagery</figcaption>
+                            <figcaption>Prediction on optical imagery</figcaption>
                             <img src="./static/img/examples/multi-opt-result.webp?v=4b5d86db" alt="Airplanes in orange and storage tanks in blue." width="720" height="720" decoding="async">
                         </figure>
+                    </div>
+                    <div class="g3-exchange">
+                        <div class="g3-turn">
+                            <span class="g3-avatar g3-avatar-user" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="currentColor"/></svg></span>
+                            <span class="g3-turn-label">Input</span>
+                            <span class="g3-img-token">target image</span><span class="g3-text-token"><span><span class="g3-tvar">T<sub>text</sub></span>{<span class="g3-brace-in"><span style="color: #ff8800">airplane</span>, <span style="color: #0099ff">storage tank</span></span>}</span></span>
+                        </div>
+                        <span class="g3-turn-arrow" aria-hidden="true">&rarr;</span>
+                        <div class="g3-turn">
+                            <img class="g3-avatar g3-avatar-model" src="./static/img/owl.svg?v=4603bea7" alt="" aria-hidden="true">
+                            <span class="g3-turn-label">Ground3 output</span>
+                            <code class="g3-loc"><span class="g3-out-label" style="color: #ff8800">airplane</span>&lt;loc_x1&gt;&lt;loc_y1&gt;&lt;loc_x2&gt;&lt;loc_y2&gt;&hellip;</code>
+                            <span class="g3-turn-note">autoregressive, 4 tokens per box</span>
+                        </div>
                     </div>
                 </div>
                 </div>
             </div>
         </section>
         <section class="g3-section" id="experiments" aria-labelledby="results-heading">
-            <h2 id="results-heading" data-en="What Ground3 improves" data-zh="Ground3 的主要创新">What Ground3 improves</h2>
+            <h2 id="results-heading">What Ground3 improves</h2>
             <div class="g3-advances">
                 <article class="g3-advance">
-                    <h3 data-en="More accurate grounding" data-zh="更准确的目标定位">More accurate grounding</h3>
-                    <p data-en="After grounding warmup, modality experts help align optical and SAR features. Modality-aware GRPO then refines box predictions with rewards tailored to each image type." data-zh="定位预热后，Ground3 通过模态专家对齐光学与雷达特征，再用模态感知 GRPO 针对两种图像分别优化预测框。">After grounding warmup, modality experts help align optical and SAR features. Modality-aware GRPO then refines box predictions with rewards tailored to each image type.</p>
+                    <h3>More accurate grounding</h3>
+                    <p>After grounding warmup, modality experts help align optical and SAR features. Modality-aware GRPO then refines box predictions with rewards tailored to each image type.</p>
                     <ul class="g3-advance-stats">
-                        <li><strong>+9.3</strong><span data-en="F1 points with visual references" data-zh="视觉参考 F1 提升（百分点）">F1 points with visual references</span></li>
-                        <li><strong>+9.5</strong><span data-en="F1 points with text references" data-zh="文本参考 F1 提升（百分点）">F1 points with text references</span></li>
+                        <li><strong>+9.3</strong><span>F1 points with visual references</span></li>
+                        <li><strong>+9.5</strong><span>F1 points with text references</span></li>
                     </ul>
                 </article>
                 <article class="g3-advance">
-                    <h3 data-en="Reference token compression" data-zh="参考 token 压缩">Reference token compression</h3>
-                    <p data-en="Keep 1/16 of the reference image’s spatial tokens at inference without additional training. Visual-reference F1 remains 76.9% at the reported precision." data-zh="推理时只保留参考图的 1/16 空间 token，无需额外训练。按报告精度，视觉参考 F1 仍为 76.9%。">Keep 1/16 of the reference image’s spatial tokens at inference without additional training. Visual-reference F1 remains 76.9% at the reported precision.</p>
+                    <h3>Reference token compression</h3>
+                    <p>Keep 1/16 of the reference image’s spatial tokens at inference without additional training. Visual-reference F1 remains 76.9% at the reported precision.</p>
                     <ul class="g3-advance-stats g3-advance-stats--single">
-                        <li><strong>48.4%</strong><span data-en="less language model computation" data-zh="语言模型计算量减少">less language model computation</span></li>
+                        <li><strong>48.4%</strong><span>less language model computation</span></li>
                     </ul>
                 </article>
             </div>
         </section>
         <section class="g3-section g3-technical" id="data" aria-labelledby="data-heading">
-            <h2 id="data-heading" data-en="Data" data-zh="数据">Data</h2>
+            <h2 id="data-heading">Data</h2>
             <div class="g3-detail-grid">
                 <article class="g3-detail-card g3-data-card">
                     <h3>Ground3-160K</h3>
                     <ul class="g3-advance-stats">
-                        <li><strong>160K</strong><span data-en="Reference–target training pairs" data-zh="参考与目标训练样本">Reference–target training pairs</span></li>
-                        <li><strong>1.62M</strong><span data-en="Annotated target boxes" data-zh="目标标注框">Annotated target boxes</span></li>
+                        <li><strong>160K</strong><span>Reference–target training pairs</span></li>
+                        <li><strong>1.62M</strong><span>Annotated target boxes</span></li>
                     </ul>
-                    <p data-en="Covers 27 object categories from six public remote-sensing datasets." data-zh="覆盖六个公开遥感数据集中的 27 个目标类别。">Covers 27 object categories from six public remote-sensing datasets.</p>
+                    <p>Covers 27 object categories from six public remote-sensing datasets.</p>
                 </article>
                 <article class="g3-detail-card g3-data-card">
                     <h3>Ground3-Bench</h3>
                     <ul class="g3-advance-stats g3-bench-stats">
-                        <li><strong>6,000</strong><span class="g3-bench-sample-label" data-en="Manually verified evaluation samples" data-zh="人工核验的评测样本">Manually verified evaluation samples</span></li>
-                        <li><strong>6</strong><span data-en="Reference–target settings" data-zh="参考与目标组合">Reference–target settings</span></li>
+                        <li><strong>6,000</strong><span class="g3-bench-sample-label">Manually verified evaluation samples</span></li>
+                        <li><strong>6</strong><span>Reference–target settings</span></li>
                     </ul>
-                    <p data-en="About 10,000 image inputs from DIOR, DOTA, and SARDet-100K." data-zh="约 1 万次图像输入，图像来自 DIOR、DOTA 和 SARDet-100K。">About 10,000 image inputs from DIOR, DOTA, and SARDet-100K.</p>
+                    <p>About 10,000 image inputs from DIOR, DOTA, and SARDet-100K.</p>
                 </article>
             </div>
         </section>
         <section class="g3-section g3-technical" id="method" aria-labelledby="method-heading">
-            <h2 id="method-heading" data-en="Method" data-zh="方法">Method</h2>
+            <h2 id="method-heading">Method</h2>
             <figure class="g3-detail-card">
                 <a href="figs/framework.png?v=7cc73849"><img src="figs/framework.png?v=7cc73849" alt="Ground3 training pipeline and reference token compression" loading="lazy" decoding="async"></a>
-                <figcaption data-en="Ground3 combines three training stages with training-free reference token compression at inference." data-zh="Ground3 采用三阶段训练，并在推理时使用免训练的参考 token 压缩。">Ground3 combines three training stages with training-free reference token compression at inference.</figcaption>
+                <figcaption>Ground3 combines three training stages with training-free reference token compression at inference.</figcaption>
             </figure>
             <div class="g3-detail-grid">
                 <article class="g3-detail-card">
-                    <h3 data-en="Reference-guided grounding warmup" data-zh="参考引导定位预热">Reference-guided grounding warmup</h3>
-                    <p data-en="We fine-tune Florence-2-large on Ground3-160K with visual, text, and joint visual–text references." data-zh="在 Ground3-160K 上微调 Florence-2-large，训练时混合使用视觉、文本和视觉文本联合参考。">We fine-tune Florence-2-large on Ground3-160K with visual, text, and joint visual–text references.</p>
+                    <h3>Reference-guided grounding warmup</h3>
+                    <p>We fine-tune Florence-2-large on Ground3-160K with visual, text, and joint visual–text references.</p>
                 </article>
                 <article class="g3-detail-card">
-                    <h3 data-en="Contrastive alignment via modality experts" data-zh="基于模态专家的对比对齐">Contrastive alignment via modality experts</h3>
-                    <p data-en="We align optical and SAR representations at multiple levels using paired images. Separate feed-forward experts for each modality reduce interference between alignment and grounding." data-zh="用配对图像在多个层级对齐光学和雷达特征，并为两种模态设置独立的前馈专家，减轻对齐与定位之间的干扰。">We align optical and SAR representations at multiple levels using paired images. Separate feed-forward experts for each modality reduce interference between alignment and grounding.</p>
+                    <h3>Contrastive alignment via modality experts</h3>
+                    <p>We align optical and SAR representations at multiple levels using paired images. Separate feed-forward experts for each modality reduce interference between alignment and grounding.</p>
                 </article>
                 <article class="g3-detail-card">
-                    <h3 data-en="Modality-aware GRPO" data-zh="模态感知 GRPO">Modality-aware GRPO</h3>
-                    <p data-en="We optimize localization with a box-level soft-F1 reward. Optical targets use IoU, while SAR targets use DIoU to retain a distance signal when boxes do not overlap." data-zh="使用框级 soft-F1 奖励优化定位。光学目标使用 IoU，雷达目标使用 DIoU，让预测框和标注框没有重叠时仍能利用中心距离。">We optimize localization with a box-level soft-F1 reward. Optical targets use IoU, while SAR targets use DIoU to retain a distance signal when boxes do not overlap.</p>
+                    <h3>Modality-aware GRPO</h3>
+                    <p>We optimize localization with a box-level soft-F1 reward. Optical targets use IoU, while SAR targets use DIoU to retain a distance signal when boxes do not overlap.</p>
                 </article>
                 <article class="g3-detail-card">
-                    <h3 data-en="Reference token compression" data-zh="参考 token 压缩">Reference token compression</h3>
-                    <p data-en="At inference, we retain the visual-reference spatial tokens with the lowest cosine similarity to the target image’s global token and preserve all target tokens." data-zh="推理时保留与目标图全局 token 的余弦相似度最低的视觉参考空间 token，并保留所有目标图 token。">At inference, we retain the visual-reference spatial tokens with the lowest cosine similarity to the target image’s global token and preserve all target tokens.</p>
+                    <h3>Reference token compression</h3>
+                    <p>At inference, we retain the visual-reference spatial tokens with the lowest cosine similarity to the target image’s global token and preserve all target tokens.</p>
                 </article>
             </div>
         </section>
         <section class="g3-section g3-technical" id="results" aria-labelledby="benchmark-heading">
             <article class="g3-detail-card">
-                <h2 id="benchmark-heading" data-en="Main results on Ground3-Bench" data-zh="Ground3-Bench 主实验结果">Main results on Ground3-Bench</h2>
+                <h2 id="benchmark-heading">Main results on Ground3-Bench</h2>
                 <div class="g3-table-scroll" role="region" aria-labelledby="benchmark-heading" tabindex="0">
                     <table class="g3-benchmark" aria-describedby="benchmark-note">
                         <colgroup span="2"></colgroup><colgroup span="7"></colgroup><colgroup span="3"></colgroup>
                         <thead>
                             <tr>
-                                <th scope="col" rowspan="3" data-en="Model" data-zh="模型">Model</th>
-                                <th scope="col" rowspan="3" data-en="Params" data-zh="参数量">Params</th>
-                                <th scope="colgroup" colspan="7" data-en="Visual reference" data-zh="视觉参考">Visual reference</th>
-                                <th scope="colgroup" colspan="3" data-en="Text reference" data-zh="文本参考">Text reference</th>
+                                <th scope="col" rowspan="3">Model</th>
+                                <th scope="col" rowspan="3">Params</th>
+                                <th scope="colgroup" colspan="7">Visual reference</th>
+                                <th scope="colgroup" colspan="3">Text reference</th>
                             </tr>
                             <tr>
-                                <th colspan="3" data-en="OPT → OPT" data-zh="光学 → 光学">OPT → OPT</th>
-                                <th scope="col" data-en="OPT → SAR" data-zh="光学 → 雷达">OPT → SAR</th><th scope="col" data-en="SAR → OPT" data-zh="雷达 → 光学">SAR → OPT</th><th scope="col" data-en="SAR → SAR" data-zh="雷达 → 雷达">SAR → SAR</th>
-                                <th scope="col" rowspan="2" data-en="Overall" data-zh="总体">Overall</th>
-                                <th scope="col" data-en="TEXT → OPT" data-zh="文本 → 光学">TEXT → OPT</th><th scope="col" data-en="TEXT → SAR" data-zh="文本 → 雷达">TEXT → SAR</th>
-                                <th scope="col" rowspan="2" data-en="Overall" data-zh="总体">Overall</th>
+                                <th colspan="3">OPT → OPT</th>
+                                <th scope="col">OPT → SAR</th><th scope="col">SAR → OPT</th><th scope="col">SAR → SAR</th>
+                                <th scope="col" rowspan="2">Overall</th>
+                                <th scope="col">TEXT → OPT</th><th scope="col">TEXT → SAR</th>
+                                <th scope="col" rowspan="2">Overall</th>
                             </tr>
                             <tr>
-                                <th data-en="Within-dataset" data-zh="数据集内">Within-dataset</th><th data-en="Cross-dataset" data-zh="跨数据集">Cross-dataset</th><th data-en="Overall" data-zh="总体">Overall</th>
-                                <th data-en="Cross-modal" data-zh="跨模态">Cross-modal</th><th data-en="Cross-modal" data-zh="跨模态">Cross-modal</th><th data-en="Mixed" data-zh="混合">Mixed</th>
-                                <th data-en="Cross-modal" data-zh="跨模态">Cross-modal</th><th data-en="Cross-modal" data-zh="跨模态">Cross-modal</th>
+                                <th>Within-dataset</th><th>Cross-dataset</th><th>Overall</th>
+                                <th>Cross-modal</th><th>Cross-modal</th><th>Mixed</th>
+                                <th>Cross-modal</th><th>Cross-modal</th>
                             </tr>
                         </thead>
-<tbody><tr class="g3-result-group"><th scope="rowgroup" colspan="12" data-en="Zero-shot models (IoU = 0.25)" data-zh="零样本模型（IoU = 0.25）">Zero-shot models (IoU = 0.25)</th></tr><tr><th scope="row">Qwen3-VL-32B</th><td>32B</td><td>18.2</td><td>10.9</td><td>17.3</td><td>0.1</td><td>1.9</td><td>0.1</td><td>16.7</td><td>12.3</td><td>0.0</td><td>9.1</td></tr><tr><th scope="row">InternVL3-78B</th><td>78B</td><td>5.0</td><td>3.4</td><td>4.4</td><td>0.3</td><td>3.1</td><td>0.4</td><td>4.4</td><td>7.1</td><td>1.1</td><td>5.5</td></tr></tbody>
-<tbody><tr class="g3-result-group"><th scope="rowgroup" colspan="12" data-en="Trained Models (IoU=0.5)" data-zh="经过训练的模型（IoU=0.5）">Trained Models (IoU=0.5)</th></tr><tr><th scope="row">GeoChat</th><td>7B</td><td>12.6</td><td>7.4</td><td>12.0</td><td>7.0</td><td>4.4</td><td>14.6</td><td>12.6</td><td>6.8</td><td>21.5</td><td>11.3</td></tr><tr><th scope="row">VHM</th><td>7B</td><td>32.9</td><td>11.2</td><td>30.2</td><td>29.2</td><td>2.6</td><td>35.5</td><td>30.4</td><td>5.4</td><td>27.5</td><td>8.6</td></tr><tr><th scope="row">EarthDial</th><td>4B</td><td>32.4</td><td>19.2</td><td>32.0</td><td>22.0</td><td>7.7</td><td>24.3</td><td>32.5</td><td>7.9</td><td>26.5</td><td>11.1</td></tr><tr><th scope="row">Qwen2.5-VL-3B</th><td>3B</td><td>53.4</td><td>41.7</td><td>51.4</td><td>24.5</td><td>37.4</td><td>55.3</td><td>52.2</td><td>43.1</td><td>57.6</td><td>44.5</td></tr><tr><th scope="row">Qwen3-VL-2B</th><td>2B</td><td>32.4</td><td>31.0</td><td>33.9</td><td>36.6</td><td>16.4</td><td>30.9</td><td>34.3</td><td>24.9</td><td>39.1</td><td>25.8</td></tr><tr><th scope="row">InternVL3.5-2B</th><td>2B</td><td>55.7</td><td>48.7</td><td>55.9</td><td>73.1</td><td>35.8</td><td>63.5</td><td>57.6</td><td>33.1</td><td>64.3</td><td>38.7</td></tr><tr><th scope="row">Florence-2-large</th><td>0.78B</td><td>69.3</td><td>50.3</td><td>66.4</td><td>82.1</td><td>56.7</td><td>77.8</td><td>67.6</td><td>65.3</td><td>78.1</td><td>66.1</td></tr><tr class="g3-our-results"><th scope="row">Ground3</th><td>0.85B</td><td>76.8</td><td>56.6</td><td>75.7</td><td>82.3</td><td>75.2</td><td>82.6</td><td>76.9</td><td>74.6</td><td>82.5</td><td>75.6</td></tr></tbody>
+<tbody><tr class="g3-result-group"><th scope="rowgroup" colspan="12">Zero-shot models (IoU = 0.25)</th></tr><tr><th scope="row">Qwen3-VL-32B</th><td>32B</td><td>18.2</td><td>10.9</td><td>17.3</td><td>0.1</td><td>1.9</td><td>0.1</td><td>16.7</td><td>12.3</td><td>0.0</td><td>9.1</td></tr><tr><th scope="row">InternVL3-78B</th><td>78B</td><td>5.0</td><td>3.4</td><td>4.4</td><td>0.3</td><td>3.1</td><td>0.4</td><td>4.4</td><td>7.1</td><td>1.1</td><td>5.5</td></tr></tbody>
+<tbody><tr class="g3-result-group"><th scope="rowgroup" colspan="12">Trained Models (IoU=0.5)</th></tr><tr><th scope="row">GeoChat</th><td>7B</td><td>12.6</td><td>7.4</td><td>12.0</td><td>7.0</td><td>4.4</td><td>14.6</td><td>12.6</td><td>6.8</td><td>21.5</td><td>11.3</td></tr><tr><th scope="row">VHM</th><td>7B</td><td>32.9</td><td>11.2</td><td>30.2</td><td>29.2</td><td>2.6</td><td>35.5</td><td>30.4</td><td>5.4</td><td>27.5</td><td>8.6</td></tr><tr><th scope="row">EarthDial</th><td>4B</td><td>32.4</td><td>19.2</td><td>32.0</td><td>22.0</td><td>7.7</td><td>24.3</td><td>32.5</td><td>7.9</td><td>26.5</td><td>11.1</td></tr><tr><th scope="row">Qwen2.5-VL-3B</th><td>3B</td><td>53.4</td><td>41.7</td><td>51.4</td><td>24.5</td><td>37.4</td><td>55.3</td><td>52.2</td><td>43.1</td><td>57.6</td><td>44.5</td></tr><tr><th scope="row">Qwen3-VL-2B</th><td>2B</td><td>32.4</td><td>31.0</td><td>33.9</td><td>36.6</td><td>16.4</td><td>30.9</td><td>34.3</td><td>24.9</td><td>39.1</td><td>25.8</td></tr><tr><th scope="row">InternVL3.5-2B</th><td>2B</td><td>55.7</td><td>48.7</td><td>55.9</td><td>73.1</td><td>35.8</td><td>63.5</td><td>57.6</td><td>33.1</td><td>64.3</td><td>38.7</td></tr><tr><th scope="row">Florence-2-large</th><td>0.78B</td><td>69.3</td><td>50.3</td><td>66.4</td><td>82.1</td><td>56.7</td><td>77.8</td><td>67.6</td><td>65.3</td><td>78.1</td><td>66.1</td></tr><tr class="g3-our-results"><th scope="row">Ground3</th><td>0.85B</td><td>76.8</td><td>56.6</td><td>75.7</td><td>82.3</td><td>75.2</td><td>82.6</td><td>76.9</td><td>74.6</td><td>82.5</td><td>75.6</td></tr></tbody>
                     </table>
                 </div>
-                <p id="benchmark-note" class="g3-result-note" data-en="Scores are F1 percentages. Within-dataset and cross-dataset refer to the source of the optical images." data-zh="表中数值为 F1（%）。数据集内和跨数据集指光学参考图与目标图的来源。">Scores are F1 percentages. Within-dataset and cross-dataset refer to the source of the optical images.</p>
+                <p id="benchmark-note" class="g3-result-note">Scores are F1 percentages. Within-dataset and cross-dataset refer to the source of the optical images.</p>
             </article>
             <article class="g3-detail-card g3-compression-card">
                 <div>
-                    <h3 id="compression-results" data-en="Reference token compression results" data-zh="参考 token 压缩结果">Reference token compression results</h3>
+                    <h3 id="compression-results">Reference token compression results</h3>
                     <ul class="g3-advance-stats">
-                        <li><strong>76.9%</strong><span data-en="Visual-reference F1" data-zh="视觉参考 F1">Visual-reference F1</span></li>
-                        <li><strong>−48.4%</strong><span data-en="Language model compute" data-zh="语言模型计算量">Language model compute</span></li>
+                        <li><strong>76.9%</strong><span>Visual-reference F1</span></li>
+                        <li><strong>−48.4%</strong><span>Language model compute</span></li>
                     </ul>
-                    <p data-en="Keeping 1/16 of the reference spatial tokens preserves F1 at the reported precision and reduces computation from 1,231.60 to 635.89 GFLOPs." data-zh="保留 1/16 的参考空间 token 后，F1 在报告精度下持平，语言模型计算量从 1,231.60 降至 635.89 GFLOPs。">Keeping 1/16 of the reference spatial tokens preserves F1 at the reported precision and reduces computation from 1,231.60 to 635.89 GFLOPs.</p>
+                    <p>Keeping 1/16 of the reference spatial tokens preserves F1 at the reported precision and reduces computation from 1,231.60 to 635.89 GFLOPs.</p>
                 </div>
                 <figure class="g3-compression-figure">
                     <a href="figs/token_compression.png?v=861dd93f"><img src="figs/token_compression.png?v=861dd93f" alt="Visual-reference F1 and language model GFLOPs at different retained token budgets" loading="lazy" decoding="async"></a>
-                    <figcaption data-en="Dot size shows GFLOPs. Dashes mark baselines." data-zh="圆点大小表示 GFLOPs，虚线为基线。">Dot size shows GFLOPs. Dashes mark baselines.</figcaption>
+                    <figcaption>Dot size shows GFLOPs. Dashes mark baselines.</figcaption>
                 </figure>
             </article>
         </section>
         <section class="g3-section g3-citation" id="bibtex" aria-labelledby="citation-heading">
-            <h2 id="citation-heading" data-en="Citation" data-zh="引用">Citation</h2>
+            <h2 id="citation-heading">Citation</h2>
             <div class="bibtex-card">
                 <button type="button" class="bibtex-copy-button" id="copy-bibtex" aria-controls="bibtex-code">
                     <i class="fa-solid fa-copy" aria-hidden="true"></i>
-                    <span data-en="Copy BibTeX" data-zh="复制 BibTeX">Copy BibTeX</span>
+                    <span>Copy BibTeX</span>
                 </button>
-                <pre><code id="bibtex-code">@inproceedings{ground3,
-  title     = {Ground3: Large Multimodal Model for Grounded Detection across Optical, SAR, and Text Modalities},
+                <pre><code id="bibtex-code">@inproceedings{yu2027ground3,
+  title     = {{Ground3}: Large Multimodal Model for Grounded Detection across Optical, {SAR}, and Text Modalities},
   author    = {Yu, Ruiqing and Pan, Jiancheng and Liu, Yanxing and Wang, Jiuniu and Xu, Wenjia},
   booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
   year      = {2027}
@@ -2134,63 +2278,6 @@
 
             function checkFontAwesome() {}
 
-            // Language toggle functionality
-            let currentLang = localStorage.getItem('lang') || 'en';
-
-            function initLanguage() {
-                applyLanguage(currentLang);
-                updateLangSwitch();
-            }
-
-            function setLanguage(lang) {
-                currentLang = lang;
-                localStorage.setItem('lang', currentLang);
-                applyLanguage(currentLang);
-                updateLangSwitch();
-            }
-
-            function applyLanguage(lang) {
-                document.querySelectorAll('[data-en][data-zh]').forEach(el => {
-                    const text = el.getAttribute(`data-${lang}`);
-                    if (text) {
-                        // Use innerHTML if content contains HTML tags, otherwise use textContent
-                        if (text.includes('<') && text.includes('>')) {
-                            el.innerHTML = text;
-                        } else {
-                            el.textContent = text;
-                        }
-                    }
-                });
-                document.documentElement.lang = lang;
-            }
-
-            function updateLangSwitch() {
-                const langSwitch = document.getElementById('langSwitch');
-                if (langSwitch) {
-                    langSwitch.setAttribute('data-active', currentLang);
-                    // Update active class on options
-                    langSwitch.querySelectorAll('.lang-option').forEach(opt => {
-                        opt.classList.toggle('active', opt.getAttribute('data-lang') === currentLang);
-                    });
-                }
-            }
-
-            // Initialize language on page load
-            document.addEventListener('DOMContentLoaded', () => {
-                initLanguage();
-                const langSwitch = document.getElementById('langSwitch');
-                if (langSwitch) {
-                    langSwitch.querySelectorAll('.lang-option').forEach(opt => {
-                        opt.addEventListener('click', () => {
-                            const lang = opt.getAttribute('data-lang');
-                            if (lang !== currentLang) {
-                                setLanguage(lang);
-                            }
-                        });
-                    });
-                }
-            });
-
             // Theme toggle functionality
             document.addEventListener('DOMContentLoaded', () => {
                 const themeToggle = document.querySelector('.theme-toggle');
@@ -2198,7 +2285,6 @@
                 const themeIcon = themeToggle.querySelector('i');
                 const themeIconFallback = themeToggle.querySelector('.fallback-icon');
 
-                // 初始化状态
                 const isDark = localStorage.getItem('theme') === 'dark' || 
                             (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
 
@@ -2209,7 +2295,6 @@
                     themeIconFallback.style.display = 'inline';
                 }
 
-                // 点击切换
                 themeToggle.addEventListener('click', () => {
                     htmlElement.classList.toggle('dark');
                     const nowDark = htmlElement.classList.contains('dark');
@@ -2229,7 +2314,6 @@
                     backToTopButton.classList.remove('visible');
                 }
 
-                // 更新阅读进度条
                 updateReadingProgress();
             });
 
@@ -2241,7 +2325,6 @@
             });
 
 
-            // 移动端菜单切换
             const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
             const navLinks = document.querySelector('.nav-links');
 
@@ -2249,7 +2332,6 @@
                 navLinks.classList.toggle('active');
             });
 
-            // 平滑滚动到锚点
             document.querySelectorAll('a[href^="#"]').forEach(anchor => {
                 anchor.addEventListener('click', function (e) {
                     e.preventDefault();
@@ -2259,8 +2341,7 @@
 
                     const targetElement = document.querySelector(targetId);
                     if (targetElement) {
-                        // 使用 getBoundingClientRect + pageYOffset 计算绝对位置，更精准
-                        const navbarHeight = 80; // 顶部导航栏高度
+                        const navbarHeight = 80;
                         const elementTop = targetElement.getBoundingClientRect().top + window.pageYOffset;
                         
                         window.scrollTo({
@@ -2268,7 +2349,6 @@
                             behavior: 'smooth'
                         });
 
-                        // 移动端点击后关闭菜单
                         const navLinks = document.querySelector('.nav-links');
                         if (navLinks && window.innerWidth <= 768) {
                             navLinks.classList.remove('active');
@@ -2277,7 +2357,6 @@
                 });
             });
 
-            // 滚动动效
             function checkVisibility() {
                 const fadeElements = document.querySelectorAll('.fade-in');
                 const staggerItems = document.querySelectorAll('.stagger-item');
@@ -2298,17 +2377,14 @@
                     if (elementTop < window.innerHeight - elementVisible) {
                         setTimeout(() => {
                             element.classList.add('visible');
-                        }, 100 * (index % 5)); // 每5个元素一组，错开显示时间
+                        }, 100 * (index % 5));
                     }
                 });
             }
 
-            // 初始检查可见性
             window.addEventListener('load', checkVisibility);
-            // 滚动时检查可见性
             window.addEventListener('scroll', checkVisibility);
 
-            // 确保所有text-center类的元素都居中显示
             function enforceTextCenter() {
                 document.querySelectorAll('.text-center').forEach(el => {
                     el.style.textAlign = 'center';
@@ -2319,7 +2395,6 @@
                 });
             }
 
-            // 初始检查可见性和样式
             window.addEventListener('load', function () {
                 checkVisibility();
                 checkFontAwesome();
@@ -2327,14 +2402,12 @@
                 updateReadingProgress();
             });
 
-            // 阅读进度条功能
             function updateReadingProgress() {
                 const progressBar = document.getElementById('reading-progress');
                 const totalHeight = document.body.scrollHeight - window.innerHeight;
                 const progress = (window.scrollY / totalHeight) * 100;
                 progressBar.style.width = `${progress}%`;
 
-                // 控制导航栏显示
                 const navbar = document.querySelector('.navbar');
                 const coverHeader = document.querySelector('.header-wrapper');
                 const coverHeight = coverHeader.offsetHeight;
@@ -2345,7 +2418,6 @@
                     navbar.classList.remove('visible');
                 }
             }
-            // 监听滚动事件以更新进度条和导航栏显示
             window.addEventListener('scroll', updateReadingProgress);
 
      
@@ -2357,8 +2429,8 @@
                 try {
                     await navigator.clipboard.writeText(code.textContent);
                     const label = copyBibtex.querySelector('span');
-                    label.textContent = document.documentElement.lang === 'zh' ? '已复制' : 'Copied';
-                    setTimeout(() => { label.textContent = label.dataset[document.documentElement.lang]; }, 1400);
+                    label.textContent = 'Copied';
+                    setTimeout(() => { label.textContent = 'Copy BibTeX'; }, 1400);
                 } catch {
                     const range = document.createRange();
                     range.selectNodeContents(code);

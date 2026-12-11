@@ -1966,7 +1966,7 @@ figure img {
 }
 
 
-/* 导航栏样式 */
+
 .navbar {
     position: fixed;
     top: 0;
@@ -1982,7 +1982,7 @@ figure img {
 
     box-shadow: 0 4px 20px rgba(0,0,0,0.08);
 
-    /* 👇 滚动隐藏的关键 */
+    
     transform: translateY(-100%);
     transition: transform 0.3s ease;
 }
@@ -2085,7 +2085,7 @@ figure img {
 
         
 
-/* 阅读进度条样式 */
+
 .reading-progress-bar {
             position: fixed;
             top: 0;
@@ -2217,17 +2217,17 @@ figure img {
             --shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
             --transition: all 0.3s ease;
             --gradient-start: #9f7aea;
-            /* 浅紫色 */
+            
             --gradient-end: #63b3ed;
-            /* 浅蓝色 */
+            
             --primary-dark: #aac1ee;
-            /* 浅蓝色 */
+            
             --secondary-dark: #f6c2ec;
-            /* 浅粉色 */
+            
         }
 
 
-/* 黑夜模式 */    
+    
 .dark {
             --primary-color: #63b3ed;
             --primary-color-rgb: 99, 179, 237;
@@ -2242,13 +2242,13 @@ figure img {
             --highlight-border: #742a2a;
             --shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
             --gradient-start: #b794f4;
-            /* 浅紫色 */
+            
             --gradient-end: #90cdf4;
-            /* 浅蓝色 */
+            
             --primary-dark: #aac1ee;
-            /* 浅蓝色 */
+            
             --secondary-dark: #f6c2ec;
-            /* 浅粉色 */
+            
         }
 
 .bg-gradient-to-b {
@@ -2292,7 +2292,7 @@ figure img {
 
 
 .dark h2.text {
-    border-bottom: 1px solid #6f6f6f; /* 或 #e2e8f0，看你喜欢的浅色 */
+    border-bottom: 1px solid #6f6f6f; 
 }
 
 
@@ -2362,7 +2362,7 @@ figure img {
 
         
 
-/* 动效样式 */
+
 .fade-in {
             opacity: 0;
             transform: translateY(20px);
